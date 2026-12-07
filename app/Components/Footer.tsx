@@ -60,7 +60,10 @@ export function Footer() {
             </Link>
 
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Institutional-grade BPO, KPO, and Tele-Data Validation services engineered for high accuracy, SLA discipline, and scalable back-office growth.
+              Velantrio Ventures helps international businesses streamline operations, access skilled talent, and build reliable offshore teams from India across BPO, IT consulting, web &amp; CRM development, and data validation.
+            </p>
+            <p className="text-xs font-semibold text-primary">
+              Your Extended Team, Your Growth Partner.
             </p>
 
             <div className="pt-1 space-y-2 text-xs text-muted-foreground">
@@ -98,14 +101,14 @@ export function Footer() {
           {/* Nav Columns */}
           <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8">
             <FooterCol
-              title="Specialized Services"
+              title="Our Key Services"
               links={[
-                { name: "Tele Data Validation", href: "/services#tele-data-validation" },
-                { name: "Voice Operations (BPO)", href: "/services#voice-bpo" },
-                { name: "Non-Voice & Chat Support", href: "/services#non-voice-support" },
-                { name: "KPO & Market Research", href: "/services#kpo-research" },
-                { name: "Loan & Mortgage Processing", href: "/services#loan-mortgage" },
-                { name: "Custom Software Solutions", href: "/services#custom-software" }
+                { name: "Dedicated Offshore Teams", href: "/services#offshore-teams" },
+                { name: "Business Process Outsourcing", href: "/services#bpo" },
+                { name: "IT Consulting & Tech", href: "/services#it-consulting" },
+                { name: "Web & CRM Development", href: "/services#web-crm" },
+                { name: "Digital Operations Support", href: "/services#digital-operations" },
+                { name: "Data Management & Validation", href: "/services#data-management" }
               ]}
             />
             <FooterCol

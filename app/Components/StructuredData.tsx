@@ -3,10 +3,10 @@ export default function StructuredData() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "Velantrio",
+    "name": "Velantrio Ventures",
     "url": "https://velantrio.com",
     "logo": "https://velantrio.com/logo.png",
-    "description": "Velantrio is the best software and outsourcing company in Mohali & Chandigarh, providing high-performance solutions including Tele Data Validation, BPO, KPO, and Back Office Support.",
+    "description": "Velantrio Ventures is a business solutions and outsourcing company helping international businesses streamline operations, access skilled talent, and build reliable offshore teams from India.",
     "founder": {
       "@type": "Person",
       "name": "Pardeep Singh",
@@ -61,36 +61,57 @@ export default function StructuredData() {
   const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "serviceType": "Business Process Outsourcing",
+    "serviceType": "Business Solutions & Offshore Outsourcing",
     "provider": {
       "@type": "Organization",
-      "name": "Velantrio"
+      "name": "Velantrio Ventures"
     },
-    "description": "Best software, design, BPO, and KPO solutions in Mohali and Chandigarh. Engineered for accuracy, speed, and global scale.",
+    "description": "Dedicated offshore teams, Business Process Outsourcing (BPO), IT consulting, web & CRM development, digital operations, and data management & validation from India.",
     "areaServed": ["Mohali", "Chandigarh", "India", "Worldwide"],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Outsourcing Services",
+      "name": "Velantrio Ventures Key Services",
       "itemListElement": [
         {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "Tele Data Validation"
+            "name": "Dedicated Offshore Teams & Staffing Solutions"
           }
         },
         {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "BPO Services"
+            "name": "Business Process Outsourcing (BPO)"
           }
         },
         {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "KPO Services"
+            "name": "IT Consulting & Technology Solutions"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Web & CRM Development"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Digital Operations & Business Support"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Data Management & Validation"
           }
         }
       ]

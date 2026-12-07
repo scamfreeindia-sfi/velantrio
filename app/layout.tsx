@@ -30,10 +30,10 @@ import StructuredData from "./Components/StructuredData";
 export const metadata: Metadata = {
   metadataBase: new URL("https://velantrio.com"),
   title: {
-    default: "Velantrio | Best BPO, KPO & Software Solutions in Mohali & Chandigarh",
-    template: "%s | Velantrio Outsourcing Mohali"
+    default: "Velantrio Ventures | Business Solutions, Offshore Teams & BPO in India",
+    template: "%s | Velantrio Ventures"
   },
-  description: "Velantrio is the best software and outsourcing company in Mohali & Chandigarh. We provide high-accuracy Tele Data Validation, BPO, KPO, and Back Office Support globally.",
+  description: "Velantrio Ventures is a business solutions and outsourcing company in Mohali & Chandigarh, India helping international businesses streamline operations, build dedicated offshore teams, and scale across BPO, IT consulting, web & CRM development, and data validation.",
   keywords: [
     "Best Software Company Mohali",
     "Top Design Agency Chandigarh",

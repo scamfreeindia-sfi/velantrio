@@ -52,14 +52,13 @@ export function Hero() {
 
             {/* Structured Headline */}
             <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-foreground leading-[1.12]">
-              Institutional <span className="text-primary">BPO, KPO & Software Solutions</span> Built for Scale
+              Business Solutions & <span className="text-primary">Dedicated Offshore Teams</span> Built for Scale
             </h1>
 
             {/* Clear, Grounded Subtitle */}
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl">
-              High-accuracy Tele-Data Validation, Voice & Non-Voice Support, KPO Research, and Back-Office Operations.
-              We combine robust workflow automation with trained human analysts to deliver
-              guaranteed 99.8% accuracy and 40–60% operational savings.
+              Velantrio Ventures helps international businesses streamline operations, access skilled talent in India,
+              and scale efficiently across BPO, IT consulting, web &amp; CRM development, digital operations, and data validation.
             </p>
 
             {/* Action Buttons */}
