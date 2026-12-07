@@ -1,4 +1,5 @@
 import { Landmark, ShieldCheck, Home, HeartPulse, Phone, ShoppingBag, Cloud, Scale, Shield, Zap, BarChart, Users, Box } from "lucide-react";
+import { VERIFIED_ACCURACY } from "./company";
 
 export const industriesData = {
   "banking": {
@@ -8,9 +9,9 @@ export const industriesData = {
     description: "Secure, compliant, and accurate financial data operations for modern banks and fintechs.",
     fullDescription: "In the high-stakes world of finance, accuracy and compliance are non-negotiable. Velantrio provides specialized BPO and KPO support tailored for banking institutions, investment firms, and fintech startups.",
     benefits: [
-      { icon: Shield, title: "Regulatory Compliance", desc: "Strict adherence to KYC, AML, and GDPR standards." },
+      { icon: Shield, title: "Confidentiality Governance", desc: "Role-based access control, clean-desk policy, and mutual NDA on every engagement." },
       { icon: Zap, title: "Rapid Processing", desc: "Same-day turnaround for loan applications and document verification." },
-      { icon: BarChart, title: "Data Accuracy", desc: "99.9% accuracy in financial data entry and reconciliation." }
+      { icon: BarChart, title: "Data Accuracy", desc: `${VERIFIED_ACCURACY} accuracy in financial data entry, measured per batch and reported daily.` }
     ],
     services: [
       "KYC & AML Verification",
@@ -62,10 +63,10 @@ export const industriesData = {
     title: "Healthcare",
     slug: "healthcare",
     icon: HeartPulse,
-    description: "HIPAA-compliant medical data entry, billing, and patient support services.",
-    fullDescription: "Healthcare organizations trust us with sensitive patient data. We provide compliant back-office support that lets practitioners focus on care while we handle the paperwork.",
+    description: "Confidential medical data entry, billing, and patient support services under strict NDA.",
+    fullDescription: "Healthcare organizations trust us with sensitive patient data. We provide access-controlled back-office support that lets practitioners focus on care while we handle administrative workflows.",
     benefits: [
-      { icon: Shield, title: "HIPAA Compliance", desc: "Rigorous security protocols for patient data privacy." },
+      { icon: Shield, title: "Confidentiality & Access Control", desc: "Role-based access control, clean-desk policy, and mutual NDA on every engagement." },
       { icon: Zap, title: "Faster Billing", desc: "Reduced claim denials through accurate medical coding." },
       { icon: BarChart, title: "Patient Data Clarity", desc: "Organized, searchable, and accurate electronic health records." }
     ],

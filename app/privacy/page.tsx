@@ -25,7 +25,7 @@ export default function PrivacyPage() {
             <section className="rounded-2xl border border-border bg-card p-6 sm:p-7 shadow-xs">
               <h2 className="text-base font-bold text-foreground mb-3">1. Introduction</h2>
               <p>
-                At Velantrio Ventures ("Velantrio", "we", "us", or "our"), we respect your privacy and are committed to protecting it through our compliance with this policy. This policy describes the types of information we may collect from you when you visit velantrio.com and our practices for collecting, using, and safeguarding that data.
+                At Velantrio (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), we respect your privacy and are committed to protecting it through our compliance with this policy. This policy describes the types of information we may collect from you when you visit velantrio.com and our practices for collecting, using, and safeguarding that data.
               </p>
             </section>
 

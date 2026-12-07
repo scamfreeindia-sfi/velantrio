@@ -4,8 +4,8 @@ import { Services as ServicesSection } from "../Components/Services";
 import { Footer } from "../Components/Footer";
 
 export const metadata: Metadata = {
-  title: "Our Key Services | Velantrio Ventures",
-  description: "Dedicated Offshore Teams, Business Process Outsourcing (BPO), IT Consulting, Web & CRM Development, Digital Operations, and Data Management & Validation from India.",
+  title: "Our Key Services | Velantrio",
+  description: "Dedicated Offshore Teams, Business Process Outsourcing (BPO), IT Consulting, Web & CRM Development, Digital Operations, and Tele Data Validation from Mohali, India.",
   alternates: {
     canonical: "/services/",
   },

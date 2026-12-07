@@ -24,7 +24,7 @@ export function Contact() {
           <div className="lg:col-span-5 rounded-2xl border border-border bg-muted/30 p-6 sm:p-8 shadow-xs space-y-6">
             <div>
               <div className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-primary mb-1">
-                <span>Verified Delivery Facility</span>
+                <span>Dedicated Delivery Facility</span>
               </div>
               <h3 className="text-xl font-bold text-foreground tracking-tight">
                 Velantrio Operations Hub
@@ -83,7 +83,7 @@ export function Contact() {
             >
          
               <div className="grid sm:grid-cols-2 gap-4">
-                <FormField label="Full Name" name="name" placeholder="Velantrio Ventures" required />
+                <FormField label="Full Name" name="name" placeholder="Your Full Name" required />
                 <FormField label="Corporate Work Email" name="email" type="email" placeholder="info@velantrio.com" required />
               </div>
 

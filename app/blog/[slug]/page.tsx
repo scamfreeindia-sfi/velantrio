@@ -5,6 +5,7 @@ import { Footer } from "@/app/Components/Footer";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Calendar, User, ArrowRight } from "lucide-react";
+import { VERIFIED_ACCURACY } from "@/app/data/company";
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({
@@ -84,7 +85,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <div className="mt-16 p-8 rounded-2xl border border-border bg-card shadow-xs">
             <h3 className="text-xl font-bold text-foreground mb-2">Discuss Your Operational Roadmap</h3>
             <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-              Explore how Velantrio can help your team optimize back-office workflows, reduce SLA latency, and guarantee 99.8%+ accuracy.
+              Explore how Velantrio can help your team optimize back-office workflows, reduce SLA latency, and achieve {VERIFIED_ACCURACY.toLowerCase()} accuracy, measured per batch and reported daily.
             </p>
             <Link 
               href="/contact" 

@@ -19,10 +19,21 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { OfficeGallery } from "./OfficeGallery";
-import { companyProfile, keyServices, partnershipPillars } from "../data/company";
+import { companyProfile, keyServices, partnershipPillars, VERIFIED_ACCURACY } from "../data/company";
 
-const stats = [
-  { value: 95.4, decimals: 1, suffix: "%", label: "Data Accuracy SLA", sub: "Multi-stage verification" },
+const stats: Array<{
+  value?: number;
+  displayValue?: string;
+  decimals?: number;
+  suffix?: string;
+  label: string;
+  sub: string;
+}> = [
+  {
+    displayValue: VERIFIED_ACCURACY,
+    label: "Data Accuracy SLA",
+    sub: "SLA-backed, measured per batch and reported daily",
+  },
   { value: 140, decimals: 0, suffix: "+", label: "Global Clients", sub: "US, UK, EU & APAC" },
   { value: 450, decimals: 0, suffix: "+", label: "Projects Delivered", sub: "Zero SLA breaches" },
   { value: 24, decimals: 0, suffix: "/7", label: "Active Operations", sub: "Round-the-clock hub" },
@@ -36,9 +47,8 @@ const leaders = [
     role: "Founder",
     badge: "Strategic Leadership",
     initials: "PS",
-    bio: "Driving Velantrio Ventures' strategic expansion, institutional client partnerships, and offshore delivery frameworks. Committed to high-trust governance, data security, and long-term client value across BPO and technology verticals.",
+    bio: "Driving Velantrio's strategic expansion, institutional client partnerships, and offshore delivery frameworks. Committed to high-trust governance, data security, and long-term client value across BPO and technology verticals.",
     focus: ["Enterprise Partnerships", "Strategic Expansion", "Institutional Trust"],
-    linkedin: "https://www.linkedin.com/company/143062273/admin/dashboard/",
   },
   {
     name: "Ankit Sharma",
@@ -47,7 +57,6 @@ const leaders = [
     initials: "AS",
     bio: "Spearheading day-to-day operational execution, technology integration, and client SLA compliance. Leading cross-functional teams in Mohali to maintain rigorous quality benchmarks and 24/7 international delivery standards.",
     focus: ["Operational Governance", "Quality Assurance & QA", "SLA Management"],
-    linkedin: "https://www.linkedin.com/company/143062273/admin/dashboard/",
   },
 ];
 
@@ -71,28 +80,36 @@ function useCounter(target: number, active: boolean) {
 }
 
 function StatCard({
-  value,
-  decimals,
-  suffix,
+  value = 0,
+  displayValue,
+  decimals = 0,
+  suffix = "",
   label,
   sub,
   active,
 }: {
-  value: number;
-  decimals: number;
-  suffix: string;
+  value?: number;
+  displayValue?: string;
+  decimals?: number;
+  suffix?: string;
   label: string;
   sub: string;
   active: boolean;
 }) {
-  const v = useCounter(value, active);
-  const display = decimals === 0 ? Math.round(v).toString() : v.toFixed(decimals);
+  const v = useCounter(value, active && !displayValue);
+  const display = displayValue
+    ? displayValue
+    : `${decimals === 0 ? Math.round(v).toString() : v.toFixed(decimals)}${suffix}`;
+
   return (
     <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-xs flex flex-col justify-between hover:border-primary/30 transition-colors">
       <div>
-        <div className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
+        <div
+          className={`font-extrabold text-foreground tracking-tight ${
+            displayValue ? "text-xl sm:text-2xl" : "text-3xl sm:text-4xl"
+          }`}
+        >
           {display}
-          {suffix}
         </div>
         <div className="mt-1.5 text-sm font-semibold text-foreground/90">{label}</div>
         <div className="text-xs text-muted-foreground mt-0.5">{sub}</div>
@@ -136,11 +153,11 @@ export function About({ variant = "full" }: { variant?: "full" | "home" }) {
       }`}
     >
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        {/* Top Split Section: LinkedIn-Aligned Brand Story + Live Metrics */}
+        {/* Top Split Section: Brand Story + Live Metrics */}
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-5">
             <SectionHeader
-              eyebrow="About Velantrio Ventures"
+              eyebrow="About Velantrio"
               align="left"
               title={
                 <>
@@ -178,7 +195,7 @@ export function About({ variant = "full" }: { variant?: "full" | "home" }) {
                   href="/about"
                   className="inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-4 py-2 text-xs sm:text-sm font-semibold hover:bg-primary/90 transition-colors shadow-xs"
                 >
-                  <span>Explore Our Company & Leadership</span>
+                  <span>Explore Our Company &amp; Leadership</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               )}
@@ -196,7 +213,7 @@ export function About({ variant = "full" }: { variant?: "full" | "home" }) {
             <div className="rounded-2xl border border-border bg-card p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-0.5">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-primary">
-                  Global Outsourcing & Tech Partner
+                  Global Outsourcing &amp; Tech Partner
                 </div>
                 <div className="text-sm font-bold text-foreground">
                   {companyProfile.tagline}
@@ -241,7 +258,7 @@ export function About({ variant = "full" }: { variant?: "full" | "home" }) {
         {/* Full-Page Only Sections */}
         {variant === "full" && (
           <>
-            {/* Key Services Matrix (Direct LinkedIn Alignment) */}
+            {/* Key Services Matrix */}
             <div className="mt-16 sm:mt-20 pt-14 border-t border-border">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                 <div className="max-w-2xl">
@@ -250,14 +267,14 @@ export function About({ variant = "full" }: { variant?: "full" | "home" }) {
                     <span>Our Key Services</span>
                   </div>
                   <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
-                    End-to-End <span className="text-primary">Business & Technology</span> Capabilities
+                    End-to-End <span className="text-primary">Business &amp; Technology</span> Capabilities
                   </h3>
                   <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                     Six specialized service pillars designed to streamline your operations, strengthen data integrity, and scale dedicated offshore teams from India.
                   </p>
                 </div>
                 <Link
-                  href="/services"
+                  href="/services/"
                   className="inline-flex items-center gap-2 rounded-lg border border-border bg-card hover:bg-muted/60 px-4 py-2.5 text-xs sm:text-sm font-semibold text-foreground transition-colors shrink-0"
                 >
                   <span>View Full Service Specs</span>
@@ -315,7 +332,7 @@ export function About({ variant = "full" }: { variant?: "full" | "home" }) {
                     Mohali Delivery Infrastructure
                   </h3>
                   <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                    Located in Sector 83, JLPL Industrial Area, SAS Nagar (Mohali), Punjab. Built with tier-1 data security, power redundancies, and 24/7 access control.
+                    Located in Sector 83, JLPL Industrial Area, SAS Nagar (Mohali), Punjab. Built with role-based access control, clean-desk policy, power redundancies, and 24/7 physical access control.
                   </p>
                   <div className="text-xs font-mono text-muted-foreground">
                     GSTIN: 03IHZPS5878A1ZK
@@ -327,13 +344,13 @@ export function About({ variant = "full" }: { variant?: "full" | "home" }) {
                     <Wifi className="h-5 w-5 text-primary mb-2" />
                     <div className="text-xs font-bold text-foreground">Dual Gigabit Fiber</div>
                     <div className="text-[11px] text-muted-foreground mt-0.5">
-                      Redundant carrier links with 99.9% uptime SLA
+                      Redundant carrier links for high-availability connectivity
                     </div>
                   </div>
 
                   <div className="rounded-xl border border-border bg-card p-4 shadow-2xs">
                     <Lock className="h-5 w-5 text-primary mb-2" />
-                    <div className="text-xs font-bold text-foreground">Clean-Desk & Biometrics</div>
+                    <div className="text-xs font-bold text-foreground">Clean-Desk &amp; Biometrics</div>
                     <div className="text-[11px] text-muted-foreground mt-0.5">
                       Zero external recording devices allowed on the floor
                     </div>

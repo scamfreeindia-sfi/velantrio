@@ -4,49 +4,49 @@ import {
   TrendingDown,
   ShieldCheck,
   Landmark,
-  CheckCircle2,
   Users2,
   Check,
-  X
+  X,
 } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
+import { VERIFIED_ACCURACY } from "../data/company";
 
 const features = [
   {
     icon: Workflow,
     badge: "Transition Protocol",
     title: "Zero-Disruption Migration Blueprint",
-    desc: "A proven 4-stage migration protocol (Discovery, Parallel Pilot, Quality Calibration, Full Go-Live) guaranteeing zero downtime for critical workflows."
+    desc: "A proven 4-stage migration protocol (Discovery, Parallel Pilot, Quality Calibration, Full Go-Live) supporting seamless transitions for critical workflows.",
   },
   {
     icon: TrendingDown,
     badge: "Cost Reduction",
     title: "40–60% Direct Operational Savings",
-    desc: "Significantly lower your overhead while retaining final decision authority, audit rights, and real-time SLA transparency."
+    desc: "Significantly lower your overhead while retaining final decision authority, audit rights, and real-time SLA transparency.",
   },
   {
     icon: ShieldCheck,
     badge: "Information Security",
     title: "Governance",
-    desc: "Strict data confidentiality, clean-desk policy, role-based access control, and complete alignment with GDPR and international data standards."
+    desc: "Strict data confidentiality, clean-desk policy, role-based access control, and mutual NDA on every engagement.",
   },
   {
     icon: Database,
     badge: "Quality Benchmark",
-    title: "95.4% Data Accuracy SLA",
-    desc: "Dual-layer human validation combined with verification algorithms ensures invalid records and fraudulent entries are filtered out."
+    title: `${VERIFIED_ACCURACY} Data Accuracy`,
+    desc: "Dual-layer human validation combined with verification workflows ensures invalid records and disconnected entries are filtered out, measured per batch and reported daily.",
   },
   {
     icon: Landmark,
     badge: "Accountability",
     title: "Dedicated Operational Pods",
-    desc: "Named Account Directors and daily QA reporting ensure consistent alignment with your operational KPIs and organizational milestones."
+    desc: "Named Account Directors and daily QA reporting ensure consistent alignment with your operational KPIs and organizational milestones.",
   },
   {
     icon: Users2,
     badge: "Delivery Facility",
     title: "Skilled Domain Talent in Mohali",
-    desc: "Direct access to educated, fluent professionals trained specifically in international BPO, financial analysis, and customer care."
+    desc: "Direct access to educated, fluent professionals trained specifically in international BPO, financial analysis, and customer care.",
   },
 ];
 
@@ -59,7 +59,7 @@ const comparisons = [
   {
     metric: "Data Accuracy & QA SLA",
     inHouse: "Variable (dependent on internal turnover)",
-    velantrio: "Contractually guaranteed 95.4% multi-stage QA",
+    velantrio: `${VERIFIED_ACCURACY} multi-stage QA, measured per batch and reported daily`,
   },
   {
     metric: "Cost & Overhead Structure",
@@ -71,7 +71,6 @@ const comparisons = [
     inHouse: "Standard 8-hour single shift",
     velantrio: "24/7/365 continuous multi-shift production",
   },
- 
   {
     metric: "Scale Elasticity",
     inHouse: "Slow, expensive hiring or painful layoffs",

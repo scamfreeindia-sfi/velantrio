@@ -6,7 +6,7 @@ const items = [
   { icon: Landmark, name: "Banking & Financial Services", desc: "KYC validation, loan document processing & compliance checks", slug: "banking" },
   { icon: ShieldCheck, name: "Insurance & Underwriting", desc: "Claims intake, policy data scrubbing & fraud mitigation", slug: "insurance" },
   { icon: Home, name: "Mortgage & Real Estate", desc: "Title review, escrow coordination & income verification", slug: "mortgage" },
-  { icon: HeartPulse, name: "Healthcare Operations", desc: "HIPAA-compliant billing, medical claims & patient intake", slug: "healthcare" },
+  { icon: HeartPulse, name: "Healthcare Operations", desc: "Confidential billing, medical claims & patient intake under NDA", slug: "healthcare" },
   { icon: Phone, name: "Telecom & Utilities", desc: "Customer acquisition, dispute resolution & plan upgrades", slug: "telecom" },
   { icon: ShoppingBag, name: "E-Commerce & Retail", desc: "24/7 omnichannel care, return management & order support", slug: "ecommerce" },
   { icon: Cloud, name: "B2B SaaS & Tech", desc: "Lead enrichment, data cleaning & tier-1 technical support", slug: "saas" },

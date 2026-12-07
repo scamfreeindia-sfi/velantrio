@@ -23,6 +23,7 @@ export default function IndustriesPage() {
       <main className="flex-grow pt-32 pb-16 sm:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeader
+            as="h1"
             eyebrow="Sector Specializations"
             title={<>Tailored Solutions for <span className="text-primary">Every Industry</span></>}
             subtitle="Explore how Velantrio's dedicated operational pods empower global enterprises across specialized verticals."

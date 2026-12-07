@@ -1,20 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ShieldCheck, MapPin, Mail, Phone, Lock } from "lucide-react";
-
-const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-  </svg>
-);
-
-const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-  </svg>
-);
+import { MapPin, Mail } from "lucide-react";
+import { PUBLIC_LINKEDIN_URL, PUBLIC_X_URL } from "../data/company";
 
 const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -31,6 +18,17 @@ const XIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export function Footer() {
+  const isValidUrl = (url: string | null) =>
+    Boolean(url && url.toLowerCase() !== "none" && url.startsWith("http"));
+  const socialLinks = [
+    ...(isValidUrl(PUBLIC_LINKEDIN_URL) && PUBLIC_LINKEDIN_URL
+      ? [{ Icon: LinkedinIcon, label: "LinkedIn", href: PUBLIC_LINKEDIN_URL }]
+      : []),
+    ...(isValidUrl(PUBLIC_X_URL) && PUBLIC_X_URL
+      ? [{ Icon: XIcon, label: "X", href: PUBLIC_X_URL }]
+      : []),
+  ];
+
   return (
     <footer className="border-t border-border bg-card">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-16">
@@ -44,7 +42,7 @@ export function Footer() {
               <div className="relative h-9 w-9 rounded-xl overflow-hidden shrink-0 border border-border/80 shadow-2xs group-hover:border-primary/50 transition-colors">
                 <Image
                   src="/logo.png"
-                  alt="Velantrio"
+                  alt="Velantrio logo"
                   fill
                   className="object-cover"
                 />
@@ -53,14 +51,11 @@ export function Footer() {
                 <span className="font-extrabold text-base tracking-tight text-foreground">
                   Velantrio
                 </span>
-                <span className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider -mt-0.5">
-                  Ventures
-                </span>
               </div>
             </Link>
 
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Velantrio Ventures helps international businesses streamline operations, access skilled talent, and build reliable offshore teams from India across BPO, IT consulting, web &amp; CRM development, and data validation.
+              Velantrio helps international businesses streamline operations, access skilled talent, and build reliable offshore teams from India across BPO, IT consulting, web &amp; CRM development, and data validation.
             </p>
             <p className="text-xs font-semibold text-primary">
               Your Extended Team, Your Growth Partner.
@@ -77,25 +72,22 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="pt-2 flex gap-2">
-              {[
-                { Icon: LinkedinIcon, label: "LinkedIn", href: "https://www.linkedin.com/company/143062273/admin/dashboard/" },
-                { Icon: XIcon, label: "X", href: "https://x.com/Pardeepsin68085" },
-                { Icon: FacebookIcon, label: "Facebook", href: "#" },
-                { Icon: InstagramIcon, label: "Instagram", href: "#" }
-              ].map(({ Icon, label, href }, i) => (
-                <a
-                  key={i}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="h-8 w-8 rounded-lg border border-border bg-card flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
-                >
-                  <Icon className="h-3.5 w-3.5" />
-                </a>
-              ))}
-            </div>
+            {socialLinks.length > 0 && (
+              <div className="pt-2 flex gap-2">
+                {socialLinks.map(({ Icon, label, href }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="h-8 w-8 rounded-lg border border-border bg-card flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Nav Columns */}
@@ -139,11 +131,11 @@ export function Footer() {
         {/* Bottom Verification Strip */}
         <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
           <div className="flex flex-wrap gap-x-4 gap-y-1 items-center">
-            <span>© {new Date().getFullYear()} Velantrio Group. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} Velantrio. All rights reserved.</span>
             <span className="text-border">|</span>
             <span>GSTIN: 03IHZPS5878A1ZK</span>
             <span className="text-border">|</span>
-            <span>Delivery Hub: Mohali & Chandigarh, Punjab</span>
+            <span>Delivery Hub: Mohali &amp; Chandigarh, Punjab</span>
           </div>
           <div className="flex gap-4">
             <Link href="/privacy" className="hover:text-foreground transition-colors">Privacy</Link>

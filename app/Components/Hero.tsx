@@ -9,13 +9,10 @@ import {
   Database,
   Lock,
   Server,
-  Zap,
-  Check,
   Building,
-  Award,
   Clock,
-  Sparkles
 } from "lucide-react";
+import { VERIFIED_ACCURACY } from "../data/company";
 
 export function Hero() {
   return (
@@ -47,18 +44,18 @@ export function Hero() {
               </span>
               <span className="text-foreground font-bold">24/7 Operations Hub</span>
               <span className="text-border">|</span>
-              <span className="text-muted-foreground font-medium">Mohali & Chandigarh Delivery Center</span>
+              <span className="text-muted-foreground font-medium">Mohali &amp; Chandigarh Delivery Center</span>
             </div>
 
             {/* Structured Headline */}
             <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-foreground leading-[1.12]">
-              Business Solutions & <span className="text-primary">Dedicated Offshore Teams</span> Built for Scale
+              Business Solutions &amp; <span className="text-primary">Dedicated Offshore Teams</span> Built for Scale
             </h1>
 
             {/* Clear, Grounded Subtitle */}
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl">
-              Velantrio Ventures helps international businesses streamline operations, access skilled talent in India,
-              and scale efficiently across BPO, IT consulting, web &amp; CRM development, digital operations, and data validation.
+              Velantrio helps international businesses streamline operations, access skilled talent in India,
+              and scale efficiently across BPO, IT consulting, web &amp; CRM development, digital operations, and tele data validation.
             </p>
 
             {/* Action Buttons */}
@@ -83,7 +80,9 @@ export function Hero() {
             <div className="pt-6 border-t border-border">
               <div className="grid grid-cols-3 rounded-xl border border-border bg-card divide-x divide-border shadow-xs overflow-hidden">
                 <div className="p-3.5 sm:p-4 text-center">
-                  <div className="text-xl sm:text-2xl font-extrabold text-foreground tracking-tight">95.4%</div>
+                  <div className="text-base sm:text-xl font-extrabold text-foreground tracking-tight">
+                    {VERIFIED_ACCURACY}
+                  </div>
                   <div className="text-[11px] text-muted-foreground font-medium mt-0.5">Validation Accuracy</div>
                 </div>
                 <div className="p-3.5 sm:p-4 text-center">
@@ -104,7 +103,7 @@ export function Hero() {
             <div className="rounded-2xl border border-border bg-card shadow-sm p-5 sm:p-6">
 
               {/* Console Header */}
-              <div className="flex items-center justify-between pb-4 border-b border-border">
+              <div className="flex items-center justify-between pb-4 border-b border-border gap-2">
                 <div className="flex items-center gap-2.5">
                   <div className="h-8 w-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
                     <Server className="h-4 w-4" />
@@ -116,7 +115,7 @@ export function Hero() {
                 </div>
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                  95.4% Target Met
+                  {VERIFIED_ACCURACY} QA
                 </span>
               </div>
 
@@ -133,7 +132,7 @@ export function Hero() {
                       <div className="text-xs font-bold text-foreground">1. Secure Ingestion</div>
                       <span className="text-[10px] text-muted-foreground font-mono">256-bit TLS</span>
                     </div>
-                    <p className="text-[11px] text-muted-foreground mt-0.5">Automated intake via API/SFTP from client CRM & records</p>
+                    <p className="text-[11px] text-muted-foreground mt-0.5">Automated intake via API/SFTP from client CRM &amp; records</p>
                   </div>
                 </div>
 
@@ -144,10 +143,10 @@ export function Hero() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <div className="text-xs font-bold text-foreground">2. Tele-Validation & Scrubbing</div>
-                      <span className="text-[10px] text-emerald-600 font-mono font-bold">99.9% Clean</span>
+                      <div className="text-xs font-bold text-foreground">2. Tele-Validation &amp; Scrubbing</div>
+                      <span className="text-[10px] text-emerald-600 font-mono font-bold">Multi-Stage QA</span>
                     </div>
-                    <p className="text-[11px] text-muted-foreground mt-0.5">Phone, contact, address & tax validation against verified databases</p>
+                    <p className="text-[11px] text-muted-foreground mt-0.5">Phone, contact, address &amp; record validation against verified sources</p>
                   </div>
                 </div>
 
@@ -161,7 +160,7 @@ export function Hero() {
                       <div className="text-xs font-bold text-foreground">3. Dual Human QA Audit</div>
                       <span className="text-[10px] text-muted-foreground font-mono">Senior Lead QA</span>
                     </div>
-                    <p className="text-[11px] text-muted-foreground mt-0.5">Statistical sampling & manual spot verification by domain experts</p>
+                    <p className="text-[11px] text-muted-foreground mt-0.5">Statistical sampling &amp; manual spot verification by domain experts</p>
                   </div>
                 </div>
 
@@ -172,10 +171,12 @@ export function Hero() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <div className="text-xs font-bold text-foreground">4. SLA Delivery & Reporting</div>
+                      <div className="text-xs font-bold text-foreground">4. SLA Delivery &amp; Reporting</div>
                       <span className="text-[10px] text-primary font-bold">On Schedule</span>
                     </div>
-                    <p className="text-[11px] text-muted-foreground mt-0.5">Structured delivery with complete audit trail & accuracy guarantee</p>
+                    <p className="text-[11px] text-muted-foreground mt-0.5">
+                      Structured delivery with audit trail &amp; SLA-backed accuracy, measured per batch and reported daily
+                    </p>
                   </div>
                 </div>
 
@@ -185,10 +186,10 @@ export function Hero() {
               <div className="mt-4 pt-3 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground">
                 <div className="flex items-center gap-1.5 font-medium text-foreground">
                   <Lock className="h-3.5 w-3.5 text-primary" />
-                  <span>Enterprise Security Protocols</span>
+                  <span>Role-Based Access Control</span>
                 </div>
                 <div className="flex items-center gap-1.5 font-mono text-[10px]">
-                  <span className="px-1.5 py-0.5 rounded bg-muted border border-border">GDPR</span>
+                  <span className="px-1.5 py-0.5 rounded bg-muted border border-border">Mutual NDA</span>
                 </div>
               </div>
 

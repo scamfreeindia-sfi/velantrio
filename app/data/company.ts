@@ -1,3 +1,8 @@
+// Set these to your verified accuracy figure and public social URLs when ready.
+export const VERIFIED_ACCURACY = "SLA-Backed";
+export const PUBLIC_LINKEDIN_URL: string | null = null;
+export const PUBLIC_X_URL: string | null = null;
+
 export interface KeyServiceItem {
   id: string;
   title: string;
@@ -10,12 +15,15 @@ export interface KeyServiceItem {
 }
 
 export const companyProfile = {
-  brandName: "Velantrio Ventures",
-  tagline: "Velantrio Ventures – Your Extended Team, Your Growth Partner.",
+  brandName: "Velantrio",
+  tagline: "Velantrio – Your Extended Team, Your Growth Partner.",
   shortTagline: "Your Extended Team, Your Growth Partner",
-  headlineLead: "Velantrio Ventures is a business solutions and outsourcing company helping businesses streamline operations, access skilled talent, and build reliable offshore teams.",
-  globalDelivery: "We work with international businesses to provide dedicated teams and operational support from India, helping them scale efficiently while maintaining quality and productivity.",
-  partnershipStatement: "We believe in building long-term business partnerships through skilled professionals, reliable operations, and technology-driven solutions.",
+  headlineLead:
+    "Velantrio is a business solutions and outsourcing company helping businesses streamline operations, access skilled talent, and build reliable offshore teams.",
+  globalDelivery:
+    "We work with international businesses to provide dedicated teams and operational support from India, helping them scale efficiently while maintaining quality and productivity.",
+  partnershipStatement:
+    "We believe in building long-term business partnerships through skilled professionals, reliable operations, and technology-driven solutions.",
   location: "Sahibzada Ajit Singh Nagar (Mohali) & Chandigarh, India",
 };
 
@@ -26,7 +34,7 @@ export const partnershipPillars = [
   },
   {
     title: "Reliable Operations",
-    desc: "24/7/365 delivery governance, strict SLA discipline, and clean-desk security protocols engineered for consistency.",
+    desc: "24/7/365 delivery governance, strict SLA discipline, and clean-desk policy protocols engineered for consistency.",
   },
   {
     title: "Technology-Driven Solutions",
@@ -45,7 +53,7 @@ export const keyServices: KeyServiceItem[] = [
     desc: "Access pre-vetted operational specialists, analysts, support agents, and engineers working exclusively for your business from our managed Mohali delivery hub.",
     points: [
       "Full-time dedicated pods aligned to your time zone",
-      "Managed HR, IT infrastructure, and biometric security",
+      "Managed HR, IT infrastructure, and biometric access control",
       "Zero recruitment drag with rapid 5–14 day ramp-up",
     ],
   },
@@ -60,7 +68,7 @@ export const keyServices: KeyServiceItem[] = [
     points: [
       "Omnichannel inbound/outbound voice & <15 min chat support",
       "KPO market research, loan & mortgage back-office processing",
-      "100% call & ticket QA scoring with transparent reporting",
+      "Call & ticket QA scoring with daily batch reporting",
     ],
   },
   {
@@ -96,7 +104,7 @@ export const keyServices: KeyServiceItem[] = [
     title: "Digital Operations & Business Support",
     shortTitle: "Digital Operations",
     category: "Operational Excellence",
-    sla: "99.8% SLA Compliance",
+    sla: "SLA-Backed Delivery",
     summary: "Streamlined day-to-day digital execution, logistics coordination, and multi-channel business support.",
     desc: "Keep core business engines running smoothly with dedicated support for digital workflows, freight & dispatch coordination, catalog ops, and executive administration.",
     points: [
@@ -110,13 +118,13 @@ export const keyServices: KeyServiceItem[] = [
     title: "Data Management & Validation",
     shortTitle: "Data Management & Validation",
     category: "Data Integrity",
-    sla: "95.4% Accuracy SLA",
-    summary: "High-accuracy tele-data validation, CRM hygiene, enrichment, and multi-stage QA scrubbing.",
+    sla: `${VERIFIED_ACCURACY} QA`,
+    summary: "Tele-data validation, CRM hygiene, enrichment, and multi-stage QA scrubbing, measured per batch and reported daily.",
     desc: "Dual-layer human verification and automated validation protocols that scrub invalid contacts, verify business records, and keep your CRM revenue-ready.",
     points: [
       "Tele-data verification, contact & address scrubbing",
-      "CRM deduplication, enrichment & compliance hygiene",
-      "Multi-stage QA audit with complete audit trails",
+      "CRM deduplication, enrichment & access-controlled hygiene",
+      "Multi-stage QA audit with daily batch accuracy reports",
     ],
   },
 ];

@@ -21,6 +21,7 @@ export default function BlogPage() {
       <main className="flex-grow pt-32 pb-16 sm:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeader
+            as="h1"
             eyebrow="Knowledge Base"
             title={<>Industry <span className="text-primary">Insights & Analysis</span></>}
             subtitle="Explore our latest strategic articles on optimizing back-office operations, QA calibration, and global scale."

@@ -2,7 +2,12 @@
 
 import { SectionHeader } from "./SectionHeader";
 import { Star, CheckCircle2 } from "lucide-react";
+import { VERIFIED_ACCURACY } from "../data/company";
 
+// Toggle to true once verified client quotes are supplied.
+export const SHOW_TESTIMONIALS = false;
+
+// TODO: Replace the sample testimonials below with approved real client quotes and metrics before enabling.
 const testimonials = [
   {
     quote: "Velantrio transformed our lead ingestion pipeline. Their tele-validation team filtered out invalid entries and reduced our underwriting cycle time by 48% within the first 60 days.",
@@ -11,16 +16,16 @@ const testimonials = [
     role: "Head of Operations",
     company: "FinPath Financial Solutions",
     location: "London, UK",
-    category: "Fintech & Lending"
+    category: "Fintech & Lending",
   },
   {
     quote: "Onboarding was remarkably structured. Their KPO team provides equity research briefs and financial data scrubbing that consistently meet institutional accuracy standards.",
-    metric: "99.9% Data Accuracy",
+    metric: `${VERIFIED_ACCURACY} Data Accuracy`,
     name: "Sophia Chen",
     role: "VP of Strategic Operations",
     company: "NorthBay Capital Group",
     location: "San Francisco, CA",
-    category: "KPO & Capital Markets"
+    category: "KPO & Capital Markets",
   },
   {
     quote: "Reliable, transparent, and proactive. Their 24/7 omnichannel customer support team improved our first-contact resolution by 22% with zero downtime during seasonal spikes.",
@@ -29,11 +34,15 @@ const testimonials = [
     role: "Chief Operating Officer",
     company: "Brightcart Global Logistics",
     location: "Toronto, Canada",
-    category: "E-Commerce & Logistics"
+    category: "E-Commerce & Logistics",
   },
 ];
 
 export function Testimonials() {
+  if (!SHOW_TESTIMONIALS) {
+    return null;
+  }
+
   return (
     <section className="relative py-12 sm:py-16 lg:py-20 border-b border-border bg-card">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
@@ -65,7 +74,7 @@ export function Testimonials() {
 
                 {/* Quote Text */}
                 <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed italic">
-                  "{t.quote}"
+                  &ldquo;{t.quote}&rdquo;
                 </p>
               </div>
 

@@ -7,7 +7,10 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Resources Hub | Velantrio",
-  description: "Industry articles, whitepapers, guides, and company updates to help you navigate the world of outsourcing.",
+  description: "Industry articles, whitepapers, guides, and company updates to help you navigate outsourcing and data operations.",
+  alternates: {
+    canonical: "/resources/",
+  },
 };
 
 const categories = [
@@ -33,7 +36,7 @@ const resources = [
     category: "guides",
     icon: BookOpen,
     title: "Complete Guide to Healthcare & Medical Billing Outsourcing",
-    desc: "A comprehensive checklist for healthcare systems looking to eliminate billing backlogs and ensure HIPAA compliance.",
+    desc: "A practical checklist for healthcare operations looking to streamline billing backlogs under strict confidentiality and mutual NDA protocols.",
     date: "Jul 28, 2026",
     readTime: "10 min read"
   },
@@ -50,8 +53,8 @@ const resources = [
     type: "Update",
     category: "updates",
     icon: Bell,
-    title: "Velantrio Adopts ISO/IEC 27001 Aligned Security Frameworks",
-    desc: "An overview of our updated information security protocols, clean-desk policy, and physical security measures at our Mohali hub.",
+    title: "Velantrio Strengthens Clean-Desk and Access Control Protocols",
+    desc: "An overview of our updated role-based access control, clean-desk policy, and physical entry measures at our Mohali hub.",
     date: "Jun 30, 2026",
     readTime: "3 min read"
   },
@@ -60,7 +63,7 @@ const resources = [
     category: "guides",
     icon: BookOpen,
     title: "SLA Structuring: Best Practices for Procurement Teams",
-    desc: "How operations and procurement leaders structure vendor SLAs to guarantee measurable accuracy and turnaround.",
+    desc: "How operations and procurement leaders structure vendor SLAs for SLA-backed accuracy, measured per batch and reported daily.",
     date: "Jun 14, 2026",
     readTime: "8 min read"
   },
@@ -68,8 +71,8 @@ const resources = [
     type: "Article",
     category: "articles",
     icon: FileText,
-    title: "Navigating GDPR Compliance with Offshore Delivery Hubs",
-    desc: "A strategic overview of maintaining rigorous data sovereignty, encryption standards, and auditor access.",
+    title: "Data Governance & Confidentiality in Offshore Delivery Hubs",
+    desc: "A strategic overview of maintaining role-based access control, encryption standards, and mutual NDA governance.",
     date: "May 22, 2026",
     readTime: "5 min read"
   }
@@ -82,6 +85,7 @@ export default function ResourcesPage() {
       <main className="flex-grow pt-32 pb-16 sm:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeader
+            as="h1"
             eyebrow="Resources & Guides"
             title={<>Operational Knowledge & <span className="text-primary">Executive Guides</span></>}
             subtitle="Explore our library of whitepapers, SLA blueprints, and case analysis designed for operations directors and COOs."

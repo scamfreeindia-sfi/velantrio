@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
 import Image from "next/image";
-import { ShieldCheck, ArrowRight, Menu, X, Phone, Clock } from "lucide-react";
+import { ShieldCheck, ArrowRight, Menu, X, Phone } from "lucide-react";
 
 const links = [
   { href: "/services", label: "Services" },
@@ -50,7 +50,7 @@ export function Header() {
               24/7 Operations Hub: Mohali & Chandigarh, India
             </span>
             <span className="text-slate-600">|</span>
-            <span className="text-slate-400">Guaranteed &lt; 2-Hour Response SLA</span>
+            <span className="text-slate-400">SLA-Backed &lt; 2-Hour Response Target</span>
           </div>
           <div className="flex items-center gap-4 text-slate-300">
             <a href="tel:+918930071652" className="flex items-center gap-1 hover:text-white transition-colors">
@@ -77,7 +77,7 @@ export function Header() {
             <div className="relative h-9 w-9 rounded-xl overflow-hidden shrink-0 border border-border/80 shadow-2xs group-hover:border-primary/50 transition-colors">
               <Image
                 src="/logo.png"
-                alt="Velantrio"
+                alt="Velantrio logo"
                 fill
                 className="object-cover"
                 priority

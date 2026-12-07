@@ -5,7 +5,7 @@ import { Footer } from "../Components/Footer";
 import { companyProfile } from "../data/company";
 
 export const metadata: Metadata = {
-  title: "About Us | Velantrio Ventures",
+  title: "About Us | Velantrio",
   description: `${companyProfile.headlineLead} ${companyProfile.tagline}`,
   alternates: {
     canonical: "/about/",
@@ -23,7 +23,7 @@ export default function AboutPage() {
               {companyProfile.shortTagline}
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground">
-              About <span className="text-primary">Velantrio Ventures</span>
+              About <span className="text-primary">Velantrio</span>
             </h1>
             <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-3xl leading-relaxed">
               {companyProfile.headlineLead} {companyProfile.globalDelivery}

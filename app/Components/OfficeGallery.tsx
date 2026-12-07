@@ -33,14 +33,14 @@ export const officeImages: OfficeImage[] = [
     title: "Main Operations & Production Floor",
     tag: "Workstations & Global Ops",
     description: "Spacious, ergonomic workstation bays equipped with multi-monitor capability, dual gigabit fiber connections, and acoustic partitions for maximum focus and throughput.",
-    highlights: ["Clean-Desk Certified", "Dual Gigabit Fiber", "24/7 Operations"]
+    highlights: ["Clean-desk policy", "Dual Gigabit Fiber", "24/7 Operations"]
   },
   {
     id: 2,
     src: "/image2.png",
     alt: "Velantrio Modern Office Hub & Ceiling Lighting",
     title: "High-Velocity Operational Hub",
-    tag: "Tier-1 Facility",
+    tag: "Dedicated Facility",
     description: "Custom architectural hexagon lighting, inspiring wall art, and open-plan seating designed for seamless team collaboration and continuous quality calibration.",
     highlights: ["Acoustic Design", "Power Backup", "Biometric Access"]
   },

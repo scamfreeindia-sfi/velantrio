@@ -4,8 +4,8 @@ import { Footer } from "../Components/Footer";
 import { ShieldCheck, Lock, Eye, Database } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Security & Compliance | Velantrio",
-  description: "Learn about our rigorous security protocols, ISO certifications, and GDPR compliance measures.",
+  title: "Security & Governance | Velantrio",
+  description: "Learn about Velantrio's information security practices, role-based access control, clean-desk policy, and mutual NDA governance.",
   alternates: {
     canonical: "/security/",
   },
@@ -27,13 +27,13 @@ export default function SecurityPage() {
           <div className="mt-12 grid sm:grid-cols-2 gap-6">
             <SecurityCard 
               icon={ShieldCheck} 
-              title="ISO/IEC 27001 Standard" 
-              desc="We follow ISO/IEC 27001 information security management protocols with regular vulnerability assessments and audits." 
+              title="Clean-Desk & Endpoint Policy" 
+              desc="No external recording devices on the floor, clean-desk policy enforcement, and scheduled internal security reviews." 
             />
             <SecurityCard 
               icon={Lock} 
-              title="AES-256 Encryption" 
-              desc="All data in transit (TLS 1.3) and at rest is secured using military-grade 256-bit encryption with key rotation." 
+              title="Encrypted Data Transfers" 
+              desc="Data in transit (TLS 1.3) and stored project files are protected with encrypted channels and managed key access." 
             />
             <SecurityCard 
               icon={Eye} 
@@ -42,16 +42,16 @@ export default function SecurityPage() {
             />
             <SecurityCard 
               icon={Database} 
-              title="Hardened Delivery Infrastructure" 
-              desc="Delivery nodes are hosted in SOC 2 Type II compliant environments with 24/7 physical access controls." 
+              title="Access-Controlled Facility" 
+              desc="Delivery teams work in physically secured offices with biometric entry logging and 24/7 operational oversight." 
             />
           </div>
 
           <div className="mt-16 space-y-8 text-muted-foreground leading-relaxed text-sm">
             <section className="rounded-2xl border border-border bg-card p-6 sm:p-7 shadow-xs">
-              <h2 className="text-lg font-bold text-foreground mb-2">Regulatory Compliance</h2>
+              <h2 className="text-lg font-bold text-foreground mb-2">Contractual Confidentiality &amp; Governance</h2>
               <p>
-                Velantrio maintains compliance with international data protection frameworks, including GDPR for European clients and HIPAA guidelines for healthcare operations. We conduct regular compliance reviews to maintain institutional audit readiness.
+                Velantrio executes a mutual NDA on every engagement and follows client-defined data handling instructions, role-based access control, and internal operational reviews to support audit readiness.
               </p>
             </section>
 

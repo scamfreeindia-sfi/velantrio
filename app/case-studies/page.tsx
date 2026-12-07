@@ -3,10 +3,14 @@ import { Header } from "@/app/Components/Header";
 import { Footer } from "@/app/Components/Footer";
 import { SectionHeader } from "@/app/Components/SectionHeader";
 import { Briefcase, TrendingUp, CheckCircle2 } from "lucide-react";
+import { VERIFIED_ACCURACY } from "@/app/data/company";
 
 export const metadata: Metadata = {
   title: "Case Studies | Velantrio",
   description: "Read how Velantrio solves complex back-office and data challenges across various industries.",
+  alternates: {
+    canonical: "/case-studies/",
+  },
 };
 
 const caseStudies = [
@@ -25,7 +29,7 @@ const caseStudies = [
     title: "Streamlining Medical Billing for a Healthcare Network",
     industry: "Healthcare",
     challenge: "High claim denial rates (18%) and a backlog of 45 days in medical coding, severely impacting cash flow.",
-    solution: "Integrated a dedicated team of certified medical coders and implemented a rigorous 3-tier quality assurance process for all outgoing claims.",
+    solution: "Integrated a dedicated team of trained medical coders and implemented a rigorous 3-tier quality assurance process for all outgoing claims.",
     results: [
       "Reduced claim denial rate from 18% to 2.1%.",
       "Cleared the 45-day backlog in 3 weeks.",
@@ -39,7 +43,7 @@ const caseStudies = [
     solution: "Mobilized a catalog management team working 24/7. Utilized automated data scraping combined with human-in-the-loop QA.",
     results: [
       "100,000 SKUs successfully published 10 days ahead of schedule.",
-      "Maintained 99.8% data accuracy across all languages.",
+      `Maintained ${VERIFIED_ACCURACY.toLowerCase()} data accuracy across all languages, measured per batch and reported daily.`,
       "Contributed to a record 40% YoY increase in holiday sales."
     ]
   }
@@ -52,6 +56,7 @@ export default function CaseStudiesPage() {
       <main className="flex-grow pt-32 pb-16 sm:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeader
+            as="h1"
             eyebrow="Case Studies"
             title={<>Proven Impact for <span className="text-primary">Global Enterprises</span></>}
             subtitle="Explore how we partner with leading organizations to solve complex operational challenges and drive growth."

@@ -7,7 +7,10 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Careers | Velantrio",
-  description: "Join the Velantrio team. We are looking for passionate individuals to help us scale and deliver exceptional outsourcing solutions.",
+  description: "Join the Velantrio team. We are looking for passionate individuals to help us scale and deliver outsourcing and technology operations from Mohali.",
+  alternates: {
+    canonical: "/careers/",
+  },
 };
 
 const benefits = [
@@ -50,6 +53,7 @@ export default function CareersPage() {
       <main className="flex-grow pt-32 pb-16 sm:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeader
+            as="h1"
             eyebrow="Careers at Velantrio"
             title={<>Build Your Career with <span className="text-primary">Velantrio</span></>}
             subtitle="Join our fast-growing delivery hub in Mohali. Work with global enterprise clients on high-impact data and outsourcing operations."

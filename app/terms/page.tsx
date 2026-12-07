@@ -32,7 +32,7 @@ export default function TermsPage() {
             <section className="rounded-2xl border border-border bg-card p-6 sm:p-7 shadow-xs">
               <h2 className="text-base font-bold text-foreground mb-3">2. Service Delivery & Statements of Work</h2>
               <p>
-                Velantrio Ventures provides institutional BPO, KPO, tele-data validation, and software development services. Commercial engagements are defined by written agreements specifying accuracy benchmarks, escalation paths, and delivery schedules.
+                Velantrio provides BPO, KPO, tele-data validation, and technology development services. Commercial engagements are defined by written agreements specifying accuracy benchmarks, escalation paths, and delivery schedules.
               </p>
             </section>
 

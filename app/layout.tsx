@@ -30,24 +30,10 @@ import StructuredData from "./Components/StructuredData";
 export const metadata: Metadata = {
   metadataBase: new URL("https://velantrio.com"),
   title: {
-    default: "Velantrio Ventures | Business Solutions, Offshore Teams & BPO in India",
-    template: "%s | Velantrio Ventures"
+    default: "Velantrio | Tele Data Validation, BPO & KPO Services, Mohali",
+    template: "%s | Velantrio"
   },
-  description: "Velantrio Ventures is a business solutions and outsourcing company in Mohali & Chandigarh, India helping international businesses streamline operations, build dedicated offshore teams, and scale across BPO, IT consulting, web & CRM development, and data validation.",
-  keywords: [
-    "Best Software Company Mohali",
-    "Top Design Agency Chandigarh",
-    "BPO Services Mohali",
-    "KPO Company Chandigarh",
-    "Tele Data Validation Mohali",
-    "Software Development Chandigarh",
-    "Velantrio Outsourcing India",
-    "IT Services Mohali",
-    "Business Process Outsourcing Chandigarh",
-    "Knowledge Process Outsourcing Mohali",
-    "Back Office Support Chandigarh",
-    "Lead Generation Mohali"
-  ],
+  description: "Velantrio provides tele data validation, BPO, KPO, and dedicated offshore support from Mohali, India with SLA-backed accuracy and daily reporting.",
   authors: [{ name: "Velantrio" }],
   creator: "Velantrio",
   publisher: "Velantrio",
@@ -55,8 +41,8 @@ export const metadata: Metadata = {
     canonical: "https://velantrio.com",
   },
   openGraph: {
-    title: "Velantrio | Smart Outsourcing & Data Validation Solutions",
-    description: "High-performance BPO and KPO solutions. Engineered for accuracy, speed, and global scale.",
+    title: "Velantrio | Tele Data Validation, BPO & KPO Services, Mohali",
+    description: "Velantrio provides tele data validation, BPO, KPO, and dedicated offshore support from Mohali, India with SLA-backed accuracy and daily reporting.",
     url: "https://velantrio.com",
     siteName: "Velantrio",
     locale: "en_US",
@@ -66,14 +52,14 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Velantrio | Smart Outsourcing Solutions",
+        alt: "Velantrio — Tele Data Validation, BPO & KPO Services in Mohali",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Velantrio | Global Outsourcing & Data Validation",
-    description: "Scale your business with high-performance BPO and KPO solutions.",
+    title: "Velantrio | Tele Data Validation, BPO & KPO Services, Mohali",
+    description: "Velantrio provides tele data validation, BPO, KPO, and dedicated offshore support from Mohali, India with SLA-backed accuracy and daily reporting.",
     images: ["/og-image.png"],
   },
   robots: {

@@ -5,35 +5,38 @@ import { SectionHeader } from "@/app/Components/SectionHeader";
 import { ShieldCheck, Lock, Activity, Globe, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Compliance Center | Velantrio",
-  description: "Learn about Velantrio's commitment to Information Security, Data Privacy, Business Continuity, GDPR readiness, and Quality management.",
+  title: "Governance & Practices | Velantrio",
+  description: "Learn about Velantrio's commitment to role-based access control, clean-desk policy, business continuity, and mutual NDA governance.",
+  alternates: {
+    canonical: "/compliance/",
+  },
 };
 
 const complianceFeatures = [
   {
     icon: ShieldCheck,
     title: "Security-First Operating Model",
-    description: "Enterprise-grade security protocols designed to protect your sensitive data at all times. We utilize 256-bit encryption for data at rest and in transit.",
+    description: "Operational security protocols designed to protect sensitive client workflows using encrypted transfer channels and restricted endpoint access.",
   },
   {
     icon: Lock,
-    title: "Data Privacy & NDA Enforcement",
-    description: "Strict adherence to international data privacy standards. Zero-trust architecture ensures only authorized personnel access dedicated client partitions.",
+    title: "Mutual NDA & Access Control",
+    description: "Mutual NDA on every engagement paired with role-based access control so only authorized personnel access dedicated client partitions.",
   },
   {
     icon: Activity,
-    title: "Business Continuity & High Availability",
-    description: "Dual internet feeds, redundant power backups, and failover protocols guarantee 99.9% uptime for continuous 24/7 delivery operations.",
+    title: "Business Continuity & Availability",
+    description: "Dual internet feeds, redundant power backups, and failover protocols support continuous 24/7 delivery operations.",
   },
   {
     icon: Globe,
-    title: "GDPR & International Data Standards",
-    description: "Full compliance with GDPR principles, standard contractual clauses (SCCs), and data subject access protocols for European and global clients.",
+    title: "Client-Scoped Data Governance",
+    description: "Clean-desk policy, documented data retention schedules, and client-specific handling workflows for international teams.",
   },
   {
     icon: CheckCircle2,
-    title: "ISO/IEC 27001 & ISO 9001 Alignment",
-    description: "Systematic information security management and multi-stage QA processes ensuring all deliverables meet rigorous accuracy benchmarks.",
+    title: "Multi-Stage QA Governance",
+    description: "Structured dual-layer quality assurance with SLA-backed accuracy, measured per batch and reported daily.",
   },
 ];
 
@@ -44,9 +47,10 @@ export default function CompliancePage() {
       <main className="flex-grow pt-32 pb-16 sm:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeader
-            eyebrow="Compliance & Governance"
-            title={<>Enterprise Security & <span className="text-primary">Compliance</span></>}
-            subtitle="Giving risk-averse procurement and operations teams complete confidence through transparent governance and verifiable protocols."
+            as="h1"
+            eyebrow="Security & Governance"
+            title={<>Operational Security &amp; <span className="text-primary">Governance</span></>}
+            subtitle="Giving risk-aware procurement and operations teams confidence through mutual NDAs, role-based access control, and transparent daily reporting."
           />
 
           <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
