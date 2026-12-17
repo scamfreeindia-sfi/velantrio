@@ -114,6 +114,20 @@ export const keyServices: KeyServiceItem[] = [
     ],
   },
   {
+    id: "ai-services",
+    title: "AI Solutions & Workflow Automation",
+    shortTitle: "AI Solutions",
+    category: "Applied AI & Automation",
+    sla: "Human QA Controlled",
+    summary: "Practical AI assistants, intelligent automation, and custom workflows that improve speed without removing human oversight.",
+    desc: "We design, integrate, and manage AI solutions for customer support, document processing, lead qualification, knowledge management, and repetitive business operations.",
+    points: [
+      "Custom AI chatbots, virtual assistants & knowledge search",
+      "LLM integrations, document intelligence & workflow automation",
+      "Human-in-the-loop QA, guardrails & measurable ROI tracking",
+    ],
+  },
+  {
     id: "data-management",
     title: "Data Management & Validation",
     shortTitle: "Data Management & Validation",

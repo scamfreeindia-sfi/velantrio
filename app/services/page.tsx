@@ -5,7 +5,7 @@ import { Footer } from "../Components/Footer";
 
 export const metadata: Metadata = {
   title: "Our Key Services | Velantrio",
-  description: "Dedicated Offshore Teams, Business Process Outsourcing (BPO), IT Consulting, Web & CRM Development, Digital Operations, and Tele Data Validation from Mohali, India.",
+  description: "Dedicated Offshore Teams, BPO, IT Consulting, Web & CRM Development, Digital Operations, AI Solutions, and Tele Data Validation from Mohali, India.",
   alternates: {
     canonical: "/services/",
   },
@@ -22,7 +22,7 @@ export default function ServicesPage() {
               Our Key <span className="text-primary">Services & Solutions</span>
             </h1>
             <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-3xl leading-relaxed">
-              We partner with international businesses to deliver dedicated offshore teams, BPO, IT consulting, web &amp; CRM development, digital operations, and high-accuracy data validation from India.
+              We partner with international businesses to deliver dedicated offshore teams, BPO, IT consulting, web &amp; CRM development, digital operations, AI solutions, and high-accuracy data validation from India.
             </p>
           </div>
         </div>

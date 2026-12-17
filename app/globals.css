@@ -56,7 +56,7 @@
 
 :root {
   --radius: 0.75rem;
-  --font-display: var(--font-geist-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-plus-jakarta), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* LIGHT THEME BY DEFAULT — Crisp, Solid, Trustworthy Enterprise Look */
   --background: #f8fafc;

@@ -14,6 +14,7 @@ import {
   Check,
   XCircle,
   FileCheck,
+  Bot,
 } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 import { keyServices, VERIFIED_ACCURACY } from "../data/company";
@@ -25,6 +26,7 @@ const serviceIcons: Record<string, React.ComponentType<{ className?: string }>> 
   "web-crm": Code2,
   "digital-operations": Briefcase,
   "data-management": Database,
+  "ai-services": Bot,
 };
 
 export function Services() {
@@ -40,6 +42,9 @@ export function Services() {
     }
   }, []);
 
+  const aiService = keyServices.find((service) => service.id === "ai-services");
+  const coreServices = keyServices.filter((service) => service.id !== "ai-services");
+
   return (
     <section id="services" className="relative py-12 sm:py-16 lg:py-20 border-b border-border bg-card">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -47,7 +52,7 @@ export function Services() {
           eyebrow="Our Key Services"
           title={
             <>
-              Offshore Teams, <span className="text-primary">BPO &amp; Technology</span> Solutions
+              Offshore Teams, <span className="text-primary">AI, BPO &amp; Technology</span> Solutions
             </>
           }
           subtitle="Velantrio helps international businesses streamline operations, access skilled talent, and scale efficiently from our Mohali & Chandigarh delivery hub."
@@ -157,9 +162,54 @@ export function Services() {
           </div>
         </div>
 
-        {/* 6 Core Key Services Grid */}
+        {aiService && (
+          <div
+            id={aiService.id}
+            className="mt-8 scroll-mt-28 rounded-2xl border border-primary/30 bg-primary/[0.035] p-6 sm:p-7 shadow-xs"
+          >
+            <div className="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-6 lg:items-center">
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <span className="text-[11px] font-bold tracking-wider uppercase text-primary">
+                    {aiService.category}
+                  </span>
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-muted border border-border text-foreground">
+                    {aiService.sla}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-3.5">
+                  <div className="h-11 w-11 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+                    <Bot className="h-5 w-5" />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+                    {aiService.title}
+                  </h3>
+                </div>
+
+                <p className="mt-3 text-sm text-muted-foreground leading-relaxed max-w-xl">
+                  {aiService.desc}
+                </p>
+              </div>
+
+              <ul className="grid sm:grid-cols-3 lg:grid-cols-1 gap-3">
+                {aiService.points.map((point) => (
+                  <li
+                    key={point}
+                    className="flex items-start gap-2 rounded-lg border border-border bg-card px-3 py-3 text-xs text-foreground"
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
+
+        {/* Core Key Services Grid */}
         <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {keyServices.map((service) => {
+          {coreServices.map((service) => {
             const Icon = serviceIcons[service.id] ?? Database;
             return (
               <div

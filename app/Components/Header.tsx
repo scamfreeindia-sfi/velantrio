@@ -94,7 +94,7 @@ export function Header() {
                 </span>
               </div>
               <span className="text-[11px] text-muted-foreground font-medium -mt-0.5">
-                BPO, KPO & Software Solutions
+                IT & Software Solutions
               </span>
             </div>
           </Link>
