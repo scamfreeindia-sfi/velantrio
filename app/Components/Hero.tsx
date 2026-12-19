@@ -18,7 +18,6 @@ export function Hero() {
   return (
     <section className="relative pt-28 pb-8 sm:pt-32 sm:pb-12 lg:pt-36 lg:pb-12 overflow-hidden border-b border-border bg-gradient-to-b from-card via-background to-muted/20">
 
-      {/* Background architectural grid */}
       <div
         className="absolute inset-0 opacity-[0.035] pointer-events-none"
         style={{
@@ -27,16 +26,9 @@ export function Hero() {
           maskImage: "radial-gradient(ellipse at 50% 20%, black 40%, transparent 80%)",
         }}
       />
-
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-
-        {/* Main 12-Column Grid */}
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-
-          {/* Left Column: Value Proposition & Structured Metrics */}
-          <div className="lg:col-span-7 space-y-6">
-
-            {/* Live Operational Status Badge */}
+          <div className="lg:col-span-7 space-y-4">
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold shadow-xs">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -46,20 +38,16 @@ export function Hero() {
               <span className="text-border">|</span>
               <span className="text-muted-foreground font-medium">Mohali &amp; Chandigarh Delivery Center</span>
             </div>
-
-            {/* Structured Headline */}
             <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-foreground leading-[1.12]">
               Business Solutions &amp; <span className="text-primary">Dedicated Offshore Teams</span> Built for Scale
             </h1>
-
-            {/* Clear, Grounded Subtitle */}
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl">
               Velantrio helps international businesses streamline operations, access skilled talent in India,
-              and scale efficiently across BPO, IT consulting, web &amp; CRM development, digital operations, and tele data validation.
+              and scale efficiently across IT consulting, AI solutions, web &amp; CRM development, digital operations, Business Process Outsourcing and tele data validation.
             </p>
 
             {/* Action Buttons */}
-            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+            <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
               <Link
                 href="/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary text-primary-foreground px-6 py-3.5 text-sm font-semibold hover:bg-primary/90 transition-colors shadow-xs"
@@ -97,7 +85,7 @@ export function Hero() {
             </div>
 
           </div>
-
+ 
           {/* Right Column: Structured Enterprise Operations Console */}
           <div className="lg:col-span-5">
             <div className="rounded-2xl border border-border bg-card shadow-sm p-5 sm:p-6">

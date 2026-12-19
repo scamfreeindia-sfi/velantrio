@@ -30,7 +30,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="border-t border-border bg-card">
+    <footer className="border-t border-white/15 bg-[#253285] text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-16">
         
         {/* Top Grid */}
@@ -39,7 +39,7 @@ export function Footer() {
           {/* Company Brief Column */}
           <div className="md:col-span-4 space-y-4">
             <Link href="/" className="flex items-center gap-3 group">
-              <div className="relative h-9 w-9 rounded-xl overflow-hidden shrink-0 border border-border/80 shadow-2xs group-hover:border-primary/50 transition-colors">
+              <div className="relative h-9 w-9 rounded-xl overflow-hidden shrink-0 border border-white/20 shadow-2xs group-hover:border-white/50 transition-colors">
                 <Image
                   src="/logo.png"
                   alt="Velantrio logo"
@@ -48,27 +48,27 @@ export function Footer() {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-extrabold text-base tracking-tight text-foreground">
+                <span className="font-extrabold text-base tracking-tight text-white">
                   Velantrio
                 </span>
               </div>
             </Link>
 
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
               Velantrio helps international businesses streamline operations, access skilled talent, and build reliable offshore teams from India across BPO, IT consulting, web &amp; CRM development, and data validation.
             </p>
-            <p className="text-xs font-semibold text-primary">
+            <p className="text-xs font-semibold text-white">
               Your Extended Team, Your Growth Partner.
             </p>
 
-            <div className="pt-1 space-y-2 text-xs text-muted-foreground">
+            <div className="pt-1 space-y-2 text-xs text-white/85">
               <div className="flex items-start gap-2">
-                <MapPin className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
+                <MapPin className="h-3.5 w-3.5 text-white shrink-0 mt-0.5" />
                 <span>Plot No. I-36, Sector 83, JLPL Industrial Area, SAS Nagar (Mohali), Punjab 140306</span>
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 text-primary shrink-0" />
-                <a href="mailto:info@velantrio.com" className="hover:text-foreground">info@velantrio.com</a>
+                <Mail className="h-3.5 w-3.5 text-white shrink-0" />
+                <a href="mailto:info@velantrio.com" className="hover:text-white transition-colors">info@velantrio.com</a>
               </div>
             </div>
 
@@ -81,7 +81,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="h-8 w-8 rounded-lg border border-border bg-card flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
+                    className="h-8 w-8 rounded-lg border border-white/20 bg-white/10 flex items-center justify-center text-white/85 hover:text-white hover:border-white/50 transition-colors"
                   >
                     <Icon className="h-3.5 w-3.5" />
                   </a>
@@ -100,6 +100,7 @@ export function Footer() {
                 { name: "IT Consulting & Tech", href: "/services#it-consulting" },
                 { name: "Web & CRM Development", href: "/services#web-crm" },
                 { name: "Digital Operations Support", href: "/services#digital-operations" },
+                { name: "AI Solutions", href: "/ai-solutions" },
                 { name: "Data Management & Validation", href: "/services#data-management" }
               ]}
             />
@@ -129,19 +130,19 @@ export function Footer() {
         </div>
 
         {/* Bottom Verification Strip */}
-        <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
+        <div className="mt-12 pt-8 border-t border-white/15 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/80">
           <div className="flex flex-wrap gap-x-4 gap-y-1 items-center">
             <span>© {new Date().getFullYear()} Velantrio. All rights reserved.</span>
-            <span className="text-border">|</span>
+            <span className="text-white/30">|</span>
             <span>GSTIN: 03IHZPS5878A1ZK</span>
-            <span className="text-border">|</span>
+            <span className="text-white/30">|</span>
             <span>Delivery Hub: Mohali &amp; Chandigarh, Punjab</span>
           </div>
           <div className="flex gap-4">
-            <Link href="/privacy" className="hover:text-foreground transition-colors">Privacy</Link>
-            <Link href="/terms" className="hover:text-foreground transition-colors">Terms</Link>
-            <Link href="/security" className="hover:text-foreground transition-colors">Security</Link>
-            <Link href="/compliance" className="hover:text-foreground transition-colors">Compliance</Link>
+            <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
+            <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
+            <Link href="/security" className="hover:text-white transition-colors">Security</Link>
+            <Link href="/compliance" className="hover:text-white transition-colors">Compliance</Link>
           </div>
         </div>
 
@@ -153,13 +154,13 @@ export function Footer() {
 function FooterCol({ title, links }: { title: string; links: { name: string; href: string }[] }) {
   return (
     <div>
-      <div className="text-xs font-bold uppercase tracking-wider text-foreground mb-4">
+      <div className="text-xs font-bold uppercase tracking-wider text-white mb-4">
         {title}
       </div>
-      <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
+      <ul className="space-y-2 text-xs sm:text-sm text-white/80">
         {links.map((l) => (
           <li key={l.name}>
-            <Link href={l.href} className="hover:text-foreground transition-colors">
+            <Link href={l.href} className="hover:text-white transition-colors">
               {l.name}
             </Link>
           </li>

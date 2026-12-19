@@ -57,22 +57,7 @@ export function Contact() {
                 label="Government Tax ID (GSTIN)" 
                 value="03IHZPS5878A1ZK" 
               />
-            </div>
-
-            <div className="pt-4 border-t border-border space-y-1.5">
-              <div className="flex items-center gap-2 text-xs font-bold text-foreground">
-                <Clock className="h-4 w-4 text-primary shrink-0" />
-                <span>24/7/365 Continuous Production Hub</span>
-              </div>
-              <p className="text-xs text-muted-foreground pl-6 leading-relaxed">
-                Sales & Solution Architects: Mon–Sat, 9:00 AM – 7:00 PM IST. Global production operations active 24 hours a day.
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-border flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-400 font-medium">
-              <ShieldCheck className="h-4 w-4 shrink-0" />
-              <span>Standard Mutual NDA executed upon inquiry</span>
-            </div>
+            </div>           
           </div>
 
           {/* Structured Intake Form */}

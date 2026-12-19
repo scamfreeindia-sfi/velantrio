@@ -4,25 +4,21 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
 import Image from "next/image";
-import { ShieldCheck, ArrowRight, Menu, X, Phone } from "lucide-react";
+import { ShieldCheck, ArrowRight, Menu, X } from "lucide-react";
 
 const links = [
   { href: "/services", label: "Services" },
-  { href: "/industries", label: "Industries" },
-  { href: "/case-studies", label: "Case Studies" },
-  { href: "/resources", label: "Resources" },
+  { href: "/ai-solutions", label: "AI Solutions" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
+  { href: "/careers", label: "Career" }
 ];
-
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
   useEffect(() => {
     let frameId: number;
     let ticking = false;
-
     const onScroll = () => {
       if (!ticking) {
         frameId = requestAnimationFrame(() => {
@@ -38,32 +34,8 @@ export function Header() {
       cancelAnimationFrame(frameId);
     };
   }, []);
-
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-200">
-      {/* Top Operations Utility Banner */}
-      <div className="bg-slate-900 text-slate-200 text-[11px] py-1.5 px-4 hidden sm:block border-b border-slate-800">
-        <div className="mx-auto max-w-7xl flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5 font-medium">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              24/7 Operations Hub: Mohali & Chandigarh, India
-            </span>
-            <span className="text-slate-600">|</span>
-            <span className="text-slate-400">SLA-Backed &lt; 2-Hour Response Target</span>
-          </div>
-          <div className="flex items-center gap-4 text-slate-300">
-            <a href="tel:+918930071652" className="flex items-center gap-1 hover:text-white transition-colors">
-              <Phone className="h-3 w-3 text-primary" />
-              <span>+91 8930071652</span>
-            </a>
-            <span className="text-slate-600">|</span>
-            <span className="text-slate-400 font-mono text-[10px]">GSTIN: 03IHZPS5878A1ZK</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Navigation Bar */}
+    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-200">      
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-2.5 sm:py-3">
         <nav
           className={`flex items-center justify-between rounded-xl px-4 sm:px-6 py-3 transition-all duration-200 ${
@@ -72,7 +44,6 @@ export function Header() {
               : "bg-card/90 backdrop-blur-sm border border-border/80 shadow-xs"
           }`}
         >
-          {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
             <div className="relative h-9 w-9 rounded-xl overflow-hidden shrink-0 border border-border/80 shadow-2xs group-hover:border-primary/50 transition-colors">
               <Image
@@ -94,12 +65,10 @@ export function Header() {
                 </span>
               </div>
               <span className="text-[11px] text-muted-foreground font-medium -mt-0.5">
-                IT & Software Solutions
+                IT, AI & Software Solutions
               </span>
             </div>
           </Link>
-
-          {/* Desktop Links */}
           <div className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium">
             {links.map((l) => (
               <Link
@@ -111,19 +80,15 @@ export function Header() {
               </Link>
             ))}
           </div>
-
-          {/* Right Side Actions */}
           <div className="flex items-center gap-3">
             <ThemeToggle />
-
             <Link
               href="/contact"
               className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-4 py-2 text-xs sm:text-sm font-semibold hover:bg-primary/90 transition-all duration-150 shadow-xs"
             >
-              <span>Request a Proposal</span>
+              <span>Become a Partner</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
-
             <button
               className="md:hidden text-foreground p-2 rounded-lg hover:bg-muted transition-colors"
               onClick={() => setOpen(!open)}
@@ -157,7 +122,7 @@ export function Header() {
                 onClick={() => setOpen(false)}
                 className="w-full flex items-center justify-center gap-2 rounded-lg bg-primary text-primary-foreground py-2.5 text-sm font-semibold text-center shadow-xs"
               >
-                <span>Request a Proposal</span>
+                <span>Become a Partner</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

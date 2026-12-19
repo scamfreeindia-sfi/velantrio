@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { MessageCircle, Send, X } from "lucide-react";
+import { Send, X } from "lucide-react";
 
 type Message = {
   role: "user" | "assistant";
@@ -134,19 +135,25 @@ export default function ChatbotWidget() {
         role="dialog"
         aria-modal="false"
       >
-        <header className="flex shrink-0 items-center justify-between border-b border-stone-200 bg-stone-50 px-5 py-4">
+        <header className="flex shrink-0 items-center justify-between border-b border-[#1d2870] bg-[#253285] px-5 py-4 text-white">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-stone-900 text-white">
-              <MessageCircle aria-hidden="true" size={19} strokeWidth={1.8} />
+            <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white/80 bg-white shadow-sm ring-2 ring-white/20">
+              <Image
+                src="/chatbot.png"
+                alt=""
+                width={44}
+                height={44}
+                className="h-full w-full scale-[1.55] object-contain"
+              />
             </div>
             <div>
-              <h2 className="text-sm font-semibold tracking-tight text-stone-900">
+              <h2 className="text-sm font-semibold tracking-tight text-white">
                 Velantrio Ventures
               </h2>
-              <p className="mt-0.5 flex items-center gap-1.5 text-xs text-stone-500">
+              <p className="mt-0.5 flex items-center gap-1.5 text-xs text-white/80">
                 <span
                   aria-label="Online"
-                  className="h-1.5 w-1.5 rounded-full bg-emerald-500"
+                  className="h-2 w-2 rounded-full bg-emerald-400"
                 />
                 Typically replies in seconds
               </p>
@@ -156,7 +163,7 @@ export default function ChatbotWidget() {
             type="button"
             onClick={() => setIsOpen(false)}
             aria-label="Close chat"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-stone-500 transition-colors hover:bg-stone-200 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-700"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <X aria-hidden="true" size={18} />
           </button>
@@ -177,7 +184,7 @@ export default function ChatbotWidget() {
                 <p
                   className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                     isUser
-                      ? "rounded-br-md bg-stone-900 text-white"
+                      ? "rounded-br-md bg-[#253285] text-white"
                       : "rounded-bl-md bg-stone-100 text-stone-800"
                   }`}
                 >
@@ -246,26 +253,50 @@ export default function ChatbotWidget() {
             type="submit"
             disabled={isLoading || !input.trim()}
             aria-label="Send message"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-stone-900 text-white transition-colors hover:bg-stone-700 disabled:cursor-not-allowed disabled:bg-stone-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-700"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#253285] text-white transition-colors hover:bg-[#1d2870] disabled:cursor-not-allowed disabled:bg-stone-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#253285]"
           >
             <Send aria-hidden="true" size={17} strokeWidth={1.8} />
           </button>
         </form>
       </section>
 
-      <button
-        type="button"
-        onClick={() => setIsOpen((open) => !open)}
-        aria-label={isOpen ? "Close chat" : "Open chat"}
-        aria-expanded={isOpen}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-stone-900 text-white shadow-lg shadow-stone-900/20 transition duration-200 hover:scale-105 hover:bg-stone-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-700 motion-reduce:transition-none"
-      >
-        {isOpen ? (
-          <X aria-hidden="true" size={22} strokeWidth={1.8} />
-        ) : (
-          <MessageCircle aria-hidden="true" size={23} strokeWidth={1.8} />
+      <div className="relative">
+        {!isOpen && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-full bg-[#253285]/25 animate-ping motion-reduce:animate-none"
+          />
         )}
-      </button>
+        <button
+          type="button"
+          onClick={() => setIsOpen((open) => !open)}
+          aria-label={isOpen ? "Close chat" : "Open chat"}
+          aria-expanded={isOpen}
+          className={`relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full transition duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#253285] motion-reduce:transition-none ${
+            isOpen
+              ? "bg-[#253285] text-white shadow-[0_10px_28px_-4px_rgba(37,50,133,0.45)] hover:bg-[#1d2870]"
+              : "border-2 border-[#253285] bg-white ring-4 ring-[#253285]/15 shadow-[0_12px_32px_-4px_rgba(37,50,133,0.45)] hover:bg-blue-50/40"
+          }`}
+        >
+          {isOpen ? (
+            <X aria-hidden="true" size={22} strokeWidth={1.8} />
+          ) : (
+            <Image
+              src="/chatbot.png"
+              alt=""
+              width={64}
+              height={64}
+              className="h-full w-full scale-[1.55] object-contain"
+            />
+          )}
+        </button>
+        {!isOpen && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-0.5 top-0.5 h-3.5 w-3.5 rounded-full bg-emerald-500 ring-2 ring-white"
+          />
+        )}
+      </div>
     </div>
   );
 }

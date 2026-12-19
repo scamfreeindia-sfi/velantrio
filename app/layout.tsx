@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
-import "./globals.css";
 import ChatbotWidget from "@/components/ChatbotWidget";
+import StructuredData from "./Components/StructuredData";
+import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -15,31 +16,35 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+const SITE_URL = "https://velantrio.com";
+const SITE_NAME = "Velantrio Ventures";
+const DEFAULT_TITLE =
+  "Velantrio Ventures | IT, AI, Software & Outsourcing in Mohali";
+const DEFAULT_DESCRIPTION =
+  "Velantrio Ventures delivers IT, AI & software solutions alongside Business Process Outsourcing (BPO) and Knowledge Process Outsourcing (KPO) from Mohali.";
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#0f172a",
 };
 
-import StructuredData from "./Components/StructuredData";
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://velantrio.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Velantrio | Tele Data Validation, BPO & KPO Services, Mohali",
-    template: "%s | Velantrio"
+    default: DEFAULT_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description: "Velantrio provides tele data validation, BPO, KPO, and dedicated offshore support from Mohali, India with SLA-backed accuracy and daily reporting.",
-  authors: [{ name: "Velantrio" }],
-  creator: "Velantrio",
-  publisher: "Velantrio",
-  alternates: {
-    canonical: "https://velantrio.com",
-  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   openGraph: {
-    title: "Velantrio | Tele Data Validation, BPO & KPO Services, Mohali",
-    description: "Velantrio provides tele data validation, BPO, KPO, and dedicated offshore support from Mohali, India with SLA-backed accuracy and daily reporting.",
-    url: "https://velantrio.com",
-    siteName: "Velantrio",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
     images: [
@@ -47,14 +52,14 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Velantrio — Tele Data Validation, BPO & KPO Services in Mohali",
+        alt: DEFAULT_TITLE,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Velantrio | Tele Data Validation, BPO & KPO Services, Mohali",
-    description: "Velantrio provides tele data validation, BPO, KPO, and dedicated offshore support from Mohali, India with SLA-backed accuracy and daily reporting.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     images: ["/og-image.png"],
   },
   robots: {
@@ -89,11 +94,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      </head>
-      <body className="min-h-full flex flex-col">
+      <body className="flex min-h-full flex-col">
         <StructuredData />
         {children}
         <ChatbotWidget />
