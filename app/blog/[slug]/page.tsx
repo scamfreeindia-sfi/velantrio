@@ -20,12 +20,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return { title: "Post Not Found" };
 
   return {
-    title: `${post.title} | Velantrio Insights`,
+    title: `${post.title}`,
     description: post.description,
     alternates: {
       canonical: `/blog/${slug}/`,
     },
     openGraph: {
+      images: ["/og-image.png"],
       title: post.title,
       description: post.description,
       type: "article",
@@ -43,7 +44,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     notFound();
   }
 
-  const date = new Date(post.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  const date = new Date(post.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 
   return (
     <PageShell>
@@ -54,7 +55,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         title={post.title}
         subtitle={`${date} · By ${post.author}`}
       />
-      <PageSection width="narrow">
+      <PageSection width="narrow" beforeRise>
         <article className="article-body" dangerouslySetInnerHTML={{ __html: post.content }} />
       </PageSection>
       <ClosingCta

@@ -8,7 +8,7 @@ import { PageShell } from "@/app/Components/site/PageShell";
 import { Reveal } from "@/app/Components/site/Reveal";
 
 export const metadata: Metadata = {
-  title: "Insights & Articles | Velantrio Outsourcing",
+  title: "Insights & Articles",
   description: "Expert advice on BPO, KPO, and data validation from the Velantrio team.",
   alternates: {
     canonical: "/blog/",
@@ -23,19 +23,19 @@ export default function BlogPage() {
         title="Industry Insights & Analysis"
         subtitle="Explore our latest strategic articles on optimizing back-office operations, QA calibration, and global scale."
       />
-      <PageSection tone="tint">
+      <PageSection tone="steel">
         <div className="grid md:grid-cols-2 gap-6">
           {blogPosts.map((post, i) => (
             <Reveal key={post.slug} delay={(i % 2) * 90}>
               <Link
                 href={`/blog/${post.slug}`}
-                className="home-card home-card-lift group flex flex-col p-7 sm:p-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                className="home-card home-card-lift group flex flex-col p-7 sm:p-10 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-primary"
               >
                 <p className="text-sm font-medium text-muted-foreground">
                   <span className="font-semibold text-primary">{post.category}</span> ·{" "}
-                  {new Date(post.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+                  {new Date(post.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}
                 </p>
-                <h2 className="mt-4 text-[1.625rem] font-semibold leading-snug tracking-[-0.02em] text-foreground text-balance">
+                <h2 className="font-display-wide mt-4 text-[1.625rem] font-semibold leading-snug tracking-[-0.02em] text-foreground text-balance">
                   {post.title}
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-muted-foreground">{post.description}</p>

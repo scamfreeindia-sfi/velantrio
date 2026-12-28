@@ -32,16 +32,17 @@ export async function generateMetadata({
   const service = coreServices.find((item) => item.id === slug);
 
   if (!service) {
-    return { title: "Service Not Found | Velantrio" };
+    return { title: "Service Not Found" };
   }
 
   return {
-    title: `${service.title} | Velantrio`,
+    title: `${service.title}`,
     description: service.desc,
     alternates: {
       canonical: `/services/${slug}/`,
     },
     openGraph: {
+      images: ["/og-image.png"],
       title: `${service.title} | Velantrio`,
       description: service.summary,
     },
@@ -70,10 +71,10 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         <ButtonLink href="/services" variant="outline">Explore All Services</ButtonLink>
       </PageHero>
 
-      <PageSection>
+      <PageSection beforeRise>
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-24">
           <div>
-            <SectionHeading align="left" title="Key Capabilities & Deliverables" />
+            <SectionHeading layout="stacked" title="Key Capabilities & Deliverables" />
             <Reveal className="mt-6 space-y-5 text-lg leading-relaxed text-muted-foreground">
               <p>{service.desc}</p>
               <p>Delivered from our managed hub in {companyProfile.location}.</p>
@@ -92,7 +93,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         </div>
       </PageSection>
 
-      <PageSection tone="navy">
+      <PageSection tone="graphite">
         <SectionHeading onDark eyebrow="How We Deliver" title="Built on Structured Execution" subtitle={companyProfile.partnershipStatement} />
         <div className="mt-14 lg:mt-20 grid md:grid-cols-3 gap-10">
           {partnershipPillars.map((pillar, i) => (
@@ -103,14 +104,14 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         </div>
       </PageSection>
 
-      <PageSection tone="tint">
+      <PageSection tone="steel" beforeRise>
         <SectionHeading eyebrow="More Solutions" title="Explore Other Services" />
         <div className="mt-14 lg:mt-20 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {[...otherServices, ...keyServices.filter((item) => item.id === "ai-services")].map((item, i) => (
             <Reveal key={item.id} delay={(i % 3) * 90}>
               <Link
                 href={item.id === "ai-services" ? "/ai-solutions" : `/services/${item.id}`}
-                className="home-card home-card-lift group flex flex-col p-7 sm:p-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                className="home-card home-card-lift group flex flex-col p-7 sm:p-8 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-primary"
               >
                 <ServiceIcon id={item.id} className="h-8 w-8 text-primary" />
                 <h3 className="mt-7 text-[1.375rem] font-semibold leading-snug tracking-tight text-foreground">{item.shortTitle}</h3>

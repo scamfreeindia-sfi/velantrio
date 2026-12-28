@@ -8,7 +8,7 @@ import { Reveal } from "@/app/Components/site/Reveal";
 import { VERIFIED_ACCURACY } from "@/app/data/company";
 
 export const metadata: Metadata = {
-  title: "Case Studies | Velantrio",
+  title: "Case Studies",
   description: "Read how Velantrio solves complex back-office and data challenges across various industries.",
   alternates: {
     canonical: "/case-studies/",
@@ -59,14 +59,14 @@ export default function CaseStudiesPage() {
         title="Proven Impact for Global Enterprises"
         subtitle="Explore how we partner with leading organizations to solve complex operational challenges and drive growth."
       />
-      <PageSection tone="tint">
+      <PageSection tone="steel" beforeRise>
         <div className="space-y-8">
           {caseStudies.map((study) => (
             <Reveal key={study.title}>
               <article className="home-card grid lg:grid-cols-[1.1fr_0.9fr] overflow-hidden">
                 <div className="p-7 sm:p-10 lg:p-12">
                   <p className="text-sm font-semibold text-primary">{study.industry}</p>
-                  <h2 className="mt-3 text-[clamp(1.6rem,2.6vw,2.25rem)] font-semibold leading-tight tracking-[-0.02em] text-foreground text-balance">
+                  <h2 className="font-display-wide mt-3 text-[clamp(1.6rem,2.6vw,2.25rem)] font-semibold leading-tight tracking-[-0.02em] text-foreground text-balance">
                     {study.title}
                   </h2>
                   <h3 className="mt-8 text-lg font-semibold text-foreground">The Challenge</h3>
@@ -74,12 +74,12 @@ export default function CaseStudiesPage() {
                   <h3 className="mt-6 text-lg font-semibold text-foreground">Our Solution</h3>
                   <p className="mt-2 text-base leading-relaxed text-muted-foreground">{study.solution}</p>
                 </div>
-                <div className="bg-navy-soft p-7 sm:p-10 lg:p-12 text-white">
+                <div className="bg-cobalt p-7 sm:p-10 lg:p-12 text-white">
                   <h3 className="text-lg font-semibold">Measurable Results</h3>
                   <ul className="mt-4 divide-y divide-white/20">
                     {study.results.map((result) => (
                       <li key={result} className="flex items-start gap-4 py-5 text-lg leading-snug">
-                        <Check className="mt-0.5 h-5 w-5 shrink-0 text-ice" aria-hidden />
+                        <Check className="mt-0.5 h-5 w-5 shrink-0 text-silver" aria-hidden />
                         {result}
                       </li>
                     ))}

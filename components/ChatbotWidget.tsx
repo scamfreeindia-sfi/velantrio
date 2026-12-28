@@ -27,8 +27,9 @@ function isChatResponse(value: unknown): value is ChatResponse {
 
 const quickActions = [
   "IT & Web Development",
+  "AI Solutions",
   "BPO / KPO Outsourcing",
-  "UK Logistics Support",
+  "Logistics Support",
   "Other Inquiry",
 ];
 
@@ -40,7 +41,7 @@ const initialMessages: Message[] = [
 ];
 
 const fallbackReply =
-  "I'm sorry, I couldn't send that just now. Please try again in a moment, or reach out through our contact page.";
+  "I'm sorry, I couldn't send that just now. Please try again in a moment, or email info@velantrio.com.";
 const chatApiUrl =
   process.env.NEXT_PUBLIC_CHAT_API_URL ?? "https://scamfreeind.in/api/chat";
 
@@ -54,20 +55,21 @@ export default function ChatbotWidget() {
   const inputRef = useRef<HTMLInputElement>(null);
   const messageEndRef = useRef<HTMLDivElement>(null);
   const requestInProgressRef = useRef(false);
-  const sessionIdRef = useRef(
-    typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
-      ? crypto.randomUUID()
-      : `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-  );
+  const sessionIdRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (isOpen) {
-      inputRef.current?.focus();
-    }
+    if (!isOpen) return;
+    inputRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen]);
 
   useEffect(() => {
-    messageEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    // Only while open: scrolling a hidden panel can move the page itself.
+    if (isOpen) messageEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [messages, isLoading, isOpen]);
 
   async function sendMessage(content: string) {
@@ -80,6 +82,10 @@ export default function ChatbotWidget() {
     ];
 
     requestInProgressRef.current = true;
+    sessionIdRef.current ??=
+      typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     setHasStartedChat(true);
     setMessages(updatedMessages);
     setInput("");
@@ -96,6 +102,7 @@ export default function ChatbotWidget() {
         }),
       });
 
+      if (!response.ok) throw new Error(`Chat request failed with ${response.status}`);
       const result: unknown = await response.json();
       if (!isChatResponse(result)) {
         throw new Error("Chat response did not match the expected format");
@@ -135,7 +142,7 @@ export default function ChatbotWidget() {
         role="dialog"
         aria-modal="false"
       >
-        <header className="flex shrink-0 items-center justify-between border-b border-[#1d2870] bg-[#253285] px-5 py-4 text-white">
+        <header className="flex shrink-0 items-center justify-between border-b border-[#083596] bg-[#0b45c4] px-5 py-4 text-white">
           <div className="flex items-center gap-3">
             <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white/80 bg-white shadow-sm ring-2 ring-white/20">
               <Image
@@ -184,7 +191,7 @@ export default function ChatbotWidget() {
                 <p
                   className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                     isUser
-                      ? "rounded-br-md bg-[#253285] text-white"
+                      ? "rounded-br-md bg-[#0b45c4] text-white"
                       : "rounded-bl-md bg-stone-100 text-stone-800"
                   }`}
                 >
@@ -253,7 +260,7 @@ export default function ChatbotWidget() {
             type="submit"
             disabled={isLoading || !input.trim()}
             aria-label="Send message"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#253285] text-white transition-colors hover:bg-[#1d2870] disabled:cursor-not-allowed disabled:bg-stone-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#253285]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0b45c4] text-white transition-colors hover:bg-[#083596] disabled:cursor-not-allowed disabled:bg-stone-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b45c4]"
           >
             <Send aria-hidden="true" size={17} strokeWidth={1.8} />
           </button>
@@ -264,7 +271,7 @@ export default function ChatbotWidget() {
         {!isOpen && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-full bg-[#253285]/25 animate-ping motion-reduce:animate-none"
+            className="pointer-events-none absolute inset-0 rounded-full bg-[#0b45c4]/25 animate-ping motion-reduce:animate-none"
           />
         )}
         <button
@@ -272,10 +279,10 @@ export default function ChatbotWidget() {
           onClick={() => setIsOpen((open) => !open)}
           aria-label={isOpen ? "Close chat" : "Open chat"}
           aria-expanded={isOpen}
-          className={`relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full transition duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#253285] motion-reduce:transition-none ${
+          className={`relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full transition duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b45c4] motion-reduce:transition-none ${
             isOpen
-              ? "bg-[#253285] text-white shadow-[0_10px_28px_-4px_rgba(37,50,133,0.45)] hover:bg-[#1d2870]"
-              : "border-2 border-[#253285] bg-white ring-4 ring-[#253285]/15 shadow-[0_12px_32px_-4px_rgba(37,50,133,0.45)] hover:bg-blue-50/40"
+              ? "bg-[#0b45c4] text-white shadow-[0_10px_28px_-4px_rgba(11,69,196,0.45)] hover:bg-[#083596]"
+              : "border-2 border-[#0b45c4] bg-white ring-4 ring-[#0b45c4]/15 shadow-[0_12px_32px_-4px_rgba(11,69,196,0.45)] hover:bg-blue-50/40"
           }`}
         >
           {isOpen ? (

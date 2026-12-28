@@ -1,6 +1,6 @@
 import { VERIFIED_ACCURACY } from "../data/company";
 import { ButtonLink } from "./site/ButtonLink";
-import { HeroGlobe } from "./home/HeroGlobe";
+import { HeroMark } from "./home/HeroMark";
 
 const stats = [
   { value: VERIFIED_ACCURACY, label: "Validation accuracy" },
@@ -11,32 +11,36 @@ const stats = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-navy text-white bg-[radial-gradient(70%_90%_at_85%_100%,#1450b8_0%,transparent_70%)]">
-      <HeroGlobe className="pointer-events-none absolute -right-48 top-16 w-[34rem] opacity-25 sm:-right-32 lg:right-[max(-4rem,calc(50%-44rem))] lg:top-24 lg:w-[38rem] lg:opacity-100" />
-
-      <div className="relative mx-auto flex min-h-[min(100svh,58rem)] max-w-7xl flex-col px-5 sm:px-6 pt-32 pb-20 lg:pb-24">
-        <div className="my-auto max-w-2xl">
-          <p className="text-base font-medium text-ice animate-fade-up motion-reduce:animate-none">
-            Mohali &amp; Chandigarh Delivery Center
-          </p>
-          <h1 className="mt-5 text-[clamp(2.5rem,5vw,4.25rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-balance">
-            Business Solutions &amp; Dedicated Offshore Teams Built for Scale
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ice text-pretty">
-            Velantrio helps international businesses streamline operations, access skilled talent in India,
-            and scale efficiently across IT consulting, AI solutions, web &amp; CRM development, digital operations, Business Process Outsourcing and tele data validation.
-          </p>
-          <div className="mt-9 flex flex-col sm:flex-row gap-4">
-            <ButtonLink href="/contact">Request a Custom Proposal</ButtonLink>
-            <ButtonLink href="/case-studies" variant="outline">View Proven Case Studies</ButtonLink>
+    <section>
+      <div className="facet-light overflow-hidden">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-6 pt-32 pb-16 lg:min-h-[min(calc(100svh-8.5rem),50rem)] lg:grid-cols-[1.2fr_0.8fr] lg:pt-28">
+          <div>
+            <p className="flex items-center gap-3 text-base font-semibold text-primary">
+              <span aria-hidden className="h-4 w-1.5 -skew-x-[30deg] bg-action" />
+              Mohali &amp; Chandigarh Delivery Center
+            </p>
+            <h1 className="font-display-wide mt-6 text-[clamp(2.25rem,4.5vw,4rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-foreground text-balance">
+              Business Solutions &amp; Dedicated Offshore Teams Built for Scale
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
+              Velantrio helps international businesses streamline operations, access skilled talent in India,
+              and scale efficiently across IT consulting, AI solutions, web &amp; CRM development, digital operations, Business Process Outsourcing and tele data validation.
+            </p>
+            <div className="mt-9 flex flex-col sm:flex-row gap-4">
+              <ButtonLink href="/contact">Request a Custom Proposal</ButtonLink>
+              <ButtonLink href="/case-studies" variant="outline">View Proven Case Studies</ButtonLink>
+            </div>
           </div>
+          <HeroMark className="mx-auto w-full max-w-60 sm:max-w-72 lg:max-w-none" />
         </div>
+      </div>
 
-        <dl className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 border-t border-white/20 pt-7">
+      <div className="bg-graphite text-white">
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-7 px-5 sm:px-6 py-9">
           {stats.map((s) => (
             <div key={s.label} className="flex flex-col-reverse">
-              <dt className="text-sm text-ice">{s.label}</dt>
-              <dd className="text-2xl font-semibold tracking-tight">{s.value}</dd>
+              <dt className="mt-1 text-[15px] text-silver">{s.label}</dt>
+              <dd className="font-display-wide whitespace-nowrap text-[1.375rem] sm:text-[1.75rem] font-semibold tracking-tight">{s.value}</dd>
             </div>
           ))}
         </dl>

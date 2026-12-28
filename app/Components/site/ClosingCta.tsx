@@ -14,13 +14,15 @@ export function ClosingCta({
   label?: string;
 }) {
   return (
-    <section className="section-stack bg-navy text-white bg-[radial-gradient(80%_120%_at_50%_0%,#1450b8_0%,transparent_75%)]">
-      <Reveal className="mx-auto max-w-3xl px-5 sm:px-6 text-center">
-        <h2 className="text-[clamp(2.25rem,4.4vw,3.75rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-balance">
+    <section className="section-band bg-graphite text-white facet-dark edge-rise">
+      <Reveal className="mx-auto max-w-7xl px-5 sm:px-6 grid lg:grid-cols-[1fr_auto] gap-10 lg:items-end">
+        <div>
+        <h2 className="font-display-wide text-[clamp(2.125rem,4.2vw,3.75rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-balance">
           {title}
         </h2>
-        {text && <p className="mt-6 text-lg leading-relaxed text-ice text-pretty">{text}</p>}
-        <div className="mt-10">
+        {text && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-silver text-pretty">{text}</p>}
+        </div>
+        <div>
           <ButtonLink href={href}>{label}</ButtonLink>
         </div>
       </Reveal>

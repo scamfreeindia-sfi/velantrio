@@ -14,9 +14,9 @@ export function Feature({
 }) {
   return (
     <div className={`border-t pt-7 ${onDark ? "border-white/20" : "border-foreground/15"}`}>
-      {Icon && <Icon className={`mb-5 h-7 w-7 ${onDark ? "text-ice" : "text-primary"}`} />}
+      {Icon && <Icon className={`mb-5 h-7 w-7 ${onDark ? "text-silver" : "text-primary"}`} />}
       <h3 className={`text-xl font-semibold tracking-tight ${onDark ? "text-white" : "text-foreground"}`}>{title}</h3>
-      <p className={`mt-3 text-base leading-relaxed ${onDark ? "text-ice" : "text-muted-foreground"}`}>{children}</p>
+      <p className={`mt-3 text-base leading-relaxed ${onDark ? "text-silver" : "text-muted-foreground"}`}>{children}</p>
     </div>
   );
 }

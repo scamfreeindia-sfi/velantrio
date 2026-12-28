@@ -30,7 +30,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative -mt-10 rounded-t-[2rem] lg:rounded-t-[3rem] bg-navy text-white">
+    <footer className="bg-graphite text-white border-t border-white/15">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-16">
         
         {/* Top Grid */}
@@ -81,7 +81,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="h-8 w-8 rounded-lg border border-white/20 bg-white/10 flex items-center justify-center text-white/85 hover:text-white hover:border-white/50 transition-colors"
+                    className="h-8 w-8 rounded-sm border border-white/20 bg-white/10 flex items-center justify-center text-white/85 hover:text-white hover:border-white/50 transition-colors"
                   >
                     <Icon className="h-3.5 w-3.5" />
                   </a>
@@ -95,13 +95,13 @@ export function Footer() {
             <FooterCol
               title="Our Key Services"
               links={[
-                { name: "Dedicated Offshore Teams", href: "/services#offshore-teams" },
-                { name: "Business Process Outsourcing", href: "/services#bpo" },
-                { name: "IT Consulting & Tech", href: "/services#it-consulting" },
-                { name: "Web & CRM Development", href: "/services#web-crm" },
-                { name: "Digital Operations Support", href: "/services#digital-operations" },
+                { name: "Dedicated Offshore Teams", href: "/services/offshore-teams" },
+                { name: "Business Process Outsourcing", href: "/services/bpo" },
+                { name: "IT Consulting & Tech", href: "/services/it-consulting" },
+                { name: "Web & CRM Development", href: "/services/web-crm" },
+                { name: "Digital Operations Support", href: "/services/digital-operations" },
                 { name: "AI Solutions", href: "/ai-solutions" },
-                { name: "Data Management & Validation", href: "/services#data-management" }
+                { name: "Data Management & Validation", href: "/services/data-management" }
               ]}
             />
             <FooterCol

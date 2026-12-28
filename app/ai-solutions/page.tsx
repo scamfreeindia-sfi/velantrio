@@ -10,7 +10,7 @@ import { Reveal } from "@/app/Components/site/Reveal";
 import { SectionHeading } from "@/app/Components/site/SectionHeading";
 
 export const metadata: Metadata = {
-  title: "AI Solutions & Workflow Automation | Velantrio",
+  title: "AI Solutions & Workflow Automation",
   description:
     "Practical AI chatbots, virtual assistants, document intelligence, LLM integrations, and human-controlled workflow automation from Velantrio.",
   alternates: {
@@ -87,12 +87,12 @@ export default function AISolutionsPage() {
         subtitle="Velantrio designs, integrates, and manages practical AI systems that improve speed, reduce repetitive effort, and keep human oversight at the center of important decisions."
         aside={
           <ol className="relative">
-            <span aria-hidden className="absolute left-6 top-8 bottom-8 w-px bg-white/30" />
+            <span aria-hidden className="absolute left-6 top-8 bottom-8 w-px bg-foreground/25" />
             {requestFlow.map((item, i) => (
               <li key={item} className="relative flex items-center gap-5 py-4 text-lg font-medium">
                 <span
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-base font-semibold ${
-                    i === requestFlow.length - 1 ? "bg-white text-[#081833]" : "bg-navy-soft text-white"
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-sm text-base font-semibold ${
+                    i === requestFlow.length - 1 ? "bg-action text-white" : "bg-graphite text-white"
                   }`}
                 >
                   {i + 1}
@@ -118,10 +118,10 @@ export default function AISolutionsPage() {
         </div>
       </PageSection>
 
-      <PageSection tone="tint">
+      <PageSection tone="steel" beforeRise>
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-24">
           <SectionHeading
-            align="left"
+            layout="stacked"
             eyebrow="Responsible delivery"
             title="Automation with guardrails"
             subtitle="We do not treat AI as a black box. Every solution is scoped around data permissions, quality thresholds, fallback behavior, and clear ownership."
@@ -141,7 +141,7 @@ export default function AISolutionsPage() {
           {process.map((step, i) => (
             <li key={step.title}>
               <Reveal delay={i * 90}>
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-navy-soft text-base font-semibold text-white">
+                <span className="block font-display-wide text-5xl font-semibold tracking-tight text-primary">
                   0{i + 1}
                 </span>
                 <h3 className="mt-6 text-xl font-semibold tracking-tight text-foreground">{step.title}</h3>

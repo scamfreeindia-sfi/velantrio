@@ -35,21 +35,20 @@ const steps = [
 
 export function Process() {
   return (
-    <section id="process" className="section-stack bg-tint">
+    <section id="process" className="section-band bg-steel">
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <SectionHeading
           eyebrow="Operational Blueprint"
           title={<>A Structured, <span className="whitespace-nowrap">Zero-Disruption</span> Onboarding</>}
           subtitle="How we calibrate, onboard, and execute your operations with institutional precision and zero downtime."
         />
-        <ol className="mt-14 lg:mt-20 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-14">
+        <ol className="mt-14 lg:mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-14 lg:items-start">
           {steps.map((s, i) => (
-            <li key={s.step} className="relative">
-              {i < steps.length - 1 && (
-                <span aria-hidden className="hidden lg:block absolute left-14 -right-8 top-7 h-px bg-primary/35" />
-              )}
+            // On wide screens each step starts higher than the last, so the row climbs like the logo arrow.
+            <li key={s.step} className={["lg:mt-48", "lg:mt-32", "lg:mt-16", "lg:mt-0"][i]}>
               <Reveal delay={i * 110}>
-                <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-navy-soft text-base font-semibold text-white">
+                <span aria-hidden className={`mb-7 block h-2 -skew-x-[30deg] ${["bg-foreground/25", "bg-foreground/50", "bg-cobalt", "bg-action"][i]}`} />
+                <span className="block font-display-wide text-5xl font-semibold tracking-tight text-primary">
                   {s.step}
                 </span>
                 <p className="mt-6 text-sm font-medium text-primary">{s.phase}</p>

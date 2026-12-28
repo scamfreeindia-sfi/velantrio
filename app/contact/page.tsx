@@ -4,7 +4,7 @@ import { PageHero } from "../Components/site/PageHero";
 import { PageShell } from "../Components/site/PageShell";
 
 export const metadata: Metadata = {
-  title: "Contact Velantrio | Get a Quote for Outsourcing",
+  title: "Contact Us & Get an Outsourcing Quote",
   description: "Ready to scale? Contact Velantrio today for a personalized quote on our BPO, KPO, and data validation services.",
   alternates: {
     canonical: "/contact/",

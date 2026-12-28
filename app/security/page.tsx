@@ -7,7 +7,7 @@ import { PageSection } from "../Components/site/PageSection";
 import { ShieldCheck, Lock, Eye, Database } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Security & Governance | Velantrio",
+  title: "Security & Governance",
   description: "Learn about Velantrio's information security practices, role-based access control, clean-desk policy, and mutual NDA governance.",
   alternates: {
     canonical: "/security/",
@@ -18,7 +18,7 @@ export default function SecurityPage() {
   return (
     <PageShell>
       <PageHero title="Security & Data Governance" subtitle="Information security is the foundational pillar of Velantrio. We implement enterprise-grade protocols to ensure all client data remains strictly confidential, tamper-proof, and fully compliant with global standards." />
-      <PageSection tone="tint">
+      <PageSection tone="steel">
           <div className="grid sm:grid-cols-2 gap-x-14 gap-y-12">
             <Reveal><Feature icon={ShieldCheck} title="Clean-Desk & Endpoint Policy">No external recording devices on the floor, clean-desk policy enforcement, and scheduled internal security reviews.</Feature></Reveal>
             <Reveal><Feature icon={Lock} title="Encrypted Data Transfers">Data in transit (TLS 1.3) and stored project files are protected with encrypted channels and managed key access.</Feature></Reveal>
@@ -30,21 +30,21 @@ export default function SecurityPage() {
       <PageSection width="narrow">
           <div className="space-y-10 text-lg text-muted-foreground leading-relaxed">
             <section className="border-t border-border pt-8">
-              <h2 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">Contractual Confidentiality &amp; Governance</h2>
+              <h2 className="font-display-wide mb-3 text-2xl font-semibold tracking-tight text-foreground">Contractual Confidentiality &amp; Governance</h2>
               <p>
                 Velantrio executes a mutual NDA on every engagement and follows client-defined data handling instructions, role-based access control, and internal operational reviews to support audit readiness.
               </p>
             </section>
 
             <section className="border-t border-border pt-8">
-              <h2 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">Personnel Screening & Training</h2>
+              <h2 className="font-display-wide mb-3 text-2xl font-semibold tracking-tight text-foreground">Personnel Screening & Training</h2>
               <p>
                 Every employee undergoes background verification and mandatory confidentiality training before accessing any operational system. Clean-desk policies and zero-recording rules are strictly enforced across our delivery floor.
               </p>
             </section>
 
             <section className="border-t border-border pt-8">
-              <h2 className="mb-3 text-2xl font-semibold tracking-tight text-foreground">Security Point of Contact</h2>
+              <h2 className="font-display-wide mb-3 text-2xl font-semibold tracking-tight text-foreground">Security Point of Contact</h2>
               <p>
                 For security inquiries, audit requests, or vulnerability disclosures, contact our security officer directly at:
                 <br />

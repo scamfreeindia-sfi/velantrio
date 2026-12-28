@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { 
   X, 
@@ -24,7 +24,7 @@ export interface OfficeImage {
 export const officeImages: OfficeImage[] = [
   {
     id: 1,
-    src: "/image1.png",
+    src: "/office-1.webp",
     alt: "Velantrio Mohali Delivery Floor & Workstations",
     title: "Main Operations & Production Floor",
     tag: "Workstations & Global Ops",
@@ -33,7 +33,7 @@ export const officeImages: OfficeImage[] = [
   },
   {
     id: 2,
-    src: "/image2.png",
+    src: "/office-2.webp",
     alt: "Velantrio Modern Office Hub & Ceiling Lighting",
     title: "High-Velocity Operational Hub",
     tag: "Dedicated Facility",
@@ -42,7 +42,7 @@ export const officeImages: OfficeImage[] = [
   },
   {
     id: 3,
-    src: "/image3.png",
+    src: "/office-3.webp",
     alt: "Velantrio Executive Cabins & Meeting Rooms",
     title: "Glass Cabins & Governance Suites",
     tag: "Executive & QA Suites",
@@ -84,6 +84,17 @@ export function OfficeGallery({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedIndex]);
 
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+  const isOpen = selectedIndex !== null;
+  useEffect(() => {
+    if (!isOpen) return;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+      openerRef.current?.focus();
+    };
+  }, [isOpen]);
+
   return (
     <div className={`w-full ${className}`}>
       {showHeader && (
@@ -99,17 +110,19 @@ export function OfficeGallery({
           <button
             key={image.id}
             type="button"
-            onClick={() => setSelectedIndex(index)}
-            className="group flex flex-col text-left cursor-pointer rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            onClick={(e) => {
+              openerRef.current = e.currentTarget;
+              setSelectedIndex(index);
+            }}
+            className="group flex flex-col text-left cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
-            <span className="relative block aspect-[16/11] w-full overflow-hidden rounded-3xl bg-muted">
-              {/* object-right crops out the camera watermark in each photo's lower left. */}
+            <span className="relative block aspect-[16/11] w-full overflow-hidden rounded-sm bg-muted">
               <Image
                 src={image.src}
                 alt={image.alt}
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover object-right transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none"
               />
             </span>
             <span className="mt-6 text-xl font-semibold tracking-tight text-foreground">{image.title}</span>
@@ -126,7 +139,10 @@ export function OfficeGallery({
       {/* Lightbox Fullscreen Modal */}
       {selectedIndex !== null && (
         <div 
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-200"
+          role="dialog"
+          aria-modal="true"
+          aria-label={officeImages[selectedIndex].title}
+          className="fixed inset-0 z-[60] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-200"
           onClick={() => setSelectedIndex(null)}
         >
           {/* Modal Container */}
@@ -147,9 +163,11 @@ export function OfficeGallery({
 
               <div className="flex items-center gap-2">
                 <button
+                  type="button"
+                  autoFocus
                   onClick={() => setSelectedIndex(null)}
                   className="h-8 w-8 rounded-lg border border-border bg-background hover:bg-muted flex items-center justify-center text-foreground transition-colors cursor-pointer"
-                  aria-label="Close modal"
+                  aria-label="Close photo"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -164,7 +182,6 @@ export function OfficeGallery({
                 fill
                 sizes="(max-width: 1200px) 100vw, 1200px"
                 className="object-contain"
-                priority
               />
 
               {/* Prev / Next Navigation Controls */}

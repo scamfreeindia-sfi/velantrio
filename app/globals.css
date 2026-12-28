@@ -29,12 +29,13 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --font-display: var(--font-display);
-  --color-navy: var(--navy);
-  --color-navy-soft: var(--navy-soft);
-  --color-tint: var(--tint);
-  --color-coral: var(--coral);
-  --color-coral-hover: var(--coral-hover);
-  --color-ice: var(--ice);
+  --color-graphite: var(--graphite);
+  --color-cobalt: var(--cobalt);
+  --color-steel: var(--steel);
+  --color-silver: var(--silver);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --font-display-wide: var(--font-archivo), var(--font-display);
 
   --animate-fade-up: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-marquee: marquee 35s linear infinite;
@@ -65,8 +66,8 @@
   --font-display: var(--font-plus-jakarta), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* LIGHT THEME BY DEFAULT — Crisp, Solid, Trustworthy Enterprise Look */
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #ffffff;
+  --foreground: #14171c;
 
   --card: #ffffff;
   --card-foreground: #0f172a;
@@ -74,27 +75,27 @@
   --popover-foreground: #0f172a;
 
   /* Authoritative Royal Trust Blue */
-  --primary: #1d4ed8;
+  --primary: #0b4fd8;
   --primary-foreground: #ffffff;
   --secondary: #f1f5f9;
   --secondary-foreground: #0f172a;
   --muted: #f1f5f9;
-  --muted-foreground: #475569;
+  --muted-foreground: #4b525c;
   --accent: #2563eb;
   --accent-foreground: #ffffff;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
+  --border: #d7dbe0;
+  --input: #b9bfc8;
   --ring: #1d4ed8;
 
-  /* Site palette: navy anchors, pale sky sections, coral only for main actions */
-  --navy: #081833;
-  --navy-soft: #0f2f66;
-  --tint: #e4eefb;
-  --ice: #c3d3ea;
-  --coral: #ff7d5c;
-  --coral-hover: #ff9276;
+  /* Velantrio palette, taken from the logo: graphite and silver blade, electric blue arrow */
+  --graphite: #14171c;
+  --cobalt: #0b45c4;
+  --steel: #eceef1;
+  --silver: #c3c8d0;
+  --action: #0b5cff;
+  --action-hover: #0a4ddb;
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   --gradient-hero: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(29, 78, 216, 0.07), transparent 70%),
@@ -108,24 +109,24 @@
 
 /* Dark mode overrides if toggled */
 html.dark {
-  --navy: #0a1a38;
-  --tint: #16294a;
-  --background: #0b0f19;
+  --graphite: #08090b;
+  --steel: #1c2026;
+  --background: #101317;
   --foreground: #f8fafc;
-  --card: #111827;
+  --card: #14171c;
   --card-foreground: #f8fafc;
-  --popover: #111827;
+  --popover: #14171c;
   --popover-foreground: #f8fafc;
-  --primary: #3b82f6;
+  --primary: #5b9dff;
   --primary-foreground: #ffffff;
   --secondary: #1e293b;
   --secondary-foreground: #f8fafc;
   --muted: #1e293b;
-  --muted-foreground: #94a3b8;
+  --muted-foreground: #a7aeb9;
   --accent: #3b82f6;
   --accent-foreground: #ffffff;
-  --border: #1e293b;
-  --input: #1e293b;
+  --border: #30353d;
+  --input: #4a515c;
   --ring: #3b82f6;
 
   --gradient-hero: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.15), transparent 70%),
@@ -143,7 +144,9 @@ html.dark {
   }
 
   html {
-    scroll-behavior: smooth;
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
@@ -196,30 +199,52 @@ html.dark {
   contain-intrinsic-size: 1px 1000px;
 }
 
-@utility section-stack {
+@utility section-band {
   position: relative;
-  margin-top: -2.5rem;
-  border-radius: 2rem 2rem 0 0;
-  padding-block: 5rem 7.5rem;
+  padding-block: 5rem;
   @media (width >= 64rem) {
-    border-radius: 3rem 3rem 0 0;
-    padding-block: 7.5rem 10rem;
+    padding-block: 7.5rem;
   }
+}
+
+/* Dark bands start on an edge that climbs left to right, like the logo's arrow. */
+@utility facet-dark {
+  background-image: linear-gradient(120deg, transparent 58%, rgba(255, 255, 255, 0.035) 58%, rgba(255, 255, 255, 0.035) 74%, rgba(11, 92, 255, 0.16) 74%, rgba(11, 92, 255, 0.05) 100%);
+}
+
+@utility edge-rise {
+  margin-top: -5vw;
+  padding-top: calc(5rem + 5vw);
+  clip-path: polygon(0 5vw, 100% 0, 100% 100%, 0 100%);
+  @media (width >= 64rem) {
+    padding-top: calc(7.5rem + 5vw);
+  }
+}
+
+@utility before-rise {
+  padding-bottom: calc(5rem + 5vw);
+  @media (width >= 64rem) {
+    padding-bottom: calc(7.5rem + 5vw);
+  }
+}
+
+@utility facet-light {
+  background-color: var(--color-steel);
+  background-image: linear-gradient(120deg, transparent 56%, color-mix(in srgb, var(--color-card) 70%, transparent) 56%, color-mix(in srgb, var(--color-card) 25%, transparent) 78%, transparent 78%);
 }
 
 @utility home-card {
   height: 100%;
-  border-radius: 1.5rem;
   background: var(--color-card);
-  box-shadow: 0 4px 40px rgba(8, 24, 51, 0.05);
-  transition: transform 0.35s var(--ease-out-soft), box-shadow 0.35s var(--ease-out-soft);
+  /* Corner cut at the 30 degree angle of the logo arrow. */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.25rem), calc(100% - 1.3rem) 100%, 0 100%);
+  transition: transform 0.35s var(--ease-out-soft);
 }
 
 @utility home-card-lift {
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     &:hover {
       transform: translateY(-6px);
-      box-shadow: 0 20px 48px rgba(8, 24, 51, 0.14);
     }
   }
 }
@@ -248,6 +273,34 @@ html.dark {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
+}
+
+.font-display-wide {
+  font-stretch: 112%;
+}
+
+/* Hero mark: the two blades slide together, then the orbit draws. */
+@media (prefers-reduced-motion: no-preference) {
+  .mark-blade-left {
+    animation: mark-left 0.9s var(--ease-out-soft) both;
+  }
+  .mark-blade-right {
+    animation: mark-right 0.9s var(--ease-out-soft) 0.15s both;
+  }
+  .mark-orbit {
+    stroke-dasharray: 1;
+    animation: mark-orbit 1.3s var(--ease-out-soft) 0.75s both;
+  }
+}
+@keyframes mark-left {
+  from { opacity: 0; transform: translate(-22px, -40px); }
+}
+@keyframes mark-right {
+  from { opacity: 0; transform: translate(-32px, 55px); }
+}
+@keyframes mark-orbit {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
 }
 
 /* Reveal.tsx sets data-reveal in the browser, so content stays visible without JS. */

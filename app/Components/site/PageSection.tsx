@@ -1,25 +1,27 @@
 import type { ReactNode } from "react";
 
 const tones = {
-  card: "bg-card",
-  tint: "bg-tint",
-  navy: "bg-navy text-white bg-[radial-gradient(90%_80%_at_50%_100%,#1450b8_0%,transparent_75%)]",
+  white: "bg-card",
+  steel: "bg-steel",
+  graphite: "bg-graphite text-white facet-dark edge-rise",
 };
 
-/** Rounded block that overlaps the section above it. */
+/** Full-width band. Graphite bands overlap the one above, so give that one `beforeRise`. */
 export function PageSection({
   id,
-  tone = "card",
+  tone = "white",
   width = "wide",
+  beforeRise = false,
   children,
 }: {
   id?: string;
   tone?: keyof typeof tones;
   width?: "wide" | "narrow";
+  beforeRise?: boolean;
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={`section-stack scroll-mt-10 ${tones[tone]}`}>
+    <section id={id} className={`section-band scroll-mt-10 ${tones[tone]} ${beforeRise ? "before-rise" : ""}`}>
       <div className={`mx-auto px-5 sm:px-6 ${width === "narrow" ? "max-w-4xl" : "max-w-7xl"}`}>{children}</div>
     </section>
   );

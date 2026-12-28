@@ -1,4 +1,4 @@
-import { Landmark, ShieldCheck, Home, HeartPulse, Phone, ShoppingBag, Cloud, Scale, ArrowRight } from "lucide-react";
+import { Landmark, ShieldCheck, Home, HeartPulse, Phone, ShoppingBag, Cloud, Scale, ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "./site/SectionHeading";
 import { Reveal } from "./site/Reveal";
 import Link from "next/link";
@@ -16,7 +16,7 @@ const items = [
 
 export function Industries() {
   return (
-    <section id="industries" className="section-stack bg-card">
+    <section id="industries" className="section-band before-rise bg-card">
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <SectionHeading
           eyebrow="Sector Specializations"
@@ -24,21 +24,19 @@ export function Industries() {
           subtitle="Specialized domain knowledge and stringent compliance frameworks customized for each industry."
         />
         <Reveal className="mt-14 lg:mt-20">
-          <ul className="grid md:grid-cols-2 gap-x-12 border-b border-border">
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
             {items.map((it) => (
-              <li key={it.slug} className="border-t border-border">
+              <li key={it.slug} className="bg-card">
                 <Link
                   href={`/industries/${it.slug}`}
-                  className="group flex items-center gap-5 py-7 rounded-lg focus-visible:outline-2 focus-visible:outline-primary"
+                  className="group flex h-full flex-col p-7 transition-colors duration-300 hover:bg-steel focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
                 >
-                  <it.icon className="h-7 w-7 shrink-0 text-primary" strokeWidth={1.5} aria-hidden />
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-xl font-semibold tracking-tight text-foreground group-hover:text-primary transition-colors">
-                      {it.name}
-                    </h3>
-                    <p className="mt-1 text-base text-muted-foreground leading-relaxed">{it.desc}</p>
-                  </div>
-                  <ArrowRight className="h-5 w-5 shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden />
+                  <span className="flex items-start justify-between">
+                    <it.icon className="h-7 w-7 text-primary" strokeWidth={1.5} aria-hidden />
+                    <ArrowUpRight className="h-5 w-5 text-muted-foreground transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden />
+                  </span>
+                  <h3 className="mt-10 text-xl font-semibold leading-snug tracking-tight text-foreground">{it.name}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-muted-foreground">{it.desc}</p>
                 </Link>
               </li>
             ))}

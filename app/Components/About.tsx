@@ -32,7 +32,7 @@ const leaders = [
 export function About() {
   return (
     <>
-      <PageSection tone="navy">
+      <PageSection tone="graphite">
         <SectionHeading
           onDark
           eyebrow="Primary Delivery Hub"
@@ -52,7 +52,7 @@ export function About() {
         <OfficeGallery />
       </PageSection>
 
-      <PageSection id="leadership" tone="tint">
+      <PageSection id="leadership" tone="steel">
         <SectionHeading
           eyebrow="Executive Governance"
           title="Guided by Experienced Leadership"
@@ -63,7 +63,7 @@ export function About() {
             <Reveal key={leader.name} delay={i * 90}>
               <div className="home-card p-7 sm:p-10">
                 <div className="flex items-center gap-5">
-                  <div aria-hidden className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-navy-soft text-xl font-semibold text-white">
+                  <div aria-hidden className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-cobalt text-xl font-semibold text-white">
                     {leader.initials}
                   </div>
                   <div>

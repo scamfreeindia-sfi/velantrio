@@ -78,7 +78,7 @@ export function WhyUs() {
     <>
       <section
         id="why"
-        className="section-stack bg-navy text-white bg-[radial-gradient(90%_80%_at_50%_100%,#1450b8_0%,transparent_75%)]"
+        className="section-band bg-graphite text-white facet-dark edge-rise"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <SectionHeading
@@ -91,9 +91,9 @@ export function WhyUs() {
             {features.map((f, i) => (
               <Reveal key={f.title} delay={(i % 3) * 90}>
                 <div className="border-t border-white/20 pt-7">
-                  <f.icon className="h-7 w-7 text-ice" strokeWidth={1.5} aria-hidden />
+                  <f.icon className="h-7 w-7 text-silver" strokeWidth={1.5} aria-hidden />
                   <h3 className="mt-5 text-xl font-semibold tracking-tight">{f.title}</h3>
-                  <p className="mt-3 text-base text-ice leading-relaxed">{f.desc}</p>
+                  <p className="mt-3 text-base text-silver leading-relaxed">{f.desc}</p>
                 </div>
               </Reveal>
             ))}
@@ -101,8 +101,8 @@ export function WhyUs() {
         </div>
       </section>
 
-      <section id="compare" className="section-stack bg-card">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6">
+      <section id="compare" className="section-band bg-card">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <SectionHeading
             title="In-House Operations vs. Velantrio Managed Pods"
             subtitle="A transparent breakdown of how our delivery model eliminates infrastructure drag and operational risk."
@@ -113,12 +113,12 @@ export function WhyUs() {
                 <tr>
                   <th scope="col" className="w-[26%] p-6 font-semibold text-foreground">Operational Dimension</th>
                   <th scope="col" className="w-[34%] p-6 font-medium text-muted-foreground">Traditional In-House Ops</th>
-                  <th scope="col" className="w-[40%] p-6 font-semibold text-white bg-navy-soft rounded-t-3xl">Velantrio Managed Pods</th>
+                  <th scope="col" className="w-[40%] p-6 font-semibold text-white bg-cobalt ">Velantrio Managed Pods</th>
                 </tr>
               </thead>
               <tbody className="block md:table-row-group">
                 {comparisons.map((row, i) => (
-                  <tr key={row.metric} className="block md:table-row mb-6 md:mb-0 overflow-hidden rounded-3xl md:rounded-none border border-border md:border-0">
+                  <tr key={row.metric} className="block md:table-row mb-6 md:mb-0 overflow-hidden rounded-sm md:rounded-none border border-border md:border-0">
                     <th scope="row" className="block md:table-cell p-5 md:p-6 font-semibold text-foreground md:border-t border-border">
                       {row.metric}
                     </th>
@@ -128,9 +128,9 @@ export function WhyUs() {
                         <span><span className="md:hidden font-medium">In-house: </span>{row.inHouse}</span>
                       </span>
                     </td>
-                    <td className={`block md:table-cell p-5 md:p-6 font-medium text-white bg-navy-soft md:border-t border-white/15 ${i === comparisons.length - 1 ? "md:rounded-b-3xl" : ""}`}>
+                    <td className={`block md:table-cell p-5 md:p-6 font-medium text-white bg-cobalt md:border-t border-white/15 ${i === comparisons.length - 1 ? "" : ""}`}>
                       <span className="flex items-start gap-3">
-                        <Check className="mt-1 h-4 w-4 shrink-0 text-ice" aria-hidden />
+                        <Check className="mt-1 h-4 w-4 shrink-0 text-silver" aria-hidden />
                         <span><span className="md:hidden">Velantrio: </span>{row.velantrio}</span>
                       </span>
                     </td>

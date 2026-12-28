@@ -24,12 +24,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!industry) return { title: "Industry Not Found" };
 
   return {
-    title: `${industry.title} Outsourcing Solutions | Velantrio`,
+    title: `${industry.title} Outsourcing Solutions`,
     description: industry.description,
     alternates: {
       canonical: `/industries/${slug}/`,
     },
     openGraph: {
+      images: ["/og-image.png"],
       title: `${industry.title} Outsourcing`,
       description: industry.description,
     },
@@ -64,9 +65,9 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         </div>
       </PageSection>
 
-      <PageSection tone="tint">
+      <PageSection tone="steel" beforeRise>
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-24">
-          <SectionHeading align="left" eyebrow="Specialized Capabilities" title="Core Operational Deliverables" />
+          <SectionHeading layout="stacked" eyebrow="Specialized Capabilities" title="Core Operational Deliverables" />
           <Reveal>
             <ul className="border-b border-foreground/15">
               {industry.services.map((service) => (

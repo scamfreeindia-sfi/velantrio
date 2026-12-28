@@ -11,7 +11,7 @@ import { Reveal } from "@/app/Components/site/Reveal";
 import { SectionHeading } from "@/app/Components/site/SectionHeading";
 
 export const metadata: Metadata = {
-  title: "Careers | Velantrio",
+  title: "Careers",
   description: "Join the Velantrio team. We are looking for passionate individuals to help us scale and deliver outsourcing and technology operations from Mohali.",
   alternates: {
     canonical: "/careers/",
@@ -40,18 +40,17 @@ export default function CareersPage() {
         subtitle="Join our delivery hub in Mohali and help ambitious organizations solve complex operational challenges."
         aside={
           <figure>
-            <div className="relative aspect-[16/11] overflow-hidden rounded-3xl">
-              {/* object-right crops out the camera watermark in the photo's lower left. */}
+            <div className="relative aspect-[16/11] overflow-hidden rounded-sm">
               <Image
-                src="/image2.png"
+                src="/velantrio.jpeg"
                 alt="Workstations at the Velantrio delivery hub in Mohali"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover object-right"
+                className="object-cover"
                 priority
               />
             </div>
-            <figcaption className="mt-4 text-sm text-ice">Modern delivery hub, Sector 83, Mohali, Punjab</figcaption>
+            <figcaption className="mt-4 text-sm text-muted-foreground">Modern delivery hub, Sector 83, Mohali, Punjab</figcaption>
           </figure>
         }
       >
@@ -73,13 +72,13 @@ export default function CareersPage() {
         </div>
       </PageSection>
 
-      <PageSection tone="tint">
+      <PageSection tone="steel" beforeRise>
         <SectionHeading eyebrow="Our hiring process" title="Clear, respectful, and timely" />
         <ol className="mt-14 lg:mt-20 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {hiringSteps.map((step, i) => (
             <li key={step.number}>
               <Reveal delay={i * 90}>
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-navy-soft text-base font-semibold text-white">
+                <span className="block font-display-wide text-5xl font-semibold tracking-tight text-primary">
                   {step.number}
                 </span>
                 <h3 className="mt-6 text-xl font-semibold tracking-tight text-foreground">{step.title}</h3>

@@ -1,16 +1,21 @@
 {
-  "name": "Velantrio | Smart Outsourcing Solutions",
+  "name": "Velantrio Ventures",
   "short_name": "Velantrio",
-  "description": "High-performance BPO and KPO solutions for growing businesses.",
+  "description": "IT, AI and software solutions with BPO and KPO outsourcing from Mohali, India.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#030712",
-  "theme_color": "#0ea5e9",
+  "background_color": "#eceef1",
+  "theme_color": "#14171c",
   "icons": [
     {
-      "src": "/favicon.ico",
-      "sizes": "any",
-      "type": "image/x-icon"
+      "src": "/icon.png",
+      "sizes": "1254x1254",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "265x265",
+      "type": "image/png"
     }
   ]
 }

@@ -7,7 +7,7 @@ import { PageShell } from "@/app/Components/site/PageShell";
 import { Reveal } from "@/app/Components/site/Reveal";
 
 export const metadata: Metadata = {
-  title: "Governance & Practices | Velantrio",
+  title: "Governance & Practices",
   description: "Learn about Velantrio's commitment to role-based access control, clean-desk policy, business continuity, and mutual NDA governance.",
   alternates: {
     canonical: "/compliance/",

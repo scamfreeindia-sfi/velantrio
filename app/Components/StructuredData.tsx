@@ -41,7 +41,7 @@ export default function StructuredData() {
       addressLocality: "Sahibzada Ajit Singh Nagar (Mohali)",
       addressRegion: "Punjab",
       postalCode: "140306",
-      addressCountry: "India",
+      addressCountry: "IN",
     },
     contactPoint: {
       "@type": "ContactPoint",
@@ -111,39 +111,15 @@ export default function StructuredData() {
             name: "Data Management & Validation",
           },
         },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "AI Solutions & Workflow Automation",
+          },
+        },
       ],
     },
-  };
-
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "What outsourcing services does Velantrio provide?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Velantrio provides dedicated offshore teams, Business Process Outsourcing (BPO), IT consulting, web & CRM development, digital operations support, and data management & validation from Mohali, India.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is Tele Data Validation?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Tele Data Validation is a multi-stage verification process where we validate and clean customer or lead records, filtering out disconnected or invalid entries with SLA-backed accuracy, measured per batch and reported daily.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How can BPO and KPO services help my business grow?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "By partnering with Velantrio for dedicated offshore teams, data validation, and customer support operations, businesses can focus on core growth while maintaining quality and productivity.",
-        },
-      },
-    ],
   };
 
   return (
@@ -155,10 +131,6 @@ export default function StructuredData() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
     </>
   );

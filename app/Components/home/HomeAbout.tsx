@@ -16,11 +16,11 @@ const pillarIcons = [Users2, ShieldCheck, Cpu];
 /** `intro` is off on the About page, where the hero already carries that text. */
 export function HomeAbout({ intro = true }: { intro?: boolean }) {
   return (
-    <section id="about" className="section-stack bg-card">
+    <section id="about" className="section-band bg-card">
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <div className="grid lg:grid-cols-2 gap-14 lg:gap-24 items-center">
           <div>
-            <SectionHeading align="left" eyebrow="About Velantrio" title="Your Extended Team. Your Growth Partner." />
+            <SectionHeading layout="stacked" eyebrow="About Velantrio" title="Your Extended Team. Your Growth Partner." />
             <Reveal className="mt-7 space-y-5 text-lg leading-relaxed text-muted-foreground">
               {intro && (
                 <>
@@ -47,7 +47,7 @@ export function HomeAbout({ intro = true }: { intro?: boolean }) {
                 <div key={s.label} className="border-t border-border py-8">
                   <dt className="sr-only">{s.label}</dt>
                   <dd>
-                    <span className="block whitespace-nowrap text-4xl lg:text-[2.75rem] font-semibold leading-tight tracking-[-0.03em] text-primary">
+                    <span className="block whitespace-nowrap text-4xl lg:text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-tight tracking-[-0.03em] text-primary">
                       {s.value}
                     </span>
                     <span aria-hidden className="mt-3 block text-base font-semibold text-foreground">{s.label}</span>

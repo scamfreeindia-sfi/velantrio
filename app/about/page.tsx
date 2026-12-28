@@ -8,7 +8,7 @@ import { PageShell } from "../Components/site/PageShell";
 import { companyProfile } from "../data/company";
 
 export const metadata: Metadata = {
-  title: "About Us | Velantrio",
+  title: "About Us",
   description: `${companyProfile.headlineLead} ${companyProfile.tagline}`,
   alternates: {
     canonical: "/about/",
