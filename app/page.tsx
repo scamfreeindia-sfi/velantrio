@@ -1,15 +1,13 @@
-import dynamic from "next/dynamic";
 import { Header } from "./Components/Header";
 import { Hero } from "./Components/Hero";
-
-// Dynamic imports for below-the-fold components
-const About = dynamic(() => import("./Components/About").then((mod) => mod.About));
-const Services = dynamic(() => import("./Components/Services").then((mod) => mod.Services));
-const WhyUs = dynamic(() => import("./Components/WhyUs").then((mod) => mod.WhyUs));
-const Process = dynamic(() => import("./Components/Process").then((mod) => mod.Process));
-const Industries = dynamic(() => import("./Components/Industries").then((mod) => mod.Industries));
-const Testimonials = dynamic(() => import("./Components/Testimonials").then((mod) => mod.Testimonials));
-const Footer = dynamic(() => import("./Components/Footer").then((mod) => mod.Footer));
+import { HomeAbout } from "./Components/home/HomeAbout";
+import { HomeServices } from "./Components/home/HomeServices";
+import { WhyUs } from "./Components/WhyUs";
+import { Process } from "./Components/Process";
+import { Industries } from "./Components/Industries";
+import { Testimonials } from "./Components/Testimonials";
+import { ClosingCta } from "./Components/site/ClosingCta";
+import { Footer } from "./Components/Footer";
 
 export default function Home() {
   return (
@@ -17,12 +15,13 @@ export default function Home() {
       <Header />
       <main className="flex-grow">
         <Hero />
-        <About variant="home" />
-        <Services />
+        <HomeAbout />
+        <HomeServices />
         <WhyUs />
         <Process />
         <Industries />
-        <Testimonials />      
+        <Testimonials />
+        <ClosingCta />
       </main>
       <Footer />
     </div>

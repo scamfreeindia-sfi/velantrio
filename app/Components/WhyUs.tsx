@@ -8,43 +8,38 @@ import {
   Check,
   X,
 } from "lucide-react";
-import { SectionHeader } from "./SectionHeader";
+import { SectionHeading } from "./site/SectionHeading";
+import { Reveal } from "./site/Reveal";
 import { VERIFIED_ACCURACY } from "../data/company";
 
 const features = [
   {
     icon: Workflow,
-    badge: "Transition Protocol",
     title: "Zero-Disruption Migration Blueprint",
     desc: "A proven 4-stage migration protocol (Discovery, Parallel Pilot, Quality Calibration, Full Go-Live) supporting seamless transitions for critical workflows.",
   },
   {
     icon: TrendingDown,
-    badge: "Cost Reduction",
     title: "40–60% Direct Operational Savings",
     desc: "Significantly lower your overhead while retaining final decision authority, audit rights, and real-time SLA transparency.",
   },
   {
     icon: ShieldCheck,
-    badge: "Information Security",
     title: "Governance",
     desc: "Strict data confidentiality, clean-desk policy, role-based access control, and mutual NDA on every engagement.",
   },
   {
     icon: Database,
-    badge: "Quality Benchmark",
     title: `${VERIFIED_ACCURACY} Data Accuracy`,
     desc: "Dual-layer human validation combined with verification workflows ensures invalid records and disconnected entries are filtered out, measured per batch and reported daily.",
   },
   {
     icon: Landmark,
-    badge: "Accountability",
     title: "Dedicated Operational Pods",
     desc: "Named Account Directors and daily QA reporting ensure consistent alignment with your operational KPIs and organizational milestones.",
   },
   {
     icon: Users2,
-    badge: "Delivery Facility",
     title: "Skilled Domain Talent in Mohali",
     desc: "Direct access to educated, fluent professionals trained specifically in international BPO, financial analysis, and customer care.",
   },
@@ -80,88 +75,72 @@ const comparisons = [
 
 export function WhyUs() {
   return (
-    <section id="why" className="relative py-12 sm:py-16 lg:py-20 border-b border-border bg-muted/20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionHeader
-          eyebrow="The Velantrio Advantage"
-          title={<>Institutional Reliability. <span className="text-primary">Measurable ROI.</span></>}
-          subtitle="Why COOs, Operations Directors, and Founders choose Velantrio over expensive in-house overhead or generic agencies."
-        />
-
-        {/* 6 Key Pillars Grid */}
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((f) => (
-            <div
-              key={f.title}
-              className="rounded-2xl border border-border bg-card p-6 sm:p-7 shadow-xs hover:border-primary/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <div className="h-10 w-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
-                    <f.icon className="h-5 w-5" />
-                  </div>
-                  <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded bg-muted border border-border text-muted-foreground">
-                    {f.badge}
-                  </span>
+    <>
+      <section
+        id="why"
+        className="section-stack bg-navy text-white bg-[radial-gradient(90%_80%_at_50%_100%,#1450b8_0%,transparent_75%)]"
+      >
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <SectionHeading
+            onDark
+            eyebrow="The Velantrio Advantage"
+            title="Institutional Reliability. Measurable ROI."
+            subtitle="Why COOs, Operations Directors, and Founders choose Velantrio over expensive in-house overhead or generic agencies."
+          />
+          <div className="mt-14 lg:mt-20 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
+            {features.map((f, i) => (
+              <Reveal key={f.title} delay={(i % 3) * 90}>
+                <div className="border-t border-white/20 pt-7">
+                  <f.icon className="h-7 w-7 text-ice" strokeWidth={1.5} aria-hidden />
+                  <h3 className="mt-5 text-xl font-semibold tracking-tight">{f.title}</h3>
+                  <p className="mt-3 text-base text-ice leading-relaxed">{f.desc}</p>
                 </div>
-
-                <h3 className="text-base font-bold text-foreground tracking-tight">
-                  {f.title}
-                </h3>
-                <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  {f.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Side-by-Side Comparison Table */}
-        <div className="mt-16 sm:mt-20">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <h3 className="text-2xl font-bold tracking-tight text-foreground">
-              In-House Operations vs. <span className="text-primary">Velantrio Managed Pods</span>
-            </h3>
-            <p className="mt-2 text-xs sm:text-sm text-muted-foreground">
-              A transparent breakdown of how our delivery model eliminates infrastructure drag and operational risk.
-            </p>
+              </Reveal>
+            ))}
           </div>
+        </div>
+      </section>
 
-          <div className="rounded-2xl border border-border bg-card shadow-xs overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs sm:text-sm border-collapse">
-                <thead>
-                  <tr className="border-b border-border bg-muted/50">
-                    <th className="py-4 px-5 sm:px-6 font-bold text-foreground w-1/3">Operational Dimension</th>
-                    <th className="py-4 px-5 sm:px-6 font-semibold text-muted-foreground w-1/3">Traditional In-House Ops</th>
-                    <th className="py-4 px-5 sm:px-6 font-bold text-primary bg-primary/5 w-1/3">Velantrio Managed Pods</th>
+      <section id="compare" className="section-stack bg-card">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
+          <SectionHeading
+            title="In-House Operations vs. Velantrio Managed Pods"
+            subtitle="A transparent breakdown of how our delivery model eliminates infrastructure drag and operational risk."
+          />
+          <Reveal className="mt-14">
+            <table className="block md:table w-full text-left text-base border-separate border-spacing-0">
+              <thead className="sr-only md:not-sr-only md:table-header-group">
+                <tr>
+                  <th scope="col" className="w-[26%] p-6 font-semibold text-foreground">Operational Dimension</th>
+                  <th scope="col" className="w-[34%] p-6 font-medium text-muted-foreground">Traditional In-House Ops</th>
+                  <th scope="col" className="w-[40%] p-6 font-semibold text-white bg-navy-soft rounded-t-3xl">Velantrio Managed Pods</th>
+                </tr>
+              </thead>
+              <tbody className="block md:table-row-group">
+                {comparisons.map((row, i) => (
+                  <tr key={row.metric} className="block md:table-row mb-6 md:mb-0 overflow-hidden rounded-3xl md:rounded-none border border-border md:border-0">
+                    <th scope="row" className="block md:table-cell p-5 md:p-6 font-semibold text-foreground md:border-t border-border">
+                      {row.metric}
+                    </th>
+                    <td className="block md:table-cell px-5 pb-5 md:p-6 text-muted-foreground md:border-t border-border">
+                      <span className="flex items-start gap-3">
+                        <X className="mt-1 h-4 w-4 shrink-0" aria-hidden />
+                        <span><span className="md:hidden font-medium">In-house: </span>{row.inHouse}</span>
+                      </span>
+                    </td>
+                    <td className={`block md:table-cell p-5 md:p-6 font-medium text-white bg-navy-soft md:border-t border-white/15 ${i === comparisons.length - 1 ? "md:rounded-b-3xl" : ""}`}>
+                      <span className="flex items-start gap-3">
+                        <Check className="mt-1 h-4 w-4 shrink-0 text-ice" aria-hidden />
+                        <span><span className="md:hidden">Velantrio: </span>{row.velantrio}</span>
+                      </span>
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {comparisons.map((row) => (
-                    <tr key={row.metric} className="hover:bg-muted/20 transition-colors">
-                      <td className="py-4 px-5 sm:px-6 font-semibold text-foreground">
-                        {row.metric}
-                      </td>
-                      <td className="py-4 px-5 sm:px-6 text-muted-foreground flex items-center gap-2">
-                        <X className="h-4 w-4 text-rose-500 shrink-0" />
-                        <span>{row.inHouse}</span>
-                      </td>
-                      <td className="py-4 px-5 sm:px-6 text-foreground font-medium bg-primary/5">
-                        <div className="flex items-center gap-2 text-primary font-semibold">
-                          <Check className="h-4 w-4 text-emerald-600 shrink-0" />
-                          <span>{row.velantrio}</span>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+                ))}
+              </tbody>
+            </table>
+          </Reveal>
         </div>
-
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

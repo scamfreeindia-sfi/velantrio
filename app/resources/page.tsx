@@ -1,9 +1,10 @@
 import { Metadata } from "next";
-import { Header } from "@/app/Components/Header";
-import { Footer } from "@/app/Components/Footer";
-import { SectionHeader } from "@/app/Components/SectionHeader";
-import { FileText, BookOpen, Download, Bell, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { ArrowRight, Bell, BookOpen, Download, FileText } from "lucide-react";
+import { PageHero } from "@/app/Components/site/PageHero";
+import { PageSection } from "@/app/Components/site/PageSection";
+import { PageShell } from "@/app/Components/site/PageShell";
+import { Reveal } from "@/app/Components/site/Reveal";
 
 export const metadata: Metadata = {
   title: "Resources Hub | Velantrio",
@@ -80,72 +81,43 @@ const resources = [
 
 export default function ResourcesPage() {
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header />
-      <main className="flex-grow pt-32 pb-16 sm:pb-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHeader
-            as="h1"
-            eyebrow="Resources & Guides"
-            title={<>Operational Knowledge & <span className="text-primary">Executive Guides</span></>}
-            subtitle="Explore our library of whitepapers, SLA blueprints, and case analysis designed for operations directors and COOs."
-          />
-
-          {/* Category Filter */}
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
-            {categories.map((c, i) => (
-              <span
-                key={c.value}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
-                  i === 0 
-                    ? "bg-primary text-primary-foreground border-primary shadow-xs" 
-                    : "bg-card text-foreground/80 border-border hover:bg-muted"
-                }`}
-              >
-                {c.name}
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {resources.map((res) => {
-              const Icon = res.icon;
-              return (
-                <div
-                  key={res.title}
-                  className="rounded-2xl border border-border bg-card p-6 sm:p-7 shadow-xs hover:border-primary/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-semibold text-primary">
-                        <Icon className="h-3 w-3" />
-                        {res.type}
-                      </span>
-                      <span className="text-[11px] text-muted-foreground font-mono">{res.readTime}</span>
-                    </div>
-
-                    <h3 className="text-base font-bold tracking-tight text-foreground mb-2 leading-snug">
-                      {res.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                      {res.desc}
-                    </p>
-                  </div>
-
-                  <div className="pt-5 mt-6 border-t border-border flex items-center justify-between text-xs">
-                    <span className="text-muted-foreground">{res.date}</span>
-                    <Link href="/contact" className="text-primary font-semibold inline-flex items-center gap-1 hover:underline">
-                      <span>Access report</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
+    <PageShell>
+      <PageHero
+        eyebrow="Resources & Guides"
+        title="Operational Knowledge & Executive Guides"
+        subtitle="Explore our library of whitepapers, SLA blueprints, and case analysis designed for operations directors and COOs."
+      />
+      <PageSection tone="tint">
+        <ul className="mb-12 flex flex-wrap items-center justify-center gap-3">
+          {categories.map((c, i) => (
+            <li
+              key={c.value}
+              className={`rounded-full px-5 py-2.5 text-[15px] font-medium ${i === 0 ? "bg-navy-soft text-white" : "bg-card text-foreground"}`}
+            >
+              {c.name}
+            </li>
+          ))}
+        </ul>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {resources.map((res, i) => (
+            <Reveal key={res.title} delay={(i % 3) * 90}>
+              <article className="home-card flex flex-col p-7 sm:p-8">
+                <res.icon className="h-7 w-7 text-primary" strokeWidth={1.75} aria-hidden />
+                <p className="mt-6 text-sm font-medium text-muted-foreground">{res.type} · {res.readTime}</p>
+                <h2 className="mt-2 text-xl font-semibold leading-snug tracking-tight text-foreground">{res.title}</h2>
+                <p className="mt-3 text-base leading-relaxed text-muted-foreground">{res.desc}</p>
+                <div className="mt-auto pt-7 flex items-center justify-between gap-4">
+                  <span className="text-sm text-muted-foreground">{res.date}</span>
+                  <Link href="/contact" className="group inline-flex items-center gap-2 text-base font-semibold text-primary">
+                    Access report
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                  </Link>
                 </div>
-              );
-            })}
-          </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
-      </main>
-      <Footer />
-    </div>
+      </PageSection>
+    </PageShell>
   );
 }

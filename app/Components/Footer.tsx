@@ -30,7 +30,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="border-t border-white/15 bg-[#253285] text-white">
+    <footer className="relative -mt-10 rounded-t-[2rem] lg:rounded-t-[3rem] bg-navy text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-16">
         
         {/* Top Grid */}
@@ -48,20 +48,20 @@ export function Footer() {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-extrabold text-base tracking-tight text-white">
+                <span className="font-semibold text-base tracking-tight text-white">
                   Velantrio
                 </span>
               </div>
             </Link>
 
-            <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
+            <p className="text-sm text-white/85 leading-relaxed">
               Velantrio helps international businesses streamline operations, access skilled talent, and build reliable offshore teams from India across BPO, IT consulting, web &amp; CRM development, and data validation.
             </p>
-            <p className="text-xs font-semibold text-white">
+            <p className="text-sm font-semibold text-white">
               Your Extended Team, Your Growth Partner.
             </p>
 
-            <div className="pt-1 space-y-2 text-xs text-white/85">
+            <div className="pt-1 space-y-3 text-sm text-white/85">
               <div className="flex items-start gap-2">
                 <MapPin className="h-3.5 w-3.5 text-white shrink-0 mt-0.5" />
                 <span>Plot No. I-36, Sector 83, JLPL Industrial Area, SAS Nagar (Mohali), Punjab 140306</span>
@@ -130,7 +130,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Verification Strip */}
-        <div className="mt-12 pt-8 border-t border-white/15 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/80">
+        <div className="mt-12 pt-8 border-t border-white/15 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-white/80">
           <div className="flex flex-wrap gap-x-4 gap-y-1 items-center">
             <span>© {new Date().getFullYear()} Velantrio. All rights reserved.</span>
             <span className="text-white/30">|</span>
@@ -154,10 +154,10 @@ export function Footer() {
 function FooterCol({ title, links }: { title: string; links: { name: string; href: string }[] }) {
   return (
     <div>
-      <div className="text-xs font-bold uppercase tracking-wider text-white mb-4">
+      <div className="text-sm font-semibold text-white mb-4">
         {title}
       </div>
-      <ul className="space-y-2 text-xs sm:text-sm text-white/80">
+      <ul className="space-y-2 text-sm text-white/80">
         {links.map((l) => (
           <li key={l.name}>
             <Link href={l.href} className="hover:text-white transition-colors">

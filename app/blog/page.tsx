@@ -1,10 +1,11 @@
-import { blogPosts } from "@/app/data/blog";
-import { Header } from "@/app/Components/Header";
-import { Footer } from "@/app/Components/Footer";
-import { SectionHeader } from "@/app/Components/SectionHeader";
-import Link from "next/link";
-import { ArrowRight, Calendar, User } from "lucide-react";
 import { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { blogPosts } from "@/app/data/blog";
+import { PageHero } from "@/app/Components/site/PageHero";
+import { PageSection } from "@/app/Components/site/PageSection";
+import { PageShell } from "@/app/Components/site/PageShell";
+import { Reveal } from "@/app/Components/site/Reveal";
 
 export const metadata: Metadata = {
   title: "Insights & Articles | Velantrio Outsourcing",
@@ -16,59 +17,40 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header />
-      <main className="flex-grow pt-32 pb-16 sm:pb-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHeader
-            as="h1"
-            eyebrow="Knowledge Base"
-            title={<>Industry <span className="text-primary">Insights & Analysis</span></>}
-            subtitle="Explore our latest strategic articles on optimizing back-office operations, QA calibration, and global scale."
-          />
-
-          <div className="mt-14 grid md:grid-cols-2 gap-8">
-            {blogPosts.map((post) => (
+    <PageShell>
+      <PageHero
+        eyebrow="Knowledge Base"
+        title="Industry Insights & Analysis"
+        subtitle="Explore our latest strategic articles on optimizing back-office operations, QA calibration, and global scale."
+      />
+      <PageSection tone="tint">
+        <div className="grid md:grid-cols-2 gap-6">
+          {blogPosts.map((post, i) => (
+            <Reveal key={post.slug} delay={(i % 2) * 90}>
               <Link
-                key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="rounded-2xl border border-border bg-card overflow-hidden shadow-xs hover:border-primary/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between group p-6 sm:p-8"
+                className="home-card home-card-lift group flex flex-col p-7 sm:p-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-                      {post.category}
-                    </span>
-                    <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <Calendar className="h-3 w-3" />
-                      {new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-                    </span>
-                  </div>
-
-                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors leading-snug">
-                    {post.title}
-                  </h2>
-                  <p className="mt-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                    {post.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-5 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
-                  <div className="flex items-center gap-1.5 font-medium">
-                    <User className="h-3.5 w-3.5 text-primary" />
-                    <span>By {post.author}</span>
-                  </div>
-                  <div className="flex items-center gap-1 font-semibold text-primary">
-                    <span>Read full article</span>
-                    <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                  </div>
+                <p className="text-sm font-medium text-muted-foreground">
+                  <span className="font-semibold text-primary">{post.category}</span> ·{" "}
+                  {new Date(post.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+                </p>
+                <h2 className="mt-4 text-[1.625rem] font-semibold leading-snug tracking-[-0.02em] text-foreground text-balance">
+                  {post.title}
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-muted-foreground">{post.description}</p>
+                <div className="mt-auto pt-8 flex flex-wrap items-center justify-between gap-3 text-base">
+                  <span className="text-muted-foreground">By {post.author}</span>
+                  <span className="inline-flex items-center gap-2 font-semibold text-primary">
+                    Read full article
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                  </span>
                 </div>
               </Link>
-            ))}
-          </div>
+            </Reveal>
+          ))}
         </div>
-      </main>
-      <Footer />
-    </div>
+      </PageSection>
+    </PageShell>
   );
 }

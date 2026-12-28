@@ -29,6 +29,12 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --font-display: var(--font-display);
+  --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
+  --color-tint: var(--tint);
+  --color-coral: var(--coral);
+  --color-coral-hover: var(--coral-hover);
+  --color-ice: var(--ice);
 
   --animate-fade-up: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-marquee: marquee 35s linear infinite;
@@ -82,6 +88,15 @@
   --input: #e2e8f0;
   --ring: #1d4ed8;
 
+  /* Site palette: navy anchors, pale sky sections, coral only for main actions */
+  --navy: #081833;
+  --navy-soft: #0f2f66;
+  --tint: #e4eefb;
+  --ice: #c3d3ea;
+  --coral: #ff7d5c;
+  --coral-hover: #ff9276;
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+
   --gradient-hero: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(29, 78, 216, 0.07), transparent 70%),
     radial-gradient(ellipse 60% 50% at 80% 80%, rgba(37, 99, 235, 0.04), transparent 60%);
   --gradient-text: linear-gradient(135deg, #0f172a 30%, #1d4ed8 100%);
@@ -93,6 +108,8 @@
 
 /* Dark mode overrides if toggled */
 html.dark {
+  --navy: #0a1a38;
+  --tint: #16294a;
   --background: #0b0f19;
   --foreground: #f8fafc;
   --card: #111827;
@@ -177,6 +194,72 @@ html.dark {
 @utility section-optimize {
   content-visibility: auto;
   contain-intrinsic-size: 1px 1000px;
+}
+
+@utility section-stack {
+  position: relative;
+  margin-top: -2.5rem;
+  border-radius: 2rem 2rem 0 0;
+  padding-block: 5rem 7.5rem;
+  @media (width >= 64rem) {
+    border-radius: 3rem 3rem 0 0;
+    padding-block: 7.5rem 10rem;
+  }
+}
+
+@utility home-card {
+  height: 100%;
+  border-radius: 1.5rem;
+  background: var(--color-card);
+  box-shadow: 0 4px 40px rgba(8, 24, 51, 0.05);
+  transition: transform 0.35s var(--ease-out-soft), box-shadow 0.35s var(--ease-out-soft);
+}
+
+@utility home-card-lift {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(8, 24, 51, 0.14);
+    }
+  }
+}
+
+/* HTML stored in app/data/blog.ts */
+.article-body {
+  max-width: 44rem;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: var(--color-muted-foreground);
+
+  & > * + * {
+    margin-top: 1.5rem;
+  }
+  & h2,
+  & h3 {
+    margin-top: 3rem;
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--color-foreground);
+  }
+  & a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* Reveal.tsx sets data-reveal in the browser, so content stays visible without JS. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition: opacity 0.7s ease var(--reveal-delay, 0ms),
+      transform 0.7s var(--ease-out-soft) var(--reveal-delay, 0ms);
+  }
+  [data-reveal="hidden"] {
+    opacity: 0;
+    transform: translateY(28px);
+  }
 }
 
 @utility glow-border {

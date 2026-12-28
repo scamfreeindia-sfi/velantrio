@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
 import Image from "next/image";
-import { ShieldCheck, ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 
 const links = [
   { href: "/services", label: "Services" },
@@ -38,10 +38,10 @@ export function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-200">      
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-2.5 sm:py-3">
         <nav
-          className={`flex items-center justify-between rounded-xl px-4 sm:px-6 py-3 transition-all duration-200 ${
+          className={`flex items-center justify-between rounded-xl border py-3 text-white transition-all duration-200 ${scrolled ? "px-4 sm:px-6" : "px-0"} ${
             scrolled
-              ? "bg-card/95 backdrop-blur-md border border-border shadow-md"
-              : "bg-card/90 backdrop-blur-sm border border-border/80 shadow-xs"
+              ? "bg-navy/95 backdrop-blur-md border-white/15 shadow-lg"
+              : "bg-transparent border-transparent"
           }`}
         >
           <Link href="/" className="flex items-center gap-3 group">
@@ -56,15 +56,11 @@ export function Header() {
             </div>
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
-                <span className="font-extrabold text-base tracking-tight text-foreground">
+                <span className="font-extrabold text-base tracking-tight">
                   Velantrio
                 </span>
-                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-primary/10 text-primary border border-primary/20">
-                  <ShieldCheck className="h-2.5 w-2.5" />
-                  Verified
-                </span>
               </div>
-              <span className="text-[11px] text-muted-foreground font-medium -mt-0.5">
+              <span className="font-medium -mt-0.5 text-[13px] text-ice">
                 IT, AI & Software Solutions
               </span>
             </div>
@@ -74,7 +70,7 @@ export function Header() {
               <Link
                 key={l.href}
                 href={l.href}
-                className="text-foreground/80 hover:text-primary transition-colors duration-150 relative py-1"
+                className="transition-colors duration-150 relative py-1 text-white/85 hover:text-white"
               >
                 {l.label}
               </Link>
@@ -84,13 +80,13 @@ export function Header() {
             <ThemeToggle />
             <Link
               href="/contact"
-              className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-4 py-2 text-xs sm:text-sm font-semibold hover:bg-primary/90 transition-all duration-150 shadow-xs"
+              className="hidden sm:inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-150 shadow-xs bg-coral text-[#081833] hover:bg-coral-hover"
             >
               <span>Become a Partner</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <button
-              className="md:hidden text-foreground p-2 rounded-lg hover:bg-muted transition-colors"
+              className="md:hidden p-2 rounded-lg transition-colors text-white hover:bg-white/10"
               onClick={() => setOpen(!open)}
               aria-label="Toggle menu"
             >
@@ -107,20 +103,20 @@ export function Header() {
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="text-foreground/90 hover:text-primary font-medium py-2 px-3 rounded-lg hover:bg-muted/50 transition-colors text-sm"
+                className="text-foreground/90 hover:text-primary font-medium py-2 px-3 rounded-lg hover:bg-muted/50 transition-colors text-base"
               >
                 {l.label}
               </Link>
             ))}
 
             <div className="pt-3 mt-1 border-t border-border space-y-2">
-              <div className="text-xs text-muted-foreground px-3">
+              <div className="text-sm text-muted-foreground px-3">
                 Direct Desk: +91 8930071652
               </div>
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}
-                className="w-full flex items-center justify-center gap-2 rounded-lg bg-primary text-primary-foreground py-2.5 text-sm font-semibold text-center shadow-xs"
+                className="w-full flex items-center justify-center gap-2 rounded-lg bg-coral text-[#081833] py-3 text-base font-semibold text-center shadow-xs"
               >
                 <span>Become a Partner</span>
                 <ArrowRight className="h-4 w-4" />

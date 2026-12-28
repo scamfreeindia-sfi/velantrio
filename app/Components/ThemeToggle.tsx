@@ -36,7 +36,7 @@ export function ThemeToggle() {
     <button
       onClick={toggle}
       aria-label="Toggle theme"
-      className="relative h-9 w-9 rounded-lg border border-border bg-card flex items-center justify-center hover:border-primary/40 transition-colors text-foreground cursor-pointer shadow-xs"
+      className="relative h-9 w-9 rounded-lg border border-white/20 bg-white/10 text-white flex items-center justify-center hover:border-white/50 transition-colors cursor-pointer shadow-xs"
     >
       <Sun className={`h-4 w-4 absolute transition-all duration-200 ${dark ? "opacity-0 rotate-90 scale-50" : "opacity-100 rotate-0 scale-100 text-amber-500"}`} />
       <Moon className={`h-4 w-4 absolute transition-all duration-200 ${dark ? "opacity-100 rotate-0 scale-100 text-primary" : "opacity-0 -rotate-90 scale-50"}`} />

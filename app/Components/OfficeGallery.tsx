@@ -3,17 +3,13 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { 
-  Building2, 
-  Expand, 
   X, 
   ChevronLeft, 
   ChevronRight, 
-  ShieldCheck, 
   MapPin, 
-  Sparkles,
-  CheckCircle2
+  Sparkles
 } from "lucide-react";
-import { SectionHeader } from "./SectionHeader";
+import { SectionHeading } from "./site/SectionHeading";
 
 export interface OfficeImage {
   id: number;
@@ -66,7 +62,7 @@ interface OfficeGalleryProps {
 export function OfficeGallery({
   showHeader = true,
   eyebrow = "Physical Infrastructure Showcase",
-  title = <>Inside Our <span className="text-primary">Mohali Delivery Hub</span></>,
+  title = "Inside Our Mohali Delivery Hub",
   subtitle = "Explore our state-of-the-art 24/7 delivery facility located in JLPL Industrial Area, Sector 83, SAS Nagar (Mohali), Punjab.",
   className = ""
 }: OfficeGalleryProps) {
@@ -91,99 +87,41 @@ export function OfficeGallery({
   return (
     <div className={`w-full ${className}`}>
       {showHeader && (
-        <SectionHeader
+        <SectionHeading
           eyebrow={eyebrow}
           title={title}
           subtitle={subtitle}
         />
       )}
 
-      {/* 3-Column Office Image Cards */}
-      <div className={`${showHeader ? "mt-12 sm:mt-14" : ""} grid md:grid-cols-3 gap-6 sm:gap-8`}>
+      <div className={`${showHeader ? "mt-14 lg:mt-20" : ""} grid md:grid-cols-3 gap-x-6 gap-y-12`}>
         {officeImages.map((image, index) => (
-          <div
+          <button
             key={image.id}
+            type="button"
             onClick={() => setSelectedIndex(index)}
-            className="group cursor-pointer rounded-2xl border border-border bg-card overflow-hidden shadow-xs hover:border-primary/50 hover:shadow-lg transition-all duration-300 flex flex-col"
+            className="group flex flex-col text-left cursor-pointer rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
-            {/* Image Container */}
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+            <span className="relative block aspect-[16/11] w-full overflow-hidden rounded-3xl bg-muted">
+              {/* object-right crops out the camera watermark in each photo's lower left. */}
               <Image
                 src={image.src}
                 alt={image.alt}
                 fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 400px"
-                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover object-right transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none"
               />
-              
-              {/* Dark Overlay Gradient */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-300" />
-
-              {/* Tag Badge */}
-              <div className="absolute top-3 left-3 z-10">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-background/90 text-foreground backdrop-blur-md border border-border shadow-xs">
-                  <Building2 className="h-3 w-3 text-primary" />
-                  {image.tag}
-                </span>
-              </div>
-
-              {/* Expand Hover Button */}
-              <div className="absolute bottom-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="h-9 w-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-md hover:scale-110 transition-transform">
-                  <Expand className="h-4 w-4" />
-                </div>
-              </div>
-            </div>
-
-            {/* Content Details */}
-            <div className="p-5 flex-grow flex flex-col justify-between space-y-3">
-              <div>
-                <h3 className="text-base font-bold text-foreground tracking-tight group-hover:text-primary transition-colors">
-                  {image.title}
-                </h3>
-                <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed line-clamp-2">
-                  {image.description}
-                </p>
-              </div>
-
-              {/* Highlight Badges */}
-              <div className="pt-3 border-t border-border/60 flex flex-wrap gap-1.5">
-                {image.highlights.map((h) => (
-                  <span
-                    key={h}
-                    className="inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded bg-muted/80 border border-border text-foreground/80"
-                  >
-                    <CheckCircle2 className="h-2.5 w-2.5 text-primary" />
-                    {h}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
+            </span>
+            <span className="mt-6 text-xl font-semibold tracking-tight text-foreground">{image.title}</span>
+            <span className="mt-2 text-base leading-relaxed text-muted-foreground">{image.description}</span>
+          </button>
         ))}
       </div>
 
-      {/* Facility Footer Location Callout */}
-      <div className="mt-8 rounded-xl border border-border/80 bg-muted/30 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
-            <MapPin className="h-5 w-5" />
-          </div>
-          <div>
-            <div className="text-xs font-bold text-foreground">
-              Mohali Operations & Delivery Hub
-            </div>
-            <div className="text-xs text-muted-foreground">
-              Plot No. I-36, Sector 83, JLPL Industrial Area, SAS Nagar (Mohali), Punjab 140306, India
-            </div>
-          </div>
-        </div>
-
-        <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-lg shrink-0">
-          <ShieldCheck className="h-4 w-4" />
-          <span>Biometric Access & Clean-Desk Policy Active</span>
-        </div>
-      </div>
+      <p className="mt-12 flex items-start justify-center gap-2.5 text-base text-muted-foreground">
+        <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+        Plot No. I-36, Sector 83, JLPL Industrial Area, SAS Nagar (Mohali), Punjab 140306, India
+      </p>
 
       {/* Lightbox Fullscreen Modal */}
       {selectedIndex !== null && (
@@ -199,10 +137,10 @@ export function OfficeGallery({
             {/* Header */}
             <div className="flex items-center justify-between p-4 sm:px-6 border-b border-border bg-muted/40">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-primary px-2.5 py-0.5 rounded bg-primary/10 border border-primary/20">
+                <span className="text-base font-semibold text-foreground">
                   {officeImages[selectedIndex].tag}
                 </span>
-                <span className="text-xs text-muted-foreground hidden sm:inline">
+                <span className="text-sm text-muted-foreground hidden sm:inline">
                   Photo {selectedIndex + 1} of {officeImages.length}
                 </span>
               </div>
@@ -258,14 +196,14 @@ export function OfficeGallery({
               <h3 className="text-lg font-bold text-foreground">
                 {officeImages[selectedIndex].title}
               </h3>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              <p className="text-base text-muted-foreground leading-relaxed">
                 {officeImages[selectedIndex].description}
               </p>
               <div className="pt-2 flex flex-wrap gap-2">
                 {officeImages[selectedIndex].highlights.map((item) => (
                   <span
                     key={item}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-md bg-muted text-foreground border border-border"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium px-2.5 py-1 rounded-md bg-muted text-foreground border border-border"
                   >
                     <Sparkles className="h-3 w-3 text-primary" />
                     {item}

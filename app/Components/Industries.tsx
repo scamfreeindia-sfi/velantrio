@@ -1,5 +1,6 @@
 import { Landmark, ShieldCheck, Home, HeartPulse, Phone, ShoppingBag, Cloud, Scale, ArrowRight } from "lucide-react";
-import { SectionHeader } from "./SectionHeader";
+import { SectionHeading } from "./site/SectionHeading";
+import { Reveal } from "./site/Reveal";
 import Link from "next/link";
 
 const items = [
@@ -15,40 +16,34 @@ const items = [
 
 export function Industries() {
   return (
-    <section id="industries" className="relative py-12 sm:py-16 lg:py-20 border-b border-border bg-muted/20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionHeader
+    <section id="industries" className="section-stack bg-card">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
+        <SectionHeading
           eyebrow="Sector Specializations"
-          title={<>Tailored Operations Across <span className="text-primary">Key Sectors</span></>}
+          title="Tailored Operations Across Key Sectors"
           subtitle="Specialized domain knowledge and stringent compliance frameworks customized for each industry."
         />
-
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {items.map((it) => (
-            <Link
-              key={it.name}
-              href={`/industries/${it.slug}`}
-              className="rounded-2xl border border-border bg-card p-6 shadow-xs hover:border-primary/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between group"
-            >
-              <div>
-                <div className="h-11 w-11 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-4 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                  <it.icon className="h-5 w-5" />
-                </div>
-                <h3 className="text-sm font-bold text-foreground tracking-tight group-hover:text-primary transition-colors">
-                  {it.name}
-                </h3>
-                <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
-                  {it.desc}
-                </p>
-              </div>
-
-              <div className="mt-4 pt-3 border-t border-border/60 flex items-center gap-1 text-xs font-semibold text-primary opacity-80 group-hover:opacity-100 transition-opacity">
-                <span>View sector blueprint</span>
-                <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
-              </div>
-            </Link>
-          ))}
-        </div>
+        <Reveal className="mt-14 lg:mt-20">
+          <ul className="grid md:grid-cols-2 gap-x-12 border-b border-border">
+            {items.map((it) => (
+              <li key={it.slug} className="border-t border-border">
+                <Link
+                  href={`/industries/${it.slug}`}
+                  className="group flex items-center gap-5 py-7 rounded-lg focus-visible:outline-2 focus-visible:outline-primary"
+                >
+                  <it.icon className="h-7 w-7 shrink-0 text-primary" strokeWidth={1.5} aria-hidden />
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-xl font-semibold tracking-tight text-foreground group-hover:text-primary transition-colors">
+                      {it.name}
+                    </h3>
+                    <p className="mt-1 text-base text-muted-foreground leading-relaxed">{it.desc}</p>
+                  </div>
+                  <ArrowRight className="h-5 w-5 shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

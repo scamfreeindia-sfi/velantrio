@@ -1,7 +1,8 @@
 import { Metadata } from "next";
-import { Header } from "../Components/Header";
-import { Services as ServicesSection } from "../Components/Services";
-import { Footer } from "../Components/Footer";
+import { HomeServices } from "../Components/home/HomeServices";
+import { ClosingCta } from "../Components/site/ClosingCta";
+import { PageHero } from "../Components/site/PageHero";
+import { PageShell } from "../Components/site/PageShell";
 
 export const metadata: Metadata = {
   title: "Our Key Services | Velantrio",
@@ -13,22 +14,13 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header />
-      <main className="flex-grow pt-24">
-        <div className="py-14 sm:py-18 border-b border-border bg-card">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground">
-              Our Key <span className="text-primary">Services & Solutions</span>
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-3xl leading-relaxed">
-              We partner with international businesses to deliver dedicated offshore teams, BPO, IT consulting, web &amp; CRM development, digital operations, AI solutions, and high-accuracy data validation from India.
-            </p>
-          </div>
-        </div>
-        <ServicesSection />
-      </main>
-      <Footer />
-    </div>
+    <PageShell>
+      <PageHero
+        title="Our Key Services & Solutions"
+        subtitle="We partner with international businesses to deliver dedicated offshore teams, BPO, IT consulting, web & CRM development, digital operations, AI solutions, and high-accuracy data validation from India."
+      />
+      <HomeServices heading={false} />
+      <ClosingCta />
+    </PageShell>
   );
 }

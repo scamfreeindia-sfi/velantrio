@@ -1,8 +1,10 @@
 import { Metadata } from "next";
-import { Header } from "@/app/Components/Header";
-import { Footer } from "@/app/Components/Footer";
-import { SectionHeader } from "@/app/Components/SectionHeader";
-import { ShieldCheck, Lock, Activity, Globe, CheckCircle2 } from "lucide-react";
+import { Activity, CheckCircle2, Globe, Lock, ShieldCheck } from "lucide-react";
+import { Feature } from "@/app/Components/site/Feature";
+import { PageHero } from "@/app/Components/site/PageHero";
+import { PageSection } from "@/app/Components/site/PageSection";
+import { PageShell } from "@/app/Components/site/PageShell";
+import { Reveal } from "@/app/Components/site/Reveal";
 
 export const metadata: Metadata = {
   title: "Governance & Practices | Velantrio",
@@ -42,41 +44,21 @@ const complianceFeatures = [
 
 export default function CompliancePage() {
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header />
-      <main className="flex-grow pt-32 pb-16 sm:pb-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHeader
-            as="h1"
-            eyebrow="Security & Governance"
-            title={<>Operational Security &amp; <span className="text-primary">Governance</span></>}
-            subtitle="Giving risk-aware procurement and operations teams confidence through mutual NDAs, role-based access control, and transparent daily reporting."
-          />
-
-          <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {complianceFeatures.map((feature) => {
-              const Icon = feature.icon;
-              return (
-                <div
-                  key={feature.title}
-                  className="rounded-2xl border border-border bg-card p-7 shadow-xs hover:border-primary/40 transition-all duration-200 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="h-12 w-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-5">
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <h3 className="text-lg font-bold text-foreground tracking-tight mb-2">{feature.title}</h3>
-                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                      {feature.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+    <PageShell>
+      <PageHero
+        eyebrow="Security & Governance"
+        title="Operational Security & Governance"
+        subtitle="Giving risk-aware procurement and operations teams confidence through mutual NDAs, role-based access control, and transparent daily reporting."
+      />
+      <PageSection>
+        <div className="grid sm:grid-cols-2 gap-x-14 gap-y-14">
+          {complianceFeatures.map((feature, i) => (
+            <Reveal key={feature.title} delay={(i % 2) * 90}>
+              <Feature icon={feature.icon} title={feature.title}>{feature.description}</Feature>
+            </Reveal>
+          ))}
         </div>
-      </main>
-      <Footer />
-    </div>
+      </PageSection>
+    </PageShell>
   );
 }
