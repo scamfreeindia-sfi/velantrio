@@ -36,9 +36,13 @@ async function loadVideo(): Promise<Video | null> {
   }
 }
 
-/** Contact page opener. The portal's video plays behind the text; without one, the dark background stays. */
+/**
+ * Contact page opener. On large screens the portal's video plays behind the text. On phones and tablets
+ * it plays whole, with the text over its faded lower edge, because cropping a wide video cuts off any words inside it.
+ * Without a video, the dark background stays.
+ */
 export function ContactHero({ title, subtitle }: { title: string; subtitle: string }) {
-  const [video, setVideo] = useState<Video | null>(null);
+  const [video, setVideo] = useState<Video | null | "loading">("loading");
 
   useEffect(() => {
     let active = true;
@@ -51,9 +55,16 @@ export function ContactHero({ title, subtitle }: { title: string; subtitle: stri
   }, []);
 
   return (
-    <section className="relative isolate flex min-h-[34rem] items-center overflow-hidden bg-graphite text-white facet-dark lg:min-h-[min(100svh,46rem)]">
-      {video && <BackgroundVideo {...video} onError={() => setVideo(null)} />}
-      <div className="mx-auto w-full max-w-7xl px-5 pt-36 pb-20 sm:px-6 lg:pt-40 lg:pb-24">
+    <section className="relative isolate flex flex-col overflow-hidden bg-graphite text-white facet-dark lg:flex-row lg:items-center lg:min-h-[min(100svh,46rem)]">
+      {video && (
+        // Holds the video's place while it loads, so the text below does not jump.
+        <div aria-hidden className="pointer-events-none relative mt-24 aspect-video w-full max-lg:[mask-image:linear-gradient(to_bottom,black_45%,transparent)] lg:absolute lg:inset-0 lg:-z-10 lg:mt-0 lg:aspect-auto">
+          {video !== "loading" && <BackgroundVideo {...video} onError={() => setVideo(null)} />}
+        </div>
+      )}
+      <div
+        className={`relative mx-auto w-full max-w-7xl px-5 pb-14 sm:px-6 lg:pt-40 lg:pb-24 ${video ? "-mt-14 sm:-mt-24 lg:mt-0" : "pt-36"}`}
+      >
         <div className="max-w-2xl [text-shadow:0_1px_16px_rgba(0,0,0,0.55)]">
           <span aria-hidden className="mb-7 block h-1.5 w-20 -skew-x-[30deg] bg-action" />
           <h1 className="font-display-wide text-[clamp(2.125rem,4.2vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-balance">
@@ -95,8 +106,7 @@ function BackgroundVideo({ src, poster, onError }: Video & { onError: () => void
 
   return (
     <div
-      aria-hidden
-      className={`pointer-events-none absolute inset-0 -z-10 transition-opacity duration-1000 ease-out ${ready || poster ? "opacity-100" : "opacity-0"}`}
+      className={`absolute inset-0 transition-opacity duration-1000 ease-out ${ready || poster ? "opacity-100" : "opacity-0"}`}
     >
       <video
         ref={ref}
@@ -112,9 +122,9 @@ function BackgroundVideo({ src, poster, onError }: Video & { onError: () => void
         onLoadedData={() => setReady(true)}
         onError={onError}
       />
-      {/* Keeps the text and the menu readable over any video. The edge follows the logo's angle. */}
-      <div className="absolute inset-0 bg-linear-to-b from-graphite/45 via-graphite/35 to-graphite/45 lg:bg-[linear-gradient(120deg,rgba(20,23,28,0.62)_20%,rgba(20,23,28,0.3)_52%,transparent_78%)]" />
-      <div className="absolute inset-x-0 top-0 h-28 bg-linear-to-b from-graphite/55 to-transparent" />
+      {/* Large screens: keeps the text and the menu readable over any video. The edge follows the logo's angle. */}
+      <div className="absolute inset-0 hidden lg:block lg:bg-[linear-gradient(120deg,rgba(20,23,28,0.62)_20%,rgba(20,23,28,0.3)_52%,transparent_78%)]" />
+      <div className="absolute inset-x-0 top-0 hidden h-28 lg:block bg-linear-to-b from-graphite/55 to-transparent" />
     </div>
   );
 }
