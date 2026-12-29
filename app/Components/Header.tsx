@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "./ThemeToggle";
@@ -14,7 +14,14 @@ const links = [
   { href: "/contact", label: "Contact" },
   { href: "/careers", label: "Careers" }
 ];
-export function Header() {
+// Text colors for the menu while it sits on a dark hero.
+const onDarkColors = {
+  "--foreground": "#f8fafc",
+  "--muted-foreground": "#c3c8d0",
+  "--primary": "#8fbcff",
+} as CSSProperties;
+
+export function Header({ darkHero = false }: { darkHero?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -53,6 +60,7 @@ export function Header() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-2.5 sm:py-3">
         <nav
           className="relative flex items-center justify-between py-3 text-foreground"
+          style={darkHero && !scrolled ? onDarkColors : undefined}
         >
           {/* The bar is its own layer that only fades, so the logo and buttons never move on scroll. */}
           <span

@@ -1,8 +1,9 @@
 # Served by Hostinger. The site is a static export, so headers cannot be set in next.config.ts.
 <IfModule mod_headers.c>
-  # If NEXT_PUBLIC_CHAT_API_URL or NEXT_PUBLIC_CONTACT_ENDPOINT changes, add its origin to connect-src.
+  # scamfreeind.in serves the chat and the Contact page video.
+  # If NEXT_PUBLIC_CHAT_API_URL, NEXT_PUBLIC_VIDEO_API_URL or NEXT_PUBLIC_CONTACT_ENDPOINT changes, add its origin to connect-src.
   # 'unsafe-inline' is needed because Next.js writes inline scripts into static pages.
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://scamfreeind.in; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://scamfreeind.in; media-src 'self' https://scamfreeind.in; font-src 'self'; connect-src 'self' https://scamfreeind.in; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
@@ -20,14 +21,14 @@
   </IfModule>
 </IfModule>
 
-# Pages are checked on every visit so a deploy shows at once. Images are kept for 30 days:
-# give a changed image a new file name. Hashed files get one year, see scripts/fix-export-paths.mjs.
+# Pages are checked on every visit so a deploy shows at once. Images and videos are kept for 30 days:
+# give a changed one a new file name. Hashed files get one year, see scripts/fix-export-paths.mjs.
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|txt|xml|webmanifest)$">
     Header unset Expires
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  <FilesMatch "\.(webp|png|jpe?g|svg|ico)$">
+  <FilesMatch "\.(webp|png|jpe?g|svg|ico|mp4)$">
     Header unset Expires
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>

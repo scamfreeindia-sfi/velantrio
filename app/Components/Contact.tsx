@@ -4,7 +4,6 @@ import { Suspense, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, CheckCircle2, FileText, Mail, MapPin, Phone } from "lucide-react";
 import { useCooldown } from "@/lib/useCooldown";
-import { OfficeGallery } from "./OfficeGallery";
 import { PageSection } from "./site/PageSection";
 import { SectionHeading } from "./site/SectionHeading";
 
@@ -163,13 +162,6 @@ export function Contact() {
         </div>
       </PageSection>
 
-      <PageSection>
-        <OfficeGallery
-          eyebrow="Our Physical Facility"
-          title="Inside Our Mohali Operations Hub"
-          subtitle="Take a look at the actual delivery center where our operations teams, data analysts, and executive leadership operate 24 hours a day."
-        />
-      </PageSection>
     </>
   );
 }

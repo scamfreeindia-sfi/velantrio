@@ -13,8 +13,7 @@ const stats = [
 
 const pillarIcons = [Users2, ShieldCheck, Cpu];
 
-/** `intro` is off on the About page, where the hero already carries that text. */
-export function HomeAbout({ intro = true }: { intro?: boolean }) {
+export function HomeAbout() {
   return (
     <section id="about" className="section-band bg-card sm:col-4 lg:col-6">
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
@@ -22,14 +21,10 @@ export function HomeAbout({ intro = true }: { intro?: boolean }) {
           <div>
             <SectionHeading layout="stacked" eyebrow="About Velantrio" title="Your Extended Team. Your Growth Partner." />
             <Reveal className="mt-7 space-y-5 text-lg leading-relaxed text-muted-foreground">
-              {intro && (
-                <>
-                  <p className="text-foreground">{companyProfile.headlineLead}</p>
-                  <p>{companyProfile.globalDelivery}</p>
-                </>
-              )}
+              <p className="text-foreground">{companyProfile.headlineLead}</p>
+              <p>{companyProfile.globalDelivery}</p>
               <p>{companyProfile.partnershipStatement}</p>
-              {intro && <Link
+              <Link
                 href="/about"
                 className="group inline-flex items-center gap-2 pt-2 text-base font-semibold text-primary"
               >
@@ -37,7 +32,7 @@ export function HomeAbout({ intro = true }: { intro?: boolean }) {
                   Explore Our Company &amp; Leadership
                 </span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-              </Link>}
+              </Link>
             </Reveal>
           </div>
 

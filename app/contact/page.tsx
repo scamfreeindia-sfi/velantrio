@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { Contact } from "../Components/Contact";
-import { PageHero } from "../Components/site/PageHero";
+import { ContactHero } from "../Components/ContactHero";
 import { PageShell } from "../Components/site/PageShell";
 
 export const metadata: Metadata = {
@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <PageShell>
-      <PageHero
+    <PageShell darkHero>
+      <ContactHero
         title="Contact Our Delivery Center"
         subtitle="Connect directly with our operations team in Mohali to discuss your project requirements, request SLA specs, or schedule an operational discovery session."
       />

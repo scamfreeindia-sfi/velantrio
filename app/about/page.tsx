@@ -1,7 +1,5 @@
 import { Metadata } from "next";
 import { About } from "../Components/About";
-import { HomeAbout } from "../Components/home/HomeAbout";
-import { HomeServices } from "../Components/home/HomeServices";
 import { ClosingCta } from "../Components/site/ClosingCta";
 import { PageHero } from "../Components/site/PageHero";
 import { PageShell } from "../Components/site/PageShell";
@@ -28,8 +26,6 @@ export default function AboutPage() {
           </>
         }
       />
-      <HomeAbout intro={false} />
-      <HomeServices />
       <About />
       <ClosingCta />
     </PageShell>
