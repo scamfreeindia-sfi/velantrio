@@ -131,7 +131,11 @@ export function Contact() {
               disabled={status === "sending"}
               className="group w-full inline-flex items-center justify-center gap-2.5 rounded-sm bg-action px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-action-hover disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-action cursor-pointer"
             >
-              {status === "sending" ? "Sending…" : <>Submit Inquiry &amp; Request Proposal</>}
+              {/* Both labels share one grid cell, so the button keeps its size while sending. */}
+              <span className="grid">
+                <span className={`col-start-1 row-start-1 ${status === "sending" ? "invisible" : ""}`}>Submit Inquiry &amp; Request Proposal</span>
+                <span className={`col-start-1 row-start-1 self-center ${status === "sending" ? "" : "invisible"}`}>Sending…</span>
+              </span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
             </button>
             <div role="status" className="text-base leading-relaxed text-foreground empty:hidden">

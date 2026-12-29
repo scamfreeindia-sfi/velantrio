@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import Image from "next/image";
 import { GraduationCap, Heart, Zap } from "lucide-react";
 import { ButtonLink } from "@/app/Components/site/ButtonLink";
 import { ClosingCta } from "@/app/Components/site/ClosingCta";
@@ -8,6 +7,7 @@ import { PageHero } from "@/app/Components/site/PageHero";
 import { PageSection } from "@/app/Components/site/PageSection";
 import { PageShell } from "@/app/Components/site/PageShell";
 import { Reveal } from "@/app/Components/site/Reveal";
+import { SkeletonImage } from "@/app/Components/site/SkeletonImage";
 import { SectionHeading } from "@/app/Components/site/SectionHeading";
 
 export const metadata: Metadata = {
@@ -41,13 +41,12 @@ export default function CareersPage() {
         aside={
           <figure>
             <div className="relative aspect-[16/11] overflow-hidden rounded-sm">
-              <Image
-                src="/velantrio.jpeg"
+              <SkeletonImage
+                src="/velantrio.webp"
                 alt="Workstations at the Velantrio delivery hub in Mohali"
-                fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
-                priority
+                preload
               />
             </div>
             <figcaption className="mt-4 text-sm text-muted-foreground">Modern delivery hub, Sector 83, Mohali, Punjab</figcaption>

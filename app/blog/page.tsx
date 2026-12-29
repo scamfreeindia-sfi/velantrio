@@ -2,6 +2,8 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { blogPosts } from "@/app/data/blog";
+import { ButtonLink } from "@/app/Components/site/ButtonLink";
+import { EmptyState } from "@/app/Components/site/EmptyState";
 import { PageHero } from "@/app/Components/site/PageHero";
 import { PageSection } from "@/app/Components/site/PageSection";
 import { PageShell } from "@/app/Components/site/PageShell";
@@ -24,6 +26,11 @@ export default function BlogPage() {
         subtitle="Explore our latest strategic articles on optimizing back-office operations, QA calibration, and global scale."
       />
       <PageSection tone="steel">
+        {blogPosts.length === 0 && (
+          <EmptyState title="No articles yet" text="New articles are on the way. Until then, see how we can help your team.">
+            <ButtonLink href="/services">View Our Services</ButtonLink>
+          </EmptyState>
+        )}
         <div className="grid md:grid-cols-2 gap-6">
           {blogPosts.map((post, i) => (
             <Reveal key={post.slug} delay={(i % 2) * 90}>

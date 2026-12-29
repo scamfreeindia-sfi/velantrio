@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import Image from "next/image";
 import { 
   X, 
   ChevronLeft, 
@@ -10,6 +9,7 @@ import {
   Sparkles
 } from "lucide-react";
 import { SectionHeading } from "./site/SectionHeading";
+import { SkeletonImage } from "./site/SkeletonImage";
 
 export interface OfficeImage {
   id: number;
@@ -117,10 +117,9 @@ export function OfficeGallery({
             className="group flex flex-col text-left cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
             <span className="relative block aspect-[16/11] w-full overflow-hidden rounded-sm bg-muted">
-              <Image
+              <SkeletonImage
                 src={image.src}
                 alt={image.alt}
-                fill
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none"
               />
@@ -176,10 +175,10 @@ export function OfficeGallery({
 
             {/* Image Box */}
             <div className="relative shrink-0 aspect-[16/10] sm:aspect-[16/9] max-h-[60dvh] w-full bg-black flex items-center justify-center overflow-hidden">
-              <Image
+              <SkeletonImage
+                key={selectedIndex}
                 src={officeImages[selectedIndex].src}
                 alt={officeImages[selectedIndex].alt}
-                fill
                 sizes="(max-width: 1200px) 100vw, 1200px"
                 className="object-contain"
               />

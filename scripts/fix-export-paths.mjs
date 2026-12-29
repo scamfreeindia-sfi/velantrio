@@ -17,4 +17,14 @@ for (const entry of fs.readdirSync(outDir, { recursive: true, withFileTypes: tru
   copied++;
 }
 
+// Files under _next/static have a content hash in their name, so browsers can keep them for good.
+fs.writeFileSync(
+  path.join(outDir, "_next", "static", ".htaccess"),
+  `<IfModule mod_headers.c>
+  Header unset Expires
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>
+`,
+);
+
 console.log(`fix-export-paths: ${copied} prefetch files copied`);

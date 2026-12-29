@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Bell, BookOpen, Download, FileText } from "lucide-react";
+import { EmptyState } from "./site/EmptyState";
 import { Reveal } from "./site/Reveal";
 
 const categories = [
@@ -89,6 +90,17 @@ export function ResourceList() {
           </button>
         ))}
       </div>
+      {visible.length === 0 && (
+        <EmptyState title="Nothing here yet" text="We have not published anything in this category. Take a look at our other resources.">
+          <button
+            type="button"
+            onClick={() => setCategory("all")}
+            className="cursor-pointer rounded-sm bg-action px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-action"
+          >
+            Show all resources
+          </button>
+        </EmptyState>
+      )}
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {visible.map((res, i) => (
           <Reveal key={res.title} delay={(i % 3) * 90}>

@@ -52,20 +52,21 @@ export function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-200">      
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-2.5 sm:py-3">
         <nav
-          className={`flex items-center justify-between rounded-sm border py-3 text-foreground transition-all duration-200 ${scrolled ? "px-4 sm:px-6" : "px-0"} ${
-            scrolled
-              ? "bg-card/95 backdrop-blur-md border-border shadow-md"
-              : "bg-transparent border-transparent"
-          }`}
+          className="relative flex items-center justify-between py-3 text-foreground"
         >
+          {/* The bar is its own layer that only fades, so the logo and buttons never move on scroll. */}
+          <span
+            aria-hidden
+            className={`absolute inset-y-0 -inset-x-2 sm:-inset-x-4 -z-10 rounded-sm border border-border bg-card/95 shadow-md backdrop-blur-md transition-opacity duration-200 ${scrolled ? "opacity-100" : "opacity-0"}`}
+          />
           <Link href="/" className="flex items-center gap-3 group">
             <div className="relative h-11 w-11 shrink-0">
               <Image
-                src="/logo.png"
+                src="/logo.webp"
                 alt="Velantrio logo"
                 fill
                 className="object-contain"
-                priority
+                preload
               />
             </div>
             <div className="flex flex-col">

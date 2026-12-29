@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Send, X } from "lucide-react";
 import { useCooldown } from "@/lib/useCooldown";
@@ -8,6 +9,7 @@ import { useCooldown } from "@/lib/useCooldown";
 type Message = {
   role: "user" | "assistant";
   content: string;
+  failed?: boolean;
 };
 
 type ChatResponse = {
@@ -41,8 +43,6 @@ const initialMessages: Message[] = [
   },
 ];
 
-const fallbackReply =
-  "I'm sorry, I couldn't send that just now. Please try again in a moment, or email info@velantrio.com.";
 const chatApiUrl =
   process.env.NEXT_PUBLIC_CHAT_API_URL ?? "https://scamfreeind.in/api/chat";
 
@@ -78,12 +78,13 @@ export default function ChatbotWidget() {
     if (isOpen) messageEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [messages, isLoading, isOpen]);
 
-  async function sendMessage(content: string) {
+  /** Shows the message straight away. If the request fails it is marked, and `retry` sends it again. */
+  async function sendMessage(content: string, retry = false) {
     const trimmedContent = content.trim().slice(0, MAX_MESSAGE_LENGTH);
     if (!trimmedContent || requestInProgressRef.current || !canSend()) return;
 
     const updatedMessages: Message[] = [
-      ...messages,
+      ...(retry ? messages.slice(0, -1) : messages).map(({ role, content }) => ({ role, content })),
       { role: "user", content: trimmedContent },
     ];
 
@@ -94,7 +95,7 @@ export default function ChatbotWidget() {
         : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     setHasStartedChat(true);
     setMessages(updatedMessages);
-    setInput("");
+    if (!retry) setInput("");
     setIsLoading(true);
 
     try {
@@ -123,8 +124,8 @@ export default function ChatbotWidget() {
       if (result.lead_saved) setLeadSaved(true);
     } catch {
       setMessages((currentMessages) => [
-        ...currentMessages,
-        { role: "assistant", content: fallbackReply },
+        ...currentMessages.slice(0, -1),
+        { role: "user", content: trimmedContent, failed: true },
       ]);
     } finally {
       requestInProgressRef.current = false;
@@ -154,7 +155,7 @@ export default function ChatbotWidget() {
           <div className="flex items-center gap-3">
             <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white/80 bg-white shadow-sm ring-2 ring-white/20">
               <Image
-                src="/chatbot.png"
+                src="/chatbot.webp"
                 alt=""
                 width={44}
                 height={44}
@@ -194,7 +195,7 @@ export default function ChatbotWidget() {
             return (
               <div
                 key={`${message.role}-${index}`}
-                className={`flex ${isUser ? "justify-end" : "justify-start"}`}
+                className={`flex flex-col ${isUser ? "items-end" : "items-start"}`}
               >
                 <p
                   className={`max-w-[85%] whitespace-pre-wrap wrap-anywhere rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
@@ -205,6 +206,19 @@ export default function ChatbotWidget() {
                 >
                   {message.content}
                 </p>
+                {message.failed && (
+                  <p className="mt-1.5 max-w-[85%] text-right text-xs leading-relaxed text-red-700">
+                    Not sent.{" "}
+                    <button
+                      type="button"
+                      onClick={() => void sendMessage(message.content, true)}
+                      className="cursor-pointer py-1 font-semibold underline underline-offset-2"
+                    >
+                      Try again
+                    </button>{" "}
+                    or <Link href="/contact" className="font-semibold underline underline-offset-2">contact us</Link>
+                  </p>
+                )}
               </div>
             );
           })}
@@ -298,7 +312,7 @@ export default function ChatbotWidget() {
             <X aria-hidden="true" size={22} strokeWidth={1.8} />
           ) : (
             <Image
-              src="/chatbot.png"
+              src="/chatbot.webp"
               alt=""
               width={64}
               height={64}

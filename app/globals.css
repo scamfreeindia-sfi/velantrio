@@ -144,6 +144,8 @@ html.dark {
   }
 
   html {
+    /* Keeps the page from jumping sideways when a pop-up hides the scrollbar. */
+    scrollbar-gutter: stable;
     @media (prefers-reduced-motion: no-preference) {
       scroll-behavior: smooth;
     }

@@ -41,7 +41,7 @@ export function Footer() {
             <Link href="/" className="flex items-center gap-3 group">
               <div className="relative h-9 w-9 rounded-xl overflow-hidden shrink-0 border border-white/20 shadow-2xs group-hover:border-white/50 transition-colors">
                 <Image
-                  src="/logo.png"
+                  src="/logo.webp"
                   alt="Velantrio logo"
                   fill
                   className="object-cover"
