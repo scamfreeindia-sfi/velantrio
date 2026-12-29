@@ -31,7 +31,7 @@ export function Footer() {
 
   return (
     <footer className="bg-graphite text-white border-t border-white/15">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-14 sm:pt-16 pb-28 2xl:pb-16">
         
         {/* Top Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
@@ -68,7 +68,7 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="h-3.5 w-3.5 text-white shrink-0" />
-                <a href="mailto:info@velantrio.com" className="hover:text-white transition-colors">info@velantrio.com</a>
+                <a href="mailto:info@velantrio.com" className="py-1 hover:text-white transition-colors">info@velantrio.com</a>
               </div>
             </div>
 
@@ -133,16 +133,16 @@ export function Footer() {
         <div className="mt-12 pt-8 border-t border-white/15 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-white/80">
           <div className="flex flex-wrap gap-x-4 gap-y-1 items-center">
             <span>© {new Date().getFullYear()} Velantrio. All rights reserved.</span>
-            <span className="text-white/30">|</span>
+            <span aria-hidden className="hidden sm:inline text-white/30">|</span>
             <span>GSTIN: 03IHZPS5878A1ZK</span>
-            <span className="text-white/30">|</span>
+            <span aria-hidden className="hidden sm:inline text-white/30">|</span>
             <span>Delivery Hub: Mohali &amp; Chandigarh, Punjab</span>
           </div>
           <div className="flex gap-4">
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
-            <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
-            <Link href="/security" className="hover:text-white transition-colors">Security</Link>
-            <Link href="/compliance" className="hover:text-white transition-colors">Compliance</Link>
+            <Link href="/privacy" className="py-1 hover:text-white transition-colors">Privacy</Link>
+            <Link href="/terms" className="py-1 hover:text-white transition-colors">Terms</Link>
+            <Link href="/security" className="py-1 hover:text-white transition-colors">Security</Link>
+            <Link href="/compliance" className="py-1 hover:text-white transition-colors">Compliance</Link>
           </div>
         </div>
 
@@ -157,10 +157,10 @@ function FooterCol({ title, links }: { title: string; links: { name: string; hre
       <div className="text-sm font-semibold text-white mb-4">
         {title}
       </div>
-      <ul className="space-y-2 text-sm text-white/80">
+      <ul className="space-y-1 text-sm text-white/80">
         {links.map((l) => (
           <li key={l.name}>
-            <Link href={l.href} className="hover:text-white transition-colors">
+            <Link href={l.href} className="inline-block py-1 hover:text-white transition-colors">
               {l.name}
             </Link>
           </li>

@@ -1,8 +1,9 @@
 "use client";
 
-import { Suspense, useState, type FormEvent } from "react";
+import { Suspense, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, CheckCircle2, FileText, Mail, MapPin, Phone } from "lucide-react";
+import { useCooldown } from "@/lib/useCooldown";
 import { OfficeGallery } from "./OfficeGallery";
 import { PageSection } from "./site/PageSection";
 import { SectionHeading } from "./site/SectionHeading";
@@ -12,19 +13,31 @@ const fieldClass =
 
 const INBOX = "info@velantrio.com";
 // Set NEXT_PUBLIC_CONTACT_ENDPOINT to a form service URL to send without leaving the page.
+// Its origin must also be added to connect-src in public/.htaccess.
 // Until then the form opens the visitor's email app with the message filled in.
 const endpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
+
+const REQUEST_TIMEOUT_MS = 20_000;
 
 type Status = "idle" | "sending" | "sent" | "drafted" | "error";
 
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [mailto, setMailto] = useState(`mailto:${INBOX}`);
+  const inFlight = useRef(false);
+  const canSubmit = useCooldown(1000);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (inFlight.current || !canSubmit()) return;
     const form = event.currentTarget;
     const data = new FormData(form);
+    // Hidden from people, so only bots fill it in. Look successful and send nothing.
+    if (data.get("fax_number")) {
+      setStatus("sent");
+      return;
+    }
+    data.delete("fax_number");
     const field = (name: string) => String(data.get(name) ?? "").trim();
 
     const body = [
@@ -44,18 +57,22 @@ export function Contact() {
       return;
     }
 
+    inFlight.current = true;
     setStatus("sending");
     try {
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { Accept: "application/json" },
         body: data,
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });
       if (!response.ok) throw new Error(`Form request failed with ${response.status}`);
       form.reset();
       setStatus("sent");
     } catch {
       setStatus("error");
+    } finally {
+      inFlight.current = false;
     }
   }
 
@@ -88,11 +105,15 @@ export function Contact() {
             onSubmit={handleSubmit}
             className="lg:col-span-7 space-y-6 p-7 sm:p-10 lg:p-12"
           >
+            <div hidden>
+              <label htmlFor="fax_number">Leave this empty</label>
+              <input id="fax_number" name="fax_number" tabIndex={-1} autoComplete="off" />
+            </div>
             <div className="grid sm:grid-cols-2 gap-6">
-              <FormField label="Full Name" name="name" autoComplete="name" placeholder="Your Full Name" required />
-              <FormField label="Corporate Work Email" name="email" type="email" autoComplete="email" placeholder="you@company.com" required />
-              <FormField label="Direct Phone Number" name="phone" type="tel" autoComplete="tel" placeholder="Enter Phone Number" required />
-              <FormField label="Estimated Monthly Volume" name="volume" placeholder="e.g. 50,000 records" />
+              <FormField label="Full Name" name="name" autoComplete="name" placeholder="Your Full Name" maxLength={100} required />
+              <FormField label="Corporate Work Email" name="email" type="email" autoComplete="email" placeholder="you@company.com" maxLength={254} required />
+              <FormField label="Direct Phone Number" name="phone" type="tel" autoComplete="tel" placeholder="Enter Phone Number" maxLength={30} required />
+              <FormField label="Estimated Monthly Volume" name="volume" placeholder="e.g. 50,000 records" maxLength={100} />
             </div>
             <div>
               <label htmlFor="scope" className="mb-2 block text-[15px] font-medium text-foreground">
@@ -176,6 +197,7 @@ function FormField({
   type = "text",
   placeholder,
   autoComplete,
+  maxLength,
   required = false,
 }: {
   label: string;
@@ -183,6 +205,7 @@ function FormField({
   type?: string;
   placeholder?: string;
   autoComplete?: string;
+  maxLength?: number;
   required?: boolean;
 }) {
   return (
@@ -190,7 +213,7 @@ function FormField({
       <label htmlFor={name} className="mb-2 block text-[15px] font-medium text-foreground">
         {label} {required && <span className="text-primary">*</span>}
       </label>
-      <input id={name} name={name} type={type} required={required} placeholder={placeholder} autoComplete={autoComplete} className={fieldClass} />
+      <input id={name} name={name} type={type} required={required} placeholder={placeholder} autoComplete={autoComplete} maxLength={maxLength} className={fieldClass} />
     </div>
   );
 }

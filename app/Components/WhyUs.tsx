@@ -108,30 +108,30 @@ export function WhyUs() {
             subtitle="A transparent breakdown of how our delivery model eliminates infrastructure drag and operational risk."
           />
           <Reveal className="mt-14">
-            <table className="block md:table w-full text-left text-base border-separate border-spacing-0">
-              <thead className="sr-only md:not-sr-only md:table-header-group">
+            <table className="w-full table-fixed text-left text-xs min-[400px]:text-[13px] sm:text-sm md:text-base border-separate border-spacing-0">
+              <thead className="align-bottom">
                 <tr>
-                  <th scope="col" className="w-[26%] p-6 font-semibold text-foreground">Operational Dimension</th>
-                  <th scope="col" className="w-[34%] p-6 font-medium text-muted-foreground">Traditional In-House Ops</th>
-                  <th scope="col" className="w-[40%] p-6 font-semibold text-white bg-cobalt ">Velantrio Managed Pods</th>
+                  <th scope="col" className="w-[30%] md:w-[26%] px-1.5 py-3 sm:p-4 md:p-6 font-semibold text-foreground">Operational Dimension</th>
+                  <th scope="col" className="w-[33%] md:w-[34%] px-1.5 py-3 sm:p-4 md:p-6 font-medium text-muted-foreground">Traditional In-House Ops</th>
+                  <th scope="col" className="w-[37%] md:w-[40%] px-1.5 py-3 sm:p-4 md:p-6 font-semibold text-white bg-cobalt">Velantrio Managed Pods</th>
                 </tr>
               </thead>
-              <tbody className="block md:table-row-group">
-                {comparisons.map((row, i) => (
-                  <tr key={row.metric} className="block md:table-row mb-6 md:mb-0 overflow-hidden rounded-sm md:rounded-none border border-border md:border-0">
-                    <th scope="row" className="block md:table-cell p-5 md:p-6 font-semibold text-foreground md:border-t border-border">
+              <tbody className="align-top md:align-middle">
+                {comparisons.map((row) => (
+                  <tr key={row.metric}>
+                    <th scope="row" className="px-1.5 py-3 sm:p-4 md:p-6 font-semibold text-foreground border-t border-border">
                       {row.metric}
                     </th>
-                    <td className="block md:table-cell px-5 pb-5 md:p-6 text-muted-foreground md:border-t border-border">
+                    <td className="px-1.5 py-3 sm:p-4 md:p-6 text-muted-foreground border-t border-border">
                       <span className="flex items-start gap-3">
-                        <X className="mt-1 h-4 w-4 shrink-0" aria-hidden />
-                        <span><span className="md:hidden font-medium">In-house: </span>{row.inHouse}</span>
+                        <X className="mt-1 hidden h-4 w-4 shrink-0 sm:block" aria-hidden />
+                        <span>{row.inHouse}</span>
                       </span>
                     </td>
-                    <td className={`block md:table-cell p-5 md:p-6 font-medium text-white bg-cobalt md:border-t border-white/15 ${i === comparisons.length - 1 ? "" : ""}`}>
+                    <td className="px-1.5 py-3 sm:p-4 md:p-6 font-medium text-white bg-cobalt border-t border-white/15">
                       <span className="flex items-start gap-3">
-                        <Check className="mt-1 h-4 w-4 shrink-0 text-silver" aria-hidden />
-                        <span><span className="md:hidden">Velantrio: </span>{row.velantrio}</span>
+                        <Check className="mt-1 hidden h-4 w-4 shrink-0 sm:block text-silver" aria-hidden />
+                        <span>{row.velantrio}</span>
                       </span>
                     </td>
                   </tr>

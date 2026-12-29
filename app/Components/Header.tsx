@@ -74,7 +74,7 @@ export function Header() {
                   Velantrio
                 </span>
               </div>
-              <span className="font-medium -mt-0.5 text-[13px] text-muted-foreground">
+              <span className="font-medium -mt-0.5 text-[13px] max-[359px]:hidden text-muted-foreground">
                 IT, AI & Software Solutions
               </span>
             </div>
@@ -102,7 +102,7 @@ export function Header() {
             </Link>
             <button
               type="button"
-              className="lg:hidden p-2 rounded-lg transition-colors text-foreground hover:bg-foreground/10"
+              className="lg:hidden p-2.5 rounded-lg transition-colors text-foreground hover:bg-foreground/10"
               onClick={() => setOpen(!open)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
@@ -114,7 +114,7 @@ export function Header() {
 
         {/* Mobile Menu */}
         {open && (
-          <div className="lg:hidden mt-2 bg-card border border-border rounded-sm p-5 flex flex-col gap-3 shadow-xl animate-fade-up">
+          <div className="lg:hidden mt-2 bg-card border border-border rounded-sm p-5 flex flex-col gap-3 shadow-xl animate-fade-up max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain">
             {links.map((l) => (
               <Link
                 key={l.href}

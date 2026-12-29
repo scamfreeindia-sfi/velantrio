@@ -31,7 +31,7 @@ export function Hero() {
               <ButtonLink href="/case-studies" variant="outline">View Proven Case Studies</ButtonLink>
             </div>
           </div>
-          <HeroMark className="mx-auto w-full max-w-60 sm:max-w-72 lg:max-w-none" />
+          <HeroMark className="mx-auto hidden w-full max-w-72 md:block lg:max-w-none" />
         </div>
       </div>
 
@@ -40,7 +40,7 @@ export function Hero() {
           {stats.map((s) => (
             <div key={s.label} className="flex flex-col-reverse">
               <dt className="mt-1 text-[15px] text-silver">{s.label}</dt>
-              <dd className="font-display-wide whitespace-nowrap text-[1.375rem] sm:text-[1.75rem] font-semibold tracking-tight">{s.value}</dd>
+              <dd className="font-display-wide whitespace-nowrap text-[clamp(1.125rem,6vw,1.375rem)] sm:text-[1.75rem] font-semibold tracking-tight">{s.value}</dd>
             </div>
           ))}
         </dl>

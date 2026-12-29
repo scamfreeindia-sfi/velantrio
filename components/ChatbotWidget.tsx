@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Send, X } from "lucide-react";
+import { useCooldown } from "@/lib/useCooldown";
 
 type Message = {
   role: "user" | "assistant";
@@ -45,6 +46,10 @@ const fallbackReply =
 const chatApiUrl =
   process.env.NEXT_PUBLIC_CHAT_API_URL ?? "https://scamfreeind.in/api/chat";
 
+const MAX_MESSAGE_LENGTH = 1000;
+const MAX_HISTORY = 30;
+const REQUEST_TIMEOUT_MS = 30_000;
+
 export default function ChatbotWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>(initialMessages);
@@ -56,6 +61,7 @@ export default function ChatbotWidget() {
   const messageEndRef = useRef<HTMLDivElement>(null);
   const requestInProgressRef = useRef(false);
   const sessionIdRef = useRef<string | null>(null);
+  const canSend = useCooldown(1000);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -73,8 +79,8 @@ export default function ChatbotWidget() {
   }, [messages, isLoading, isOpen]);
 
   async function sendMessage(content: string) {
-    const trimmedContent = content.trim();
-    if (!trimmedContent || requestInProgressRef.current) return;
+    const trimmedContent = content.trim().slice(0, MAX_MESSAGE_LENGTH);
+    if (!trimmedContent || requestInProgressRef.current || !canSend()) return;
 
     const updatedMessages: Message[] = [
       ...messages,
@@ -95,10 +101,12 @@ export default function ChatbotWidget() {
       const response = await fetch(chatApiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
         body: JSON.stringify({
-          source_page: window.location.href,
+          // No query string: it can carry details the chat service does not need.
+          source_page: window.location.origin + window.location.pathname,
           session_id: sessionIdRef.current,
-          messages: updatedMessages,
+          messages: updatedMessages.slice(-MAX_HISTORY),
         }),
       });
 
@@ -130,11 +138,11 @@ export default function ChatbotWidget() {
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 ${isOpen ? "z-[55]" : "z-40"}`}>
       <section
         aria-label="Velantrio chat"
         aria-hidden={!isOpen}
-        className={`fixed bottom-24 right-6 flex h-[520px] w-[360px] max-h-[80vh] max-w-[calc(100vw-2rem)] origin-bottom-right flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white text-stone-900 shadow-[0_16px_50px_-16px_rgba(28,25,23,0.28)] transition-all duration-200 ease-out motion-reduce:transition-none ${
+        className={`fixed bottom-22 right-4 sm:bottom-26 sm:right-6 flex h-[520px] w-[360px] max-h-[calc(100dvh-7.5rem)] max-w-[calc(100vw-2rem)] [@media(max-height:500px)]:bottom-3 [@media(max-height:500px)]:max-h-[calc(100dvh-1.5rem)] origin-bottom-right flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white text-stone-900 shadow-[0_16px_50px_-16px_rgba(28,25,23,0.28)] transition-all duration-200 ease-out motion-reduce:transition-none ${
           isOpen
             ? "pointer-events-auto visible translate-y-0 scale-100 opacity-100"
             : "pointer-events-none invisible translate-y-2 scale-[0.98] opacity-0"
@@ -177,7 +185,7 @@ export default function ChatbotWidget() {
         </header>
 
         <div
-          className="flex-1 space-y-4 overflow-y-auto px-4 py-5"
+          className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 py-5"
           aria-live="polite"
           aria-relevant="additions text"
         >
@@ -189,7 +197,7 @@ export default function ChatbotWidget() {
                 className={`flex ${isUser ? "justify-end" : "justify-start"}`}
               >
                 <p
-                  className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+                  className={`max-w-[85%] whitespace-pre-wrap wrap-anywhere rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                     isUser
                       ? "rounded-br-md bg-[#0b45c4] text-white"
                       : "rounded-bl-md bg-stone-100 text-stone-800"
@@ -254,7 +262,8 @@ export default function ChatbotWidget() {
             onChange={(event) => setInput(event.target.value)}
             placeholder="Type your message..."
             autoComplete="off"
-            className="h-11 min-w-0 flex-1 rounded-xl border border-stone-200 bg-stone-50 px-3.5 text-sm text-stone-900 outline-none transition-colors placeholder:text-stone-400 focus:border-stone-400 focus:bg-white focus:ring-2 focus:ring-stone-200"
+            maxLength={MAX_MESSAGE_LENGTH}
+            className="h-11 min-w-0 flex-1 rounded-xl border border-stone-200 bg-stone-50 px-3.5 text-base sm:text-sm text-stone-900 outline-none transition-colors placeholder:text-stone-400 focus:border-stone-400 focus:bg-white focus:ring-2 focus:ring-stone-200"
           />
           <button
             type="submit"
@@ -267,7 +276,7 @@ export default function ChatbotWidget() {
         </form>
       </section>
 
-      <div className="relative">
+      <div className={`relative ${isOpen ? "[@media(max-height:500px)]:hidden" : ""}`}>
         {!isOpen && (
           <span
             aria-hidden="true"
@@ -279,7 +288,7 @@ export default function ChatbotWidget() {
           onClick={() => setIsOpen((open) => !open)}
           aria-label={isOpen ? "Close chat" : "Open chat"}
           aria-expanded={isOpen}
-          className={`relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full transition duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b45c4] motion-reduce:transition-none ${
+          className={`relative flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center overflow-hidden rounded-full transition duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0b45c4] motion-reduce:transition-none ${
             isOpen
               ? "bg-[#0b45c4] text-white shadow-[0_10px_28px_-4px_rgba(11,69,196,0.45)] hover:bg-[#083596]"
               : "border-2 border-[#0b45c4] bg-white ring-4 ring-[#0b45c4]/15 shadow-[0_12px_32px_-4px_rgba(11,69,196,0.45)] hover:bg-blue-50/40"

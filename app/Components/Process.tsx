@@ -42,19 +42,23 @@ export function Process() {
           title={<>A Structured, <span className="whitespace-nowrap">Zero-Disruption</span> Onboarding</>}
           subtitle="How we calibrate, onboard, and execute your operations with institutional precision and zero downtime."
         />
-        <ol className="mt-14 lg:mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-14 lg:items-start">
+        <ol className="mt-10 sm:mt-14 lg:mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 sm:gap-y-14 lg:items-start">
           {steps.map((s, i) => (
+            // On phones the steps form a vertical timeline.
             // On wide screens each step starts higher than the last, so the row climbs like the logo arrow.
             <li key={s.step} className={["lg:mt-48", "lg:mt-32", "lg:mt-16", "lg:mt-0"][i]}>
-              <Reveal delay={i * 110}>
-                <span aria-hidden className={`mb-7 block h-2 -skew-x-[30deg] ${["bg-foreground/25", "bg-foreground/50", "bg-cobalt", "bg-action"][i]}`} />
-                <span className="block font-display-wide text-5xl font-semibold tracking-tight text-primary">
+              <Reveal delay={i * 110} className={`relative max-sm:pl-15 ${i < steps.length - 1 ? "max-sm:pb-10" : ""}`}>
+                {i < steps.length - 1 && (
+                  <span aria-hidden className="absolute left-5 top-11 bottom-0 w-0.5 -translate-x-1/2 bg-cobalt/25 sm:hidden" />
+                )}
+                <span aria-hidden className={`mb-7 hidden sm:block h-2 -skew-x-[30deg] ${["bg-foreground/25", "bg-foreground/50", "bg-cobalt", "bg-action"][i]}`} />
+                <span className="font-display-wide font-semibold tracking-tight max-sm:absolute max-sm:left-0 max-sm:top-0 max-sm:flex max-sm:h-10 max-sm:w-10 max-sm:items-center max-sm:justify-center max-sm:rounded-sm max-sm:bg-cobalt max-sm:text-base max-sm:text-white sm:block sm:text-5xl sm:text-primary">
                   {s.step}
                 </span>
-                <p className="mt-6 text-sm font-medium text-primary">{s.phase}</p>
-                <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">{s.title}</h3>
-                <p className="mt-3 text-base text-muted-foreground leading-relaxed">{s.desc}</p>
-                <ul className="mt-5 space-y-2.5">
+                <p className="sm:mt-6 text-sm font-medium text-primary">{s.phase}</p>
+                <h3 className="mt-1 sm:mt-2 text-lg sm:text-xl font-semibold leading-snug tracking-tight text-foreground">{s.title}</h3>
+                <p className="mt-2 sm:mt-3 text-[15px] sm:text-base text-muted-foreground leading-relaxed">{s.desc}</p>
+                <ul className="mt-4 sm:mt-5 space-y-2 sm:space-y-2.5">
                   {s.highlights.map((h) => (
                     <li key={h} className="flex items-start gap-2.5 text-[15px] text-foreground">
                       <Check className="h-4 w-4 text-primary shrink-0 mt-1" aria-hidden />

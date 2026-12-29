@@ -16,7 +16,7 @@ const pillarIcons = [Users2, ShieldCheck, Cpu];
 /** `intro` is off on the About page, where the hero already carries that text. */
 export function HomeAbout({ intro = true }: { intro?: boolean }) {
   return (
-    <section id="about" className="section-band bg-card">
+    <section id="about" className="section-band bg-card sm:col-4 lg:col-6">
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <div className="grid lg:grid-cols-2 gap-14 lg:gap-24 items-center">
           <div>
@@ -42,12 +42,12 @@ export function HomeAbout({ intro = true }: { intro?: boolean }) {
           </div>
 
           <Reveal delay={120}>
-            <dl className="grid sm:grid-cols-2 gap-x-10">
+            <dl className="grid grid-cols-2 gap-x-5 sm:gap-x-10">
               {stats.map((s) => (
-                <div key={s.label} className="border-t border-border py-8">
+                <div key={s.label} className="border-t border-border py-6 sm:py-8">
                   <dt className="sr-only">{s.label}</dt>
                   <dd>
-                    <span className="block whitespace-nowrap text-4xl lg:text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-tight tracking-[-0.03em] text-primary">
+                    <span className="block whitespace-nowrap text-[clamp(1.25rem,7vw,2.25rem)] sm:text-4xl lg:text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-tight tracking-[-0.03em] text-primary">
                       {s.value}
                     </span>
                     <span aria-hidden className="mt-3 block text-base font-semibold text-foreground">{s.label}</span>

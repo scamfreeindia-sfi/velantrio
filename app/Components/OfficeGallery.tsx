@@ -147,11 +147,11 @@ export function OfficeGallery({
         >
           {/* Modal Container */}
           <div 
-            className="relative max-w-5xl w-full bg-card rounded-2xl border border-border overflow-hidden shadow-2xl flex flex-col max-h-[90vh]"
+            className="relative max-w-5xl w-full bg-card rounded-2xl border border-border overflow-x-hidden overflow-y-auto overscroll-contain shadow-2xl flex flex-col max-h-[90dvh]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-center justify-between p-4 sm:px-6 border-b border-border bg-muted/40">
+            <div className="flex items-center justify-between sticky top-0 z-20 shrink-0 p-4 [@media(max-height:500px)]:py-2 sm:px-6 border-b border-border bg-muted">
               <div className="flex items-center gap-2">
                 <span className="text-base font-semibold text-foreground">
                   {officeImages[selectedIndex].tag}
@@ -166,7 +166,7 @@ export function OfficeGallery({
                   type="button"
                   autoFocus
                   onClick={() => setSelectedIndex(null)}
-                  className="h-8 w-8 rounded-lg border border-border bg-background hover:bg-muted flex items-center justify-center text-foreground transition-colors cursor-pointer"
+                  className="h-10 w-10 shrink-0 rounded-lg border border-border bg-background hover:bg-muted flex items-center justify-center text-foreground transition-colors cursor-pointer"
                   aria-label="Close photo"
                 >
                   <X className="h-4 w-4" />
@@ -175,7 +175,7 @@ export function OfficeGallery({
             </div>
 
             {/* Image Box */}
-            <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full bg-black flex items-center justify-center overflow-hidden">
+            <div className="relative shrink-0 aspect-[16/10] sm:aspect-[16/9] max-h-[60dvh] w-full bg-black flex items-center justify-center overflow-hidden">
               <Image
                 src={officeImages[selectedIndex].src}
                 alt={officeImages[selectedIndex].alt}
@@ -209,7 +209,7 @@ export function OfficeGallery({
             </div>
 
             {/* Footer Information */}
-            <div className="p-4 sm:p-6 bg-card border-t border-border space-y-2">
+            <div className="shrink-0 p-4 sm:p-6 bg-card border-t border-border space-y-2">
               <h3 className="text-lg font-bold text-foreground">
                 {officeImages[selectedIndex].title}
               </h3>
