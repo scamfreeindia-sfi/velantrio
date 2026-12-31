@@ -1,8 +1,8 @@
 ---
 title: "BPO vs in-house operations: a cost and risk comparison"
 slug: "bpo-vs-in-house-operations-cost-and-risk-comparison"
-status: "draft"
-published: false
+status: "published"
+published: true
 target_service_links:
   - "/services/#bpo"
   - "/services/#offshore-teams"
@@ -10,7 +10,7 @@ target_service_links:
 
 # BPO vs in-house operations: a cost and risk comparison
 
-> **Draft Status:** Unpublished outline. Populate any benchmark figures with verified internal data before publishing in `app/data/blog.ts`.
+> **Status:** Published in `app/data/blog.ts`. This file is the original outline. Populate any benchmark figures with verified internal data before publishing in `app/data/blog.ts`.
 
 ## Outline
 

@@ -16,12 +16,12 @@ const features = [
   {
     icon: Workflow,
     title: "Zero-Disruption Migration Blueprint",
-    desc: "A proven 4-stage migration protocol (Discovery, Parallel Pilot, Quality Calibration, Full Go-Live) supporting seamless transitions for critical workflows.",
+    desc: "A 4-stage migration protocol (Discovery, Parallel Pilot, Quality Calibration, Full Go-Live) supporting seamless transitions for critical workflows.",
   },
   {
     icon: TrendingDown,
-    title: "40–60% Direct Operational Savings",
-    desc: "Significantly lower your overhead while retaining final decision authority, audit rights, and real-time SLA transparency.",
+    title: "Lower Operating Overhead",
+    desc: "Avoid the cost of recruiting, equipping and housing a team while retaining final decision authority, audit rights, and real-time SLA transparency.",
   },
   {
     icon: ShieldCheck,
@@ -59,7 +59,7 @@ const comparisons = [
   {
     metric: "Cost & Overhead Structure",
     inHouse: "High fixed salaries, real estate, hardware & benefits",
-    velantrio: "40–60% lower all-inclusive scalable monthly rate",
+    velantrio: "One monthly rate covering people, workplace and supervision",
   },
   {
     metric: "Operational Coverage",
@@ -69,7 +69,7 @@ const comparisons = [
   {
     metric: "Scale Elasticity",
     inHouse: "Slow, expensive hiring or painful layoffs",
-    velantrio: "Scale up or down in 48 hours without friction",
+    velantrio: "Scale up or down within the notice period in your contract",
   },
 ];
 

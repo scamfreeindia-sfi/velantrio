@@ -55,7 +55,7 @@ export function BlogSection() {
             className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-2.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors shadow-2xs"
           >
             <BookOpen className="h-3.5 w-3.5 text-primary" />
-            <span>Browse all articles and case studies</span>
+            <span>Browse all articles</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>

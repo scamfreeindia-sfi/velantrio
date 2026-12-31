@@ -1,8 +1,8 @@
 ---
 title: "How tele data validation reduces bounce rates and wasted sales calls"
 slug: "how-tele-data-validation-reduces-bounce-rates-and-wasted-sales-calls"
-status: "draft"
-published: false
+status: "published"
+published: true
 target_service_links:
   - "/services/#tele-data-validation"
   - "/services/#data-management"
@@ -10,7 +10,7 @@ target_service_links:
 
 # How tele data validation reduces bounce rates and wasted sales calls
 
-> **Draft Status:** Unpublished outline. Populate any client-specific metrics with verified internal data before publishing in `app/data/blog.ts`.
+> **Status:** Published in `app/data/blog.ts`. This file is the original outline. Populate any client-specific metrics with verified internal data before publishing in `app/data/blog.ts`.
 
 ## Outline
 

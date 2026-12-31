@@ -3,6 +3,26 @@ export const VERIFIED_ACCURACY = "SLA-Backed";
 export const PUBLIC_LINKEDIN_URL: string | null = null;
 export const PUBLIC_X_URL: string | null = null;
 
+export const SITE_URL = "https://velantrio.com";
+
+/** Contact and registration facts. The header, contact page, About page and structured data all read from here. */
+export const companyFacts = {
+  name: "Velantrio",
+  alternateName: "Velantrio Ventures",
+  founded: "2026",
+  phone: "+91 8930071652",
+  email: "info@velantrio.com",
+  gstin: "03IHZPS5878A1ZK",
+  street: "Plot No. I-36, Sector 83, JLPL Industrial Area",
+  city: "Sahibzada Ajit Singh Nagar (Mohali)",
+  region: "Punjab",
+  postalCode: "140306",
+  leaders: [
+    { name: "Pardeep Singh", role: "Founder" },
+    { name: "Ankit Sharma", role: "Co-Founder & CEO" },
+  ],
+};
+
 export interface KeyServiceItem {
   id: string;
   title: string;

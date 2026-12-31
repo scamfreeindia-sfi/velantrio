@@ -1,137 +1,66 @@
-import { PUBLIC_LINKEDIN_URL, PUBLIC_X_URL } from "../data/company";
+import { companyFacts, companyProfile, keyServices, PUBLIC_LINKEDIN_URL, PUBLIC_X_URL, SITE_URL } from "../data/company";
+import { ORGANIZATION_ID } from "../data/schema";
+import { JsonLd } from "./site/JsonLd";
 
+/** Site-wide company identity. Page-specific markup lives on each page and points back to this by @id. */
 export default function StructuredData() {
-  const isValidUrl = (url: string | null) =>
-    Boolean(url && url.toLowerCase() !== "none" && url.startsWith("http"));
-  const sameAs = [
-    ...(isValidUrl(PUBLIC_LINKEDIN_URL) && PUBLIC_LINKEDIN_URL ? [PUBLIC_LINKEDIN_URL] : []),
-    ...(isValidUrl(PUBLIC_X_URL) && PUBLIC_X_URL ? [PUBLIC_X_URL] : []),
-  ];
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Velantrio",
-    url: "https://velantrio.com",
-    logo: "https://velantrio.com/logo.png",
-    description:
-      "Velantrio provides tele data validation, BPO, KPO, and dedicated offshore support from Mohali, India with SLA-backed accuracy and daily reporting.",
-    telephone: "+91 8930071652",
-    email: "info@velantrio.com",
-    founder: {
-      "@type": "Person",
-      name: "Pardeep Singh",
-      jobTitle: "Founder",
-    },
-    employee: [
-      {
-        "@type": "Person",
-        name: "Pardeep Singh",
-        jobTitle: "Founder",
-      },
-      {
-        "@type": "Person",
-        name: "Ankit Sharma",
-        jobTitle: "Chief Executive Officer (CEO)",
-      },
-    ],
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Plot No. I-36, Sector 83, JLPL Industrial Area",
-      addressLocality: "Sahibzada Ajit Singh Nagar (Mohali)",
-      addressRegion: "Punjab",
-      postalCode: "140306",
-      addressCountry: "IN",
-    },
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: "+91 8930071652",
-      email: "info@velantrio.com",
-      contactType: "customer service",
-      areaServed: "Worldwide",
-      availableLanguage: "en",
-    },
-    ...(sameAs.length > 0 ? { sameAs } : {}),
-  };
-
-  const serviceJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    serviceType: "Business Process Outsourcing & Tele Data Validation",
-    provider: {
-      "@type": "Organization",
-      name: "Velantrio",
-    },
-    description:
-      "Dedicated offshore teams, Business Process Outsourcing (BPO), IT consulting, web & CRM development, digital operations, and tele data validation from Mohali, India.",
-    areaServed: ["Mohali", "Chandigarh", "India", "Worldwide"],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Velantrio Key Services",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Dedicated Offshore Teams & Staffing Solutions",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Business Process Outsourcing (BPO)",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "IT Consulting & Technology Solutions",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Web & CRM Development",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Digital Operations & Business Support",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Data Management & Validation",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "AI Solutions & Workflow Automation",
-          },
-        },
-      ],
-    },
-  };
+  const sameAs = [PUBLIC_LINKEDIN_URL, PUBLIC_X_URL].filter((url) => url?.startsWith("http"));
+  const [founder, coFounder] = companyFacts.leaders.map((leader) => ({
+    "@type": "Person",
+    name: leader.name,
+    jobTitle: leader.role,
+  }));
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
-      />
-    </>
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": ORGANIZATION_ID,
+            name: companyFacts.name,
+            alternateName: companyFacts.alternateName,
+            url: `${SITE_URL}/`,
+            logo: `${SITE_URL}/logo.png`,
+            image: `${SITE_URL}/og-image.png`,
+            slogan: companyProfile.shortTagline,
+            description: companyProfile.headlineLead,
+            telephone: companyFacts.phone,
+            email: companyFacts.email,
+            foundingDate: companyFacts.founded,
+            taxID: companyFacts.gstin,
+            founder: [founder, coFounder],
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: companyFacts.street,
+              addressLocality: companyFacts.city,
+              addressRegion: companyFacts.region,
+              postalCode: companyFacts.postalCode,
+              addressCountry: "IN",
+            },
+            contactPoint: {
+              "@type": "ContactPoint",
+              telephone: companyFacts.phone,
+              email: companyFacts.email,
+              contactType: "sales",
+              areaServed: "Worldwide",
+              availableLanguage: "en",
+            },
+            knowsAbout: keyServices.map((service) => service.title),
+            ...(sameAs.length > 0 ? { sameAs } : {}),
+          },
+          {
+            "@type": "WebSite",
+            "@id": `${SITE_URL}/#website`,
+            url: `${SITE_URL}/`,
+            name: companyFacts.name,
+            alternateName: companyFacts.alternateName,
+            inLanguage: "en",
+            publisher: { "@id": ORGANIZATION_ID },
+          },
+        ],
+      }}
+    />
   );
 }

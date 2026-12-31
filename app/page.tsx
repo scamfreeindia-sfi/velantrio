@@ -7,6 +7,8 @@ import { WhyUs } from "./Components/WhyUs";
 import { Process } from "./Components/Process";
 import { Industries } from "./Components/Industries";
 import { Testimonials } from "./Components/Testimonials";
+import { Faq } from "./Components/site/Faq";
+import { companyFaqs } from "./data/faqs";
 import { ClosingCta } from "./Components/site/ClosingCta";
 import { Footer } from "./Components/Footer";
 
@@ -24,6 +26,7 @@ export default function Home() {
         <Process />
         <Industries />
         <Testimonials />
+        <Faq items={companyFaqs} title="Questions about Velantrio" />
         <ClosingCta />
       </main>
       <Footer />

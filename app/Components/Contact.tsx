@@ -1,5 +1,6 @@
 "use client";
 
+import { companyFacts } from "../data/company";
 import { Suspense, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, CheckCircle2, FileText, Mail, MapPin, Phone } from "lucide-react";
@@ -90,7 +91,7 @@ export function Contact() {
             <p className="mt-2 text-base text-silver">Sahibzada Ajit Singh Nagar (Mohali), Punjab Delivery Center</p>
             <div className="mt-10 space-y-8">
               <ContactInfoRow icon={Mail} label="Direct Operations Email" value="info@velantrio.com" href="mailto:info@velantrio.com" />
-              <ContactInfoRow icon={Phone} label="Direct Desk Phone" value="+91 8930071652" href="tel:+918930071652" />
+              <ContactInfoRow icon={Phone} label="Direct Desk Phone" value={companyFacts.phone} href={`tel:${companyFacts.phone.replace(/\s/g, "")}`} />
               <ContactInfoRow
                 icon={MapPin}
                 label="Registered Facility Address"

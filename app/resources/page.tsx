@@ -5,8 +5,8 @@ import { PageSection } from "@/app/Components/site/PageSection";
 import { PageShell } from "@/app/Components/site/PageShell";
 
 export const metadata: Metadata = {
-  title: "Resources Hub",
-  description: "Industry articles, whitepapers, guides, and company updates to help you navigate outsourcing and data operations.",
+  title: "Outsourcing Guides & Resources",
+  description: "Free guides to outsourcing costs, data validation, BPO, offshore teams and AI automation. Every guide can be read in full on this site.",
   alternates: {
     canonical: "/resources/",
   },
@@ -17,8 +17,8 @@ export default function ResourcesPage() {
     <PageShell>
       <PageHero
         eyebrow="Resources & Guides"
-        title="Operational Knowledge & Executive Guides"
-        subtitle="Explore our library of whitepapers, SLA blueprints, and case analysis designed for operations directors and COOs."
+        title="Outsourcing Guides You Can Read Now"
+        subtitle="Practical answers on cost, data quality, team models and automation. No form to fill in."
       />
       <PageSection tone="steel">
         <ResourceList />

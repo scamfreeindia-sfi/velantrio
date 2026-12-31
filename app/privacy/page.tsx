@@ -5,7 +5,7 @@ import { PageSection } from "../Components/site/PageSection";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Our commitment to protecting your data and privacy. Learn how Velantrio handles information in compliance with global standards.",
+  description: "Our commitment to protecting your data and privacy. Learn how Velantrio collects, uses and safeguards information.",
   alternates: {
     canonical: "/privacy/",
   },

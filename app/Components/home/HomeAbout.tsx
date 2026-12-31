@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { ArrowRight, Cpu, ShieldCheck, Users2 } from "lucide-react";
-import { companyProfile, partnershipPillars, VERIFIED_ACCURACY } from "../../data/company";
+import { companyFacts, companyProfile, keyServices, partnershipPillars } from "../../data/company";
+import { industriesData } from "../../data/industries";
 import { SectionHeading } from "../site/SectionHeading";
 import { Reveal } from "../site/Reveal";
 
 const stats = [
-  { value: "140+", label: "Global Clients", sub: "US, UK, EU & APAC" },
-  { value: "450+", label: "Projects Delivered", sub: "Zero SLA breaches" },
+  { value: companyFacts.founded, label: "Founded", sub: "Based in Mohali, India" },
+  { value: String(keyServices.length), label: "Service Lines", sub: "From BPO to AI and software" },
   { value: "24/7", label: "Active Operations", sub: "Round-the-clock hub" },
-  { value: VERIFIED_ACCURACY, label: "Data Accuracy SLA", sub: "Measured per batch and reported daily" },
+  { value: String(Object.keys(industriesData).length), label: "Industries Served", sub: "Including UK logistics" },
 ];
 
 const pillarIcons = [Users2, ShieldCheck, Cpu];

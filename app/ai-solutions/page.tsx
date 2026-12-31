@@ -2,17 +2,26 @@ import { Metadata } from "next";
 import { Bot, Check, Database, FileText, Workflow } from "lucide-react";
 import { ButtonLink } from "@/app/Components/site/ButtonLink";
 import { ClosingCta } from "@/app/Components/site/ClosingCta";
+import { Faq } from "@/app/Components/site/Faq";
 import { Feature } from "@/app/Components/site/Feature";
+import { JsonLd } from "@/app/Components/site/JsonLd";
 import { PageHero } from "@/app/Components/site/PageHero";
 import { PageSection } from "@/app/Components/site/PageSection";
 import { PageShell } from "@/app/Components/site/PageShell";
 import { Reveal } from "@/app/Components/site/Reveal";
 import { SectionHeading } from "@/app/Components/site/SectionHeading";
+import { ServiceFit } from "@/app/Components/site/ServiceFit";
+import { ServiceTerms } from "@/app/Components/site/ServiceTerms";
+import { keyServices } from "@/app/data/company";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/app/data/schema";
+import { serviceContent } from "@/app/data/serviceContent";
+
+const service = keyServices.find((item) => item.id === "ai-services")!;
+const content = serviceContent["ai-services"];
 
 export const metadata: Metadata = {
-  title: "AI Solutions & Workflow Automation",
-  description:
-    "Practical AI chatbots, virtual assistants, document intelligence, LLM integrations, and human-controlled workflow automation from Velantrio.",
+  title: content.metaTitle,
+  description: content.metaDescription,
   alternates: {
     canonical: "/ai-solutions/",
   },
@@ -81,6 +90,8 @@ const guardrails = [
 export default function AISolutionsPage() {
   return (
     <PageShell>
+      <JsonLd data={serviceJsonLd(service, content.answer[0])} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Services", path: "/services/" }, { name: service.shortTitle, path: "/ai-solutions/" }])} />
       <PageHero
         eyebrow="Applied AI & Human-Controlled Automation"
         title="AI solutions built for real business work"
@@ -108,6 +119,14 @@ export default function AISolutionsPage() {
       </PageHero>
 
       <PageSection>
+        <div className="mb-20 grid lg:grid-cols-2 gap-8 lg:gap-24 lg:mb-28">
+          <SectionHeading layout="stacked" title={content.question} />
+          <Reveal className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+            {content.answer.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+          </Reveal>
+        </div>
         <SectionHeading eyebrow="Core capabilities" title="AI where it creates measurable value" />
         <div className="mt-14 lg:mt-20 grid sm:grid-cols-2 gap-x-14 gap-y-12">
           {capabilities.map((c, i) => (
@@ -118,7 +137,7 @@ export default function AISolutionsPage() {
         </div>
       </PageSection>
 
-      <PageSection tone="steel" beforeRise>
+      <PageSection tone="steel">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-24">
           <SectionHeading
             layout="stacked"
@@ -152,6 +171,9 @@ export default function AISolutionsPage() {
         </ol>
       </PageSection>
 
+      <ServiceFit content={content} name="AI automation" />
+      <ServiceTerms id="ai-services" />
+      <Faq items={content.faqs} title="Questions about AI solutions" />
       <ClosingCta
         title="Ready to identify the right AI use case?"
         text="Start with a focused discovery conversation and a practical implementation roadmap."

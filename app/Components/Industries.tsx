@@ -1,9 +1,10 @@
-import { Landmark, ShieldCheck, Home, HeartPulse, Phone, ShoppingBag, Cloud, Scale, ArrowUpRight } from "lucide-react";
+import { Landmark, ShieldCheck, Home, HeartPulse, Phone, ShoppingBag, Cloud, Scale, Truck, ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "./site/SectionHeading";
 import { Reveal } from "./site/Reveal";
 import Link from "next/link";
 
 const items = [
+  { icon: Truck, name: "Logistics & Freight", desc: "Order entry, shipment tracking & delivery paperwork for UK and international operators", slug: "logistics" },
   { icon: Landmark, name: "Banking & Financial Services", desc: "KYC validation, loan document processing & compliance checks", slug: "banking" },
   { icon: ShieldCheck, name: "Insurance & Underwriting", desc: "Claims intake, policy data scrubbing & fraud mitigation", slug: "insurance" },
   { icon: Home, name: "Mortgage & Real Estate", desc: "Title review, escrow coordination & income verification", slug: "mortgage" },
@@ -24,7 +25,7 @@ export function Industries() {
           subtitle="Specialized domain knowledge and stringent compliance frameworks customized for each industry."
         />
         <Reveal className="mt-14 lg:mt-20">
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px [&>li:last-child]:max-lg:sm:col-span-2 bg-border border border-border">
             {items.map((it) => (
               <li key={it.slug} className="bg-card">
                 <Link

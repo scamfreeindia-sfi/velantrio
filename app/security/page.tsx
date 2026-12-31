@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function SecurityPage() {
   return (
     <PageShell>
-      <PageHero title="Security & Data Governance" subtitle="Information security is the foundational pillar of Velantrio. We implement enterprise-grade protocols to ensure all client data remains strictly confidential, tamper-proof, and fully compliant with global standards." />
+      <PageHero title="Security & Data Governance" subtitle="Information security is the foundational pillar of Velantrio. We protect client data with mutual NDAs, role-based access, a clean-desk policy and encrypted file transfers." />
       <PageSection tone="steel">
           <div className="grid sm:grid-cols-2 gap-x-14 gap-y-12">
             <Reveal><Feature icon={ShieldCheck} title="Clean-Desk & Endpoint Policy">No external recording devices on the floor, clean-desk policy enforcement, and scheduled internal security reviews.</Feature></Reveal>

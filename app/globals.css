@@ -275,6 +275,40 @@ html.dark {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
+  & ul,
+  & ol {
+    padding-left: 1.5rem;
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & li + li {
+    margin-top: 0.6rem;
+  }
+  & strong {
+    color: var(--color-foreground);
+  }
+  & .table-scroll {
+    overflow-x: auto;
+  }
+  & table {
+    width: 100%;
+    min-width: 34rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: left;
+  }
+  & th,
+  & td {
+    padding: 0.85rem 1rem 0.85rem 0;
+    vertical-align: top;
+    border-top: 1px solid var(--color-border);
+  }
+  & th {
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
 }
 
 .font-display-wide {

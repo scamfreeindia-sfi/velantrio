@@ -1,19 +1,24 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, Cpu, ShieldCheck, Users2 } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { ServiceIcon } from "@/app/Components/ServiceIcon";
 import { ButtonLink } from "@/app/Components/site/ButtonLink";
 import { ClosingCta } from "@/app/Components/site/ClosingCta";
+import { Faq } from "@/app/Components/site/Faq";
 import { Feature } from "@/app/Components/site/Feature";
+import { JsonLd } from "@/app/Components/site/JsonLd";
 import { PageHero } from "@/app/Components/site/PageHero";
 import { PageSection } from "@/app/Components/site/PageSection";
 import { PageShell } from "@/app/Components/site/PageShell";
 import { Reveal } from "@/app/Components/site/Reveal";
 import { SectionHeading } from "@/app/Components/site/SectionHeading";
-import { companyProfile, keyServices, partnershipPillars } from "@/app/data/company";
-
-const pillarIcons = [Users2, ShieldCheck, Cpu];
+import { ServiceFit } from "@/app/Components/site/ServiceFit";
+import { ServiceTerms } from "@/app/Components/site/ServiceTerms";
+import { blogPosts } from "@/app/data/blog";
+import { keyServices } from "@/app/data/company";
+import { breadcrumbJsonLd, serviceJsonLd, servicePath } from "@/app/data/schema";
+import { serviceContent } from "@/app/data/serviceContent";
 
 const coreServices = keyServices.filter((service) => service.id !== "ai-services");
 
@@ -35,16 +40,19 @@ export async function generateMetadata({
     return { title: "Service Not Found" };
   }
 
+  const { metaTitle, metaDescription } = serviceContent[service.id];
+
   return {
-    title: `${service.title}`,
-    description: service.desc,
+    title: metaTitle,
+    description: metaDescription,
     alternates: {
       canonical: `/services/${slug}/`,
     },
     openGraph: {
       images: ["/og-image.png"],
-      title: `${service.title} | Velantrio`,
-      description: service.summary,
+      url: `/services/${slug}/`,
+      title: `${metaTitle} | Velantrio`,
+      description: metaDescription,
     },
   };
 }
@@ -57,10 +65,19 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
     notFound();
   }
 
-  const otherServices = coreServices.filter((item) => item.id !== service.id);
+  const content = serviceContent[service.id];
+  const relatedServices = keyServices.filter((item) => content.related.includes(item.id));
+  const relatedPosts = blogPosts.filter((post) => content.relatedPosts.includes(post.slug));
 
   return (
     <PageShell>
+      <JsonLd data={serviceJsonLd(service, content.answer[0])} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Services", path: "/services/" },
+          { name: service.shortTitle, path: servicePath(service.id) },
+        ])}
+      />
       <PageHero
         back={{ href: "/services", label: "Back to all services" }}
         eyebrow={`${service.category} · ${service.sla}`}
@@ -71,13 +88,14 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         <ButtonLink href="/services" variant="outline">Explore All Services</ButtonLink>
       </PageHero>
 
-      <PageSection beforeRise>
+      <PageSection>
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-24">
           <div>
-            <SectionHeading layout="stacked" title="Key Capabilities & Deliverables" />
+            <SectionHeading layout="stacked" title={content.question} />
             <Reveal className="mt-6 space-y-5 text-lg leading-relaxed text-muted-foreground">
-              <p>{service.desc}</p>
-              <p>Delivered from our managed hub in {companyProfile.location}.</p>
+              {content.answer.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
             </Reveal>
           </div>
           <Reveal delay={120}>
@@ -93,24 +111,41 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         </div>
       </PageSection>
 
-      <PageSection tone="graphite">
-        <SectionHeading onDark eyebrow="How We Deliver" title="Built on Structured Execution" subtitle={companyProfile.partnershipStatement} />
-        <div className="mt-14 lg:mt-20 grid md:grid-cols-3 gap-10">
-          {partnershipPillars.map((pillar, i) => (
-            <Reveal key={pillar.title} delay={i * 90}>
-              <Feature onDark icon={pillarIcons[i]} title={pillar.title}>{pillar.desc}</Feature>
+      <PageSection tone="steel" beforeRise>
+        <SectionHeading title="What is included?" subtitle={service.desc} />
+        <div className="mt-14 lg:mt-20 grid sm:grid-cols-2 gap-x-14 gap-y-12">
+          {content.included.map((item, i) => (
+            <Reveal key={item.title} delay={(i % 2) * 90}>
+              <Feature title={item.title}>{item.text}</Feature>
             </Reveal>
           ))}
         </div>
       </PageSection>
 
+      <PageSection tone="graphite">
+        <SectionHeading onDark title="How does it work?" />
+        <ol className="mt-14 lg:mt-20 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+          {content.steps.map((step, i) => (
+            <li key={step.title}>
+              <Reveal delay={i * 90}>
+                <Feature onDark title={`${i + 1}. ${step.title}`}>{step.text}</Feature>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </PageSection>
+
+      <ServiceFit content={content} name={service.shortTitle} />
+      <ServiceTerms id={service.id} />
+      <Faq items={content.faqs} title={`Questions about ${service.shortTitle}`} />
+
       <PageSection tone="steel" beforeRise>
-        <SectionHeading eyebrow="More Solutions" title="Explore Other Services" />
-        <div className="mt-14 lg:mt-20 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[...otherServices, ...keyServices.filter((item) => item.id === "ai-services")].map((item, i) => (
-            <Reveal key={item.id} delay={(i % 3) * 90}>
+        <SectionHeading title="Related services and guides" />
+        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {relatedServices.map((item, i) => (
+            <Reveal key={item.id} delay={i * 90}>
               <Link
-                href={item.id === "ai-services" ? "/ai-solutions" : `/services/${item.id}`}
+                href={servicePath(item.id)}
                 className="home-card home-card-lift group flex flex-col p-7 sm:p-8 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-primary"
               >
                 <ServiceIcon id={item.id} className="h-8 w-8 text-primary" />
@@ -124,7 +159,17 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             </Reveal>
           ))}
         </div>
+        <ul className="mt-12 border-b border-foreground/15">
+          {relatedPosts.map((post) => (
+            <li key={post.slug} className="border-t border-foreground/15 py-5">
+              <Link href={`/blog/${post.slug}`} className="text-lg font-semibold text-primary underline-offset-4 hover:underline">
+                {post.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </PageSection>
+
       <ClosingCta />
     </PageShell>
   );

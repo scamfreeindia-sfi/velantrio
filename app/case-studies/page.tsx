@@ -1,11 +1,17 @@
 import { Metadata } from "next";
 import { Check } from "lucide-react";
 import { ClosingCta } from "@/app/Components/site/ClosingCta";
+import { ButtonLink } from "@/app/Components/site/ButtonLink";
+import { EmptyState } from "@/app/Components/site/EmptyState";
 import { PageHero } from "@/app/Components/site/PageHero";
 import { PageSection } from "@/app/Components/site/PageSection";
 import { PageShell } from "@/app/Components/site/PageShell";
 import { Reveal } from "@/app/Components/site/Reveal";
 import { VERIFIED_ACCURACY } from "@/app/data/company";
+
+// Set to true once the client, figures and permission behind every case study below are documented.
+// Then add "/case-studies/" back to app/sitemap.ts and the footer.
+const SHOW_CASE_STUDIES: boolean = false;
 
 export const metadata: Metadata = {
   title: "Case Studies",
@@ -13,6 +19,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/case-studies/",
   },
+  ...(SHOW_CASE_STUDIES ? {} : { robots: { index: false, follow: true } }),
 };
 
 const caseStudies = [
@@ -56,12 +63,17 @@ export default function CaseStudiesPage() {
     <PageShell>
       <PageHero
         eyebrow="Case Studies"
-        title="Proven Impact for Global Enterprises"
-        subtitle="Explore how we partner with leading organizations to solve complex operational challenges and drive growth."
+        title="Client Case Studies"
+        subtitle="Results from real projects, published with the client's permission."
       />
       <PageSection tone="steel" beforeRise>
+        {!SHOW_CASE_STUDIES && (
+          <EmptyState title="No case studies published yet" text="We only publish results that a client has approved. Until then, see how each service works.">
+            <ButtonLink href="/services">View Our Services</ButtonLink>
+          </EmptyState>
+        )}
         <div className="space-y-8">
-          {caseStudies.map((study) => (
+          {SHOW_CASE_STUDIES && caseStudies.map((study) => (
             <Reveal key={study.title}>
               <article className="home-card grid lg:grid-cols-[1.1fr_0.9fr] overflow-hidden">
                 <div className="p-7 sm:p-10 lg:p-12">

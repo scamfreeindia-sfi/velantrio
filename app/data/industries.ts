@@ -48,7 +48,7 @@ export const industriesData = {
     fullDescription: "Navigating mortgage workflows requires meticulous attention to detail. We support lenders with comprehensive data processing, document management, and compliance checks to accelerate loan cycles.",
     benefits: [
       { icon: Zap, title: "Faster Closings", desc: "Streamlined workflows to accelerate the loan origination process." },
-      { icon: Shield, title: "Compliance", desc: "Adherence to all regulatory standards and strict QA processes." },
+      { icon: Shield, title: "Compliance", desc: "Work follows the lender's compliance checklist, with a QA review." },
       { icon: BarChart, title: "Scalability", desc: "Easily scale your processing team during volume spikes." }
     ],
     services: [
@@ -124,7 +124,7 @@ export const industriesData = {
     fullDescription: "SaaS companies need agile support. We offer 'plug-and-play' teams that integrate with your tools, providing technical helpdesk, data enrichment, and back-office ops to fuel your growth.",
     benefits: [
       { icon: Users, title: "Core Focus", desc: "Offload operations so your team can focus on product development." },
-      { icon: Zap, title: "Fast Onboarding", desc: "Dedicated teams trained on your software in under a week." },
+      { icon: Zap, title: "Fast Onboarding", desc: "Onboarding planned for 5 to 14 business days, including training on your software." },
       { icon: BarChart, title: "Cost Efficiency", desc: "Pay only for the scale you need, preserving your runway." }
     ],
     services: [
@@ -158,10 +158,10 @@ export const industriesData = {
     title: "Logistics",
     slug: "logistics",
     icon: Box,
-    description: "Streamlined logistics and supply chain operations, from order processing to tracking and delivery.",
-    fullDescription: "The logistics industry demands speed and precision. We help logistics providers streamline their back-office operations, from order processing to tracking and delivery.",
+    description: "Back-office support for UK and international carriers, brokers and 3PLs, from order entry to proof of delivery.",
+    fullDescription: "We support UK hauliers, freight forwarders and 3PLs, and logistics companies in other markets, with order entry, shipment tracking, customer updates and paperwork from Mohali, India.",
     benefits: [
-      { icon: Zap, title: "Faster Delivery", desc: "Reduced turnaround times for order processing and delivery." },
+      { icon: Zap, title: "Out-of-Hours Cover", desc: "Tracking and updates continue through UK evenings, nights and weekends." },
       { icon: Shield, title: "Quality Control", desc: "Meticulous data verification to minimize errors." },
       { icon: Users, title: "Better CX", desc: "Responsive customer support and inquiry resolution." }
     ],

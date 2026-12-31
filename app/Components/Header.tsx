@@ -1,5 +1,6 @@
 "use client";
 
+import { companyFacts } from "../data/company";
 import { useEffect, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -137,8 +138,8 @@ export function Header({ darkHero = false }: { darkHero?: boolean }) {
             ))}
 
             <div className="pt-3 mt-1 border-t border-border space-y-2">
-              <a href="tel:+918930071652" className="block px-3 py-1 text-base text-muted-foreground hover:text-primary">
-                Direct Desk: +91 8930071652
+              <a href={`tel:${companyFacts.phone.replace(/\s/g, "")}`} className="block px-3 py-1 text-base text-muted-foreground hover:text-primary">
+                Direct Desk: {companyFacts.phone}
               </a>
               <Link
                 href="/contact"

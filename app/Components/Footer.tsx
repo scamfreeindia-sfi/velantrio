@@ -117,9 +117,8 @@ export function Footer() {
             <FooterCol
               title="Resources & Governance"
               links={[
-                { name: "Client Case Studies", href: "/case-studies" },
                 { name: "Compliance & Security", href: "/compliance" },
-                { name: "Operational Insights Hub", href: "/resources" },
+                { name: "Guides & Resources", href: "/resources" },
                 { name: "Industry Blog", href: "/blog" },
                 { name: "Privacy Policy", href: "/privacy" },
                 { name: "Terms of Service", href: "/terms" }

@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "./data/blog";
-import { keyServices } from "./data/company";
+import { keyServices, SITE_URL } from "./data/company";
 import { industriesData } from "./data/industries";
 
 export const dynamic = "force-static";
 
-const baseUrl = "https://velantrio.com";
+const baseUrl = SITE_URL;
 
 const staticRoutes = [
   "/",
@@ -13,7 +13,6 @@ const staticRoutes = [
   "/services/",
   "/ai-solutions/",
   "/industries/",
-  "/case-studies/",
   "/careers/",
   "/resources/",
   "/blog/",
@@ -31,6 +30,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((service) => service.id !== "ai-services")
       .map((service) => ({ url: `${baseUrl}/services/${service.id}/` })),
     ...Object.keys(industriesData).map((slug) => ({ url: `${baseUrl}/industries/${slug}/` })),
-    ...blogPosts.map((post) => ({ url: `${baseUrl}/blog/${post.slug}/`, lastModified: post.date })),
+    ...blogPosts.map((post) => ({ url: `${baseUrl}/blog/${post.slug}/`, lastModified: post.updated ?? post.date })),
   ];
 }

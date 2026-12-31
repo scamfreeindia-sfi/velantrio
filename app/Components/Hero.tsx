@@ -4,7 +4,7 @@ import { HeroMark } from "./home/HeroMark";
 
 const stats = [
   { value: VERIFIED_ACCURACY, label: "Validation accuracy" },
-  { value: "40–60%", label: "Direct cost savings" },
+  { value: "5–14 days", label: "Planned team onboarding" },
   { value: "< 2h", label: "SLA response" },
   { value: "24/7", label: "Operations hub" },
 ];
@@ -28,7 +28,7 @@ export function Hero() {
             </p>
             <div className="mt-9 flex flex-col sm:flex-row gap-4">
               <ButtonLink href="/contact">Request a Custom Proposal</ButtonLink>
-              <ButtonLink href="/case-studies" variant="outline">View Proven Case Studies</ButtonLink>
+              <ButtonLink href="/services" variant="outline">Explore Our Services</ButtonLink>
             </div>
           </div>
           <HeroMark className="mx-auto hidden w-full max-w-72 md:block lg:max-w-none" />
