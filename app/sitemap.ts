@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { blogPosts } from "./data/blog";
 import { keyServices, SITE_URL } from "./data/company";
 import { industriesData } from "./data/industries";
+import { mohaliPages, mohaliPath } from "./data/mohaliPages";
 
 export const dynamic = "force-static";
 
@@ -29,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...keyServices
       .filter((service) => service.id !== "ai-services")
       .map((service) => ({ url: `${baseUrl}/services/${service.id}/` })),
+    ...mohaliPages.map((page) => ({ url: `${baseUrl}${mohaliPath(page.slug)}` })),
     ...Object.keys(industriesData).map((slug) => ({ url: `${baseUrl}/industries/${slug}/` })),
     ...blogPosts.map((post) => ({ url: `${baseUrl}/blog/${post.slug}/`, lastModified: post.updated ?? post.date })),
   ];

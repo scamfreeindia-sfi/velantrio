@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Mail } from "lucide-react";
 import { PUBLIC_LINKEDIN_URL, PUBLIC_X_URL } from "../data/company";
+import { mohaliPages, mohaliPath } from "../data/mohaliPages";
 
 const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -91,7 +92,7 @@ export function Footer() {
           </div>
 
           {/* Nav Columns */}
-          <div className="md:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8">
+          <div className="md:col-span-8 grid grid-cols-2 xl:grid-cols-4 gap-8">
             <FooterCol
               title="Our Key Services"
               links={[
@@ -103,6 +104,10 @@ export function Footer() {
                 { name: "AI Solutions", href: "/ai-solutions" },
                 { name: "Data Management & Validation", href: "/services/data-management" }
               ]}
+            />
+            <FooterCol
+              title="Services in Mohali"
+              links={mohaliPages.map((page) => ({ name: page.name, href: mohaliPath(page.slug) }))}
             />
             <FooterCol
               title="Company & Trust"
